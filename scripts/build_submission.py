@@ -1,6 +1,7 @@
 """Build ONE self-contained Markdown file for pasting into Google Docs: docs/ChronoIQ_submission.md.
 
-Differences from project_report.md: Mermaid diagrams become plain-text flowcharts (Google Docs cannot render
+Sources: project_report_body.md, rag_framework.md, architecture.md, evaluation_validity.md, demo_script.md, the agent
+prompts and the generated evaluation report. Mermaid diagrams become plain-text flowcharts (Google Docs cannot render
 Mermaid), the full RAG framework is inlined, and architecture details are included as an appendix.
 """
 import re

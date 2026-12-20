@@ -23,7 +23,9 @@ ChronoIQ is an evidence-grounded investigation engine for production incidents. 
 - A **Chat** tab: a conversational front end over the same RAG system, with cited sources and the Time Machine cutoff applied.
 - LangChain primitives: a `BaseRetriever` over the hybrid temporal pipeline, LCEL chains for every agent call, and `RecursiveCharacterTextSplitter` for long records.
 
-Details: [docs/architecture.md](docs/architecture.md) · [docs/rag_framework.md](docs/rag_framework.md) · [docs/project_report.md](docs/project_report.md) · [evaluation report](data/evaluation/evaluation_report.md) · [evaluation validity](docs/evaluation_validity.md)
+**Full project write-up (single document):** [docs/ChronoIQ_submission.md](docs/ChronoIQ_submission.md): report, RAG framework, architecture, prompts, evaluation validity, results and demo outline.
+
+Details: [docs/architecture.md](docs/architecture.md) · [docs/rag_framework.md](docs/rag_framework.md) · [docs/demo_script.md](docs/demo_script.md) · [evaluation report](data/evaluation/evaluation_report.md) · [evaluation validity](docs/evaluation_validity.md)
 
 ## Technology stack
 
@@ -48,6 +50,7 @@ python -m scripts.ingest                 # chunk, build graph, create Pinecone i
 streamlit run app.py                     # dashboard at http://localhost:8501
 python -m evaluation.run --fresh         # 25 questions x 4 variants (calls Pinecone + OpenRouter)
 python -m evaluation.report              # writes data/evaluation/evaluation_report.md
+python -m scripts.build_submission       # rebuilds docs/ChronoIQ_submission.md from the docs and results
 pytest -q                                # offline unit tests (no API keys needed)
 ```
 
