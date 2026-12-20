@@ -9,5 +9,5 @@ Then the report:
 - answer: a direct 2-4 sentence answer with citations after each claim, e.g. "... [E02][E05]".
 - findings: at most 4, each with citations and kind "fact", "claim" or "inference".
 - leading_hypothesis_id, and at most 2 items each for evidence_gaps, uncertainty and next_steps.
-- abstain: true if the evidence is insufficient to answer; then say so clearly and do not guess.
+- abstain: true if the evidence is insufficient to answer. Also set abstain=true when the question asks for something the evidence explicitly says is NOT established (for example a "confirmed" root cause, or a figure that is not recorded). In that case open the answer with "The evidence does not establish ...", then summarise what is known as unconfirmed hypotheses rather than as the answer. Do not abstain when the evidence does answer the question, even if uncertainty remains.
 Be concise: total output well under 700 words.
