@@ -92,7 +92,7 @@ Question + incident + observation cutoff
   -> Report -> citation verification (+ LLM grounding in full mode) -> Streamlit dashboard
 ```
 
-**Stack:** Python 3.11, LangGraph 1.3, LangChain (langchain-openai via OpenRouter), Pydantic 2, Pinecone serverless (integrated embedding and rerank), NetworkX, Streamlit, Plotly, PyVis, LangSmith tracing, Pytest. **Models:** `anthropic/claude-sonnet-5.5` for hypothesis, evidence and report. `anthropic/claude-haiku-5.5` for planner, critic, grounding verifier and evaluation judge.
+**Stack:** Python 3.11, LangGraph 1.3, LangChain (LCEL chains, `BaseRetriever`, `RecursiveCharacterTextSplitter`, langchain-openai via OpenRouter), Pydantic 2, Pinecone serverless (integrated embedding and rerank), NetworkX, Streamlit, Plotly, PyVis, LangSmith tracing, Pytest. **Models:** `anthropic/claude-sonnet-5.5` for hypothesis, evidence and report. `anthropic/claude-haiku-5.5` for planner, critic, grounding verifier and evaluation judge.
 
 **Track 2 building blocks used** (handout page 4):
 
@@ -256,7 +256,7 @@ ChronoIQ was built with **Claude Code** (Anthropic's AI coding agent) running in
 - **Scaffolding:** environment inspection, virtual environment, repository layout, VS Code launch configs and dependency installation.
 - **Implementation:** dataset generator, models, ingestion, retrieval, graph, LangGraph workflow, prompts and the Streamlit UI. It checked SDK signatures (Pinecone 11) and the OpenRouter model catalogue before writing integration code.
 - **Debugging:** isolated the Sonnet `tool_choice` 400 with direct API calls, diagnosed the 429 rate limits, the truncated output and the LangSmith 403 endpoint issue.
-- **Testing:** wrote 24 offline pytest tests, including the mandatory delayed-observation regression for retrieval, graph and timeline, and ran live Pinecone and OpenRouter validations.
+- **Testing:** wrote 29 offline pytest tests, including the mandatory delayed-observation regression for retrieval, graph and timeline, and ran live Pinecone and OpenRouter validations.
 - **Evaluation:** benchmark design, runner, metrics and report generator. It also found and corrected its own ground-truth error and two harness bugs.
 - **Documentation:** this report, the framework, the architecture docs and the demo script.
 
@@ -536,7 +536,7 @@ The safeguards:
 ### 8. How a reviewer can check this
 
 ```powershell
-pytest -q                               # 27 offline tests incl. temporal leakage regressions
+pytest -q                               # 29 offline tests incl. temporal leakage regressions
 python -m evaluation.ablation           # deterministic retrieval ablation (no LLM)
 python -m evaluation.report             # regenerates the report from saved results
 ```
@@ -849,3 +849,30 @@ Graph vs no graph (both reranked, top-5): T4 gained ['DOC-032']; T5 gained ['DOC
 - Judge v1 showed the judge evidence without timestamps while the systems saw timestamps, so correct time claims were graded unsupported. All 100 saved answers were re-graded with v2 (identical evidence block); systems were not re-run. v1 correctness/faithfulness: {"A_dense": {"correctness": 0.93, "faithfulness": 0.961}, "B_hybrid": {"correctness": 0.93, "faithfulness": 0.978}, "C_temporal_hybrid": {"correctness": 0.96, "faithfulness": 0.972}, "D_chronoiq": {"correctness": 0.94, "faithfulness": 0.943}}. The swing between judge versions (e.g. D correctness) is a direct measure of judge noise.
 - 55 jobs in the first pass failed on OpenRouter's new-account 20 req/min limit; they were re-run with retry/backoff. D latency for those runs can include rate-limit waits, so D latency is an upper bound.
 - n = 25 questions on a synthetic corpus written by the same team that built the system: treat results as indicative, not statistically robust.
+
+## Appendix E: Demo video outline (5 minutes)
+
+**Before recording**
+- Run `streamlit run app.py`, use a wide browser window, and zoom to about 90% so the tabs fit.
+- In the sidebar: incident **INC-001**, example question **"Why did checkout fail, and what evidence supports or contradicts each explanation?"**, cutoff **10:25**, mode **Single-call** (the default).
+- Live answers can vary slightly between runs. Glance at the status shown before saying it (e.g. *Insufficient evidence* or *Contradicted*), and describe what is on screen.
+- Do one practice run first, so Pinecone and the models are warm. Each live single-call run takes about 10s; narrate while it runs.
+- Open three browser tabs in advance: `docs/architecture.md` on GitHub, `data/evaluation/evaluation_report.md` on GitHub, and one LangSmith trace.
+- Close `.env`. Never show API keys on screen.
+
+| Time | Show | Say (approx.) |
+|---|---|---|
+| 0:00–0:25 **Problem** | README on GitHub | "During an incident the first explanation is often wrong. Here an engineer blamed the payment gateway at 10:25, while the real trigger, a config change at 9:00, only surfaced at 10:38. Normal RAG answers with full hindsight: it reads the postmortem and rewrites history. Retros and audits need *what was known when*." |
+| 0:25–0:50 **ChronoIQ** | Dashboard header and sidebar | "ChronoIQ is a temporal hybrid GraphRAG investigator. Every record has an event time and an observation time. This Knowledge Time Machine sets the cutoff, and nothing observed after it can enter retrieval, the graph, the timeline or the answer. At 10:25 only 13 of 26 records exist." Point at *Available evidence*. |
+| 0:50–1:25 **Architecture** | Architecture diagram on GitHub | "Pinecone dense and sparse search plus two-hop knowledge-graph proximity, fused with Reciprocal Rank Fusion and reranked, all behind a LangChain retriever that enforces the cutoff. LangGraph runs the investigation in three modes: full, with a critic loop; fast; and single-call, which does one model call and finishes in about ten seconds. Every agent call is an LCEL chain with a Pydantic schema, and every citation is checked against the cutoff." |
+| 1:25–2:05 **Live at 10:25** | Click **Investigate**, then the Summary and Hypotheses tabs | While it runs: "This is retrieving live from Pinecone." Then: "At 10:25 the gateway theory is only an engineer's claim, so it's marked *Insufficient evidence*, not accepted. ChronoIQ spots the 10:18 log saying 'pool max 20' and PR #482, but says the rollout time is unconfirmed. Each finding is labelled fact, claim or inference, with citations." |
+| 2:05–2:30 **Leakage proof** | Timeline tab, then Evidence tab | "Events not yet observed are hidden. This metrics backfill describes 10:00 but only arrived at 10:35, so it isn't here. The dashed lines show knowledge that arrived late. In the evidence tab every source shows its observation time, all before 10:25." |
+| 2:30–3:00 **Move the cutoff forward** | Slide to **10:40**, Investigate, then the Knowledge graph tab | "At 10:36 the gateway health check arrives, and the gateway theory becomes *Contradicted*. By 10:40 the config audit exists, and the graph now shows the inferred link from the config change to the alert. It's dashed because it's an inference, not proof." Hover an edge to show its source documents. |
+| 3:00–3:25 **Chat** | Chat tab (cutoff back to **10:25**) | Type **"Was the payment gateway responsible for the checkout timeouts?"** "The same RAG system, as a conversation. It respects the Time Machine: at 10:25 it says the evidence doesn't show the gateway was responsible and points to pool saturation instead. Every reply lists its sources with observation times." Expand *sources*. |
+| 3:25–4:15 **Evaluation** | Evaluation tab, then the evaluation report | "25 questions, six variants. Dense and hybrid RAG put about 60% future evidence into context and cited it; the temporal variants had zero. Ablations: reranking is the biggest retrieval gain, the graph adds 10 points of recall when candidates are scarce, and fixed-size chunking hid valid evidence. Single-call mode cut P95 latency from 91 seconds to 11 and meets every target I set. The honest caveat: some fixes were tuned on this same benchmark, and simple temporal RAG is still slightly more accurate on plain answers." |
+| 4:15–4:40 **AI-assisted development** | LangSmith trace, then `git log` | "I built this with Claude Code in VS Code. It scaffolded the repo, wrote the pipeline and 29 tests, and debugged a model tool-choice error, rate limits and a LangSmith endpoint issue. It also caught a graph bug and bugs in my own evaluation harness. Here's the LangSmith trace of one investigation, every node and retrieval step." |
+| 4:40–5:00 **Close** | Dashboard | "Key ideas: time of knowledge as a retrieval filter, provenance on every graph edge, and an honest benchmark. Next: route between single-call and full modes, adaptive graph weighting, and live Slack, Jira and GitHub connectors." |
+
+**Checklist:** the real app only, no hardcoded answers · cutoff shown at 10:25 and 10:40 · citations, timeline and graph inspected · Chat tab shown with sources · evaluation numbers read from the saved results · AI tool use explained · under 5:00.
+
+**If something goes wrong:** if a live run fails (network or credits), say so and switch to the Evaluation tab; it reads saved results and needs no API calls.

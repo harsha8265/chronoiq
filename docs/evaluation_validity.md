@@ -88,7 +88,7 @@ The safeguards:
 ## 8. How a reviewer can check this
 
 ```powershell
-pytest -q                               # 27 offline tests incl. temporal leakage regressions
+pytest -q                               # 29 offline tests incl. temporal leakage regressions
 python -m evaluation.ablation           # deterministic retrieval ablation (no LLM)
 python -m evaluation.report             # regenerates the report from saved results
 ```

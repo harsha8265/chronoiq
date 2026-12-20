@@ -59,6 +59,8 @@ def main() -> None:
     parts.append("\n\n## Appendix C: Evaluation validity\n" + demote(val))
     rep = (EVAL_DIR / "evaluation_report.md").read_text(encoding="utf-8").split("\n", 1)[1]
     parts.append("\n\n## Appendix D: Full evaluation results (generated)\n" + demote(rep))
+    demo = (DOCS / "demo_script.md").read_text(encoding="utf-8").split("\n", 1)[1]
+    parts.append("\n\n## Appendix E: Demo video outline (5 minutes)\n" + demote(demo))
     out = "".join(parts)
     assert "```mermaid" not in out
     (DOCS / "ChronoIQ_submission.md").write_text(out, encoding="utf-8")

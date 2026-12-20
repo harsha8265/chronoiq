@@ -70,7 +70,7 @@ flowchart LR
   C --> Rep[Report] --> Ver[Citation + grounding verification] --> UI[Streamlit dashboard]
 ```
 
-**Stack:** Python 3.11, LangGraph 1.3, LangChain (langchain-openai via OpenRouter), Pydantic 2, Pinecone serverless (integrated embedding and rerank), NetworkX, Streamlit, Plotly, PyVis, LangSmith tracing, Pytest. **Models:** `anthropic/claude-sonnet-5.5` for hypothesis, evidence and report. `anthropic/claude-haiku-5.5` for planner, critic, grounding verifier and evaluation judge.
+**Stack:** Python 3.11, LangGraph 1.3, LangChain (LCEL chains, `BaseRetriever`, `RecursiveCharacterTextSplitter`, langchain-openai via OpenRouter), Pydantic 2, Pinecone serverless (integrated embedding and rerank), NetworkX, Streamlit, Plotly, PyVis, LangSmith tracing, Pytest. **Models:** `anthropic/claude-sonnet-5.5` for hypothesis, evidence and report. `anthropic/claude-haiku-5.5` for planner, critic, grounding verifier and evaluation judge.
 
 **Track 2 building blocks used** (handout page 4):
 
@@ -234,7 +234,7 @@ ChronoIQ was built with **Claude Code** (Anthropic's AI coding agent) running in
 - **Scaffolding:** environment inspection, virtual environment, repository layout, VS Code launch configs and dependency installation.
 - **Implementation:** dataset generator, models, ingestion, retrieval, graph, LangGraph workflow, prompts and the Streamlit UI. It checked SDK signatures (Pinecone 11) and the OpenRouter model catalogue before writing integration code.
 - **Debugging:** isolated the Sonnet `tool_choice` 400 with direct API calls, diagnosed the 429 rate limits, the truncated output and the LangSmith 403 endpoint issue.
-- **Testing:** wrote 24 offline pytest tests, including the mandatory delayed-observation regression for retrieval, graph and timeline, and ran live Pinecone and OpenRouter validations.
+- **Testing:** wrote 29 offline pytest tests, including the mandatory delayed-observation regression for retrieval, graph and timeline, and ran live Pinecone and OpenRouter validations.
 - **Evaluation:** benchmark design, runner, metrics and report generator. It also found and corrected its own ground-truth error and two harness bugs.
 - **Documentation:** this report, the framework, the architecture docs and the demo script.
 
@@ -459,7 +459,7 @@ The safeguards:
 ## 8. How a reviewer can check this
 
 ```powershell
-pytest -q                               # 27 offline tests incl. temporal leakage regressions
+pytest -q                               # 29 offline tests incl. temporal leakage regressions
 python -m evaluation.ablation           # deterministic retrieval ablation (no LLM)
 python -m evaluation.report             # regenerates the report from saved results
 ```
