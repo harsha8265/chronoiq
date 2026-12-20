@@ -2,6 +2,8 @@
 
 *Every event has a story. Every conclusion needs evidence.*
 
+**🎥 [Demo video (5 min)](https://drive.google.com/file/d/1hpQI1CHkz9tvjeyER8fDnvKSiL7Xsk-N/view?usp=drive_link)** · **📄 [Project documentation (Google Doc)](https://docs.google.com/document/d/19C1HX5aOynoXFkK3t9aS4WdU-IpmQ0Ui3jQLU_eXjXw/edit?usp=drive_link)**
+
 ChronoIQ is an evidence-grounded investigation engine for production incidents. It reconstructs what happened, weighs competing hypotheses against supporting and contradicting evidence, and answers **"what was known at time T?"** without hindsight. Evidence that was not yet observable at the chosen cutoff can't enter retrieval, the graph, the timeline or the final report.
 
 ## How it differs from normal RAG
