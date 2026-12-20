@@ -97,6 +97,17 @@ BENCHMARK = [
 ]
 
 
+# Hypotheses the corpus itself contradicts, per incident, as alias regexes (used for contradiction precision:
+# claiming one of these is contradicted is correct even if the question did not ask about it).
+CONTRADICTED_IN_CORPUS = {
+    "INC-001": {"payment gateway": r"payflow|payment gateway|gateway outage|gateway (was )?down",
+                "v2.4.1 sole cause": r"v2\.4\.1.*\b(sole|alone|only|direct(ly)?|by itself)\b|serializer"},
+    "INC-002": {"ddos": r"ddos|credential[- ]stuffing|attack",
+                "database maintenance": r"vacuum|maintenance|orders-db|err_db_017"},
+    "INC-003": {"replica lag": r"replica|replication lag|\blag\b"},
+}
+
+
 def write() -> None:
     EVAL_DIR.mkdir(parents=True, exist_ok=True)
     (EVAL_DIR / "benchmark.json").write_text(json.dumps(BENCHMARK, indent=1), encoding="utf-8")

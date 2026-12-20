@@ -142,7 +142,50 @@ def _pct(xs, p):
     return round(xs[min(len(xs) - 1, math.ceil(p * len(xs)) - 1)])
 
 
+def _prf(tp: int, fp: int, fn: int) -> dict:
+    p = tp / (tp + fp) if tp + fp else None
+    r = tp / (tp + fn) if tp + fn else None
+    f1 = 2 * p * r / (p + r) if p and r else (0.0 if p is not None and r is not None else None)
+    return {"precision": p and round(p, 3), "recall": r and round(r, 3), "f1": f1 and round(f1, 3), "tp": tp, "fp": fp, "fn": fn}
+
+
+def _score_found(rows, found_of) -> dict:
+    """Alias-aware: recall over the hypotheses the question expects; precision over everything the
+    corpus actually contradicts (CONTRADICTED_IN_CORPUS)."""
+    import re
+    from evaluation.benchmark_data import CONTRADICTED_IN_CORPUS
+    inc = {q["id"]: q["incident_id"] for q in load()}
+    tp = fp = fn = 0
+    for r in rows:
+        pats = CONTRADICTED_IN_CORPUS.get(inc[r["id"]], {})
+        found = [f.lower() for f in found_of(r)]
+        for e in r["contradicted_expected"]:
+            hit = any(re.search(pats.get(e, re.escape(e)), f) for f in found)
+            tp, fn = tp + hit, fn + (not hit)
+        fp += sum(1 for f in found if not any(re.search(p, f) for p in pats.values()))
+    return _prf(tp, fp, fn)
+
+
 def contradiction_prf(rows) -> dict:
+    """Judge-extracted contradicted hypotheses (works for every variant)."""
+    return _score_found(rows, lambda r: r["contradicted_found"])
+
+
+STRUCTURED_EXCLUDE = {"C5"}
+
+
+def contradiction_structured(rows) -> dict | None:
+    """Deterministic, agents only: hypotheses the system itself labelled 'Contradicted'."""
+    # C5 asks whether anyone retracted a statement (a meta question): its hypotheses describe the retraction,
+    # not competing causes, so status-based scoring does not apply. Excluded here only (judge metric keeps it).
+    rows = [r for r in rows if "hypotheses" in r and r["id"] not in STRUCTURED_EXCLUDE]
+    if not rows:
+        return None
+    return _score_found(rows, lambda r: [h["statement"] for h in r["hypotheses"] if h["status"] == "Contradicted"])
+
+
+def contradiction_v1(rows) -> dict:
+    """Original exact-keyword metric, kept for comparison (penalised aliases and correct extra contradictions)."""
     tp = fp = fn = 0
     for r in rows:
         exp = [e.lower() for e in r["contradicted_expected"]]
@@ -152,10 +195,7 @@ def contradiction_prf(rows) -> dict:
         tp += tp_r
         fn += len(exp) - tp_r
         fp += sum(1 for f in found if not any(match(e, f) for e in exp))
-    p = tp / (tp + fp) if tp + fp else None
-    rc = tp / (tp + fn) if tp + fn else None
-    f1 = 2 * p * rc / (p + rc) if p and rc else (0.0 if p is not None and rc is not None else None)
-    return {"precision": p and round(p, 3), "recall": rc and round(rc, 3), "f1": f1 and round(f1, 3)}
+    return _prf(tp, fp, fn)
 
 
 def summarize(rows: list[dict]) -> dict:
@@ -190,6 +230,8 @@ def summarize(rows: list[dict]) -> dict:
             "appropriate_abstention_rate": _mean([1.0 if r["abstained"] else 0.0 for r in rs if r["should_abstain"]]),
             "false_abstention_rate": _mean([1.0 if r["abstained"] else 0.0 for r in rs if not r["should_abstain"]]),
             "contradiction": contradiction_prf([r for r in rs if r["contradicted_expected"]]),
+            "contradiction_structured": contradiction_structured([r for r in rs if r["contradicted_expected"]]),
+            "contradiction_v1_keyword": contradiction_v1([r for r in rs if r["contradicted_expected"]]),
             "status_accuracy": _mean([1.0 if subject_status(r) == r["expected_status"] else 0.0 for r in status_rows]) if status_rows else None,
             "status_detail": {r["id"]: f"{subject_status(r)} (expected {r['expected_status']})" for r in status_rows},
             "latency_p50_ms": _pct(lat, 0.5), "latency_p95_ms": _pct(lat, 0.95),

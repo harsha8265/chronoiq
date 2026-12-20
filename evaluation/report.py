@@ -77,7 +77,9 @@ def main() -> None:
             ok = m is not None and {">=": m >= t, "<=": m <= t, "==": m == t}[op]
             out.append(f"| {k} {op} {t} | {fmt(m)} | {'yes' if ok else 'NO'} |")
         cf = d["contradiction"]
-        out.append(f"| contradiction F1 >= 0.85 | {fmt(cf.get('f1'))} | {'yes' if (cf.get('f1') or 0) >= 0.85 else 'NO'} |")
+        out.append(f"| contradiction F1 (judge+alias) >= 0.85 | {fmt(cf.get('f1'))} | {'yes' if (cf.get('f1') or 0) >= 0.85 else 'NO'} |")
+        cs = d.get("contradiction_structured") or {}
+        out.append(f"| contradiction F1 (structured) >= 0.85 | {fmt(cs.get('f1'))} | {'yes' if (cs.get('f1') or 0) >= 0.85 else 'NO'} |")
     out += ablation_sections()
     out += ["", "## Per-question results", "", "| id | variant | correct | faithful | recall@10 | abstained (expected) | leaked ctx | latency s |",
             "|---|---|---|---|---|---|---|---|"]
