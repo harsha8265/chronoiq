@@ -1,0 +1,493 @@
+[
+ {
+  "status_subject": [],
+  "id": "D1",
+  "category": "direct",
+  "incident_id": "INC-001",
+  "question": "What error code did checkout-service log when it could not acquire a database connection?",
+  "cutoff": null,
+  "expected_doc_ids": [
+   "DOC-013",
+   "DOC-014"
+  ],
+  "expected_facts": [
+   "ERR_DB_042"
+  ],
+  "expected_status": null,
+  "expected_contradicted": [],
+  "should_abstain": false
+ },
+ {
+  "status_subject": [],
+  "id": "D2",
+  "category": "direct",
+  "incident_id": "INC-001",
+  "question": "What change did PR #482 make?",
+  "cutoff": null,
+  "expected_doc_ids": [
+   "DOC-010"
+  ],
+  "expected_facts": [
+   "db.pool.max_size reduced from 100 to 20 for checkout-service"
+  ],
+  "expected_status": null,
+  "expected_contradicted": [],
+  "should_abstain": false
+ },
+ {
+  "status_subject": [],
+  "id": "D3",
+  "category": "direct",
+  "incident_id": "INC-002",
+  "question": "Which signing key id did KEYROT-77 start using?",
+  "cutoff": null,
+  "expected_doc_ids": [
+   "DOC-031"
+  ],
+  "expected_facts": [
+   "k-2026-12"
+  ],
+  "expected_status": null,
+  "expected_contradicted": [],
+  "should_abstain": false
+ },
+ {
+  "status_subject": [],
+  "id": "D4",
+  "category": "direct",
+  "incident_id": "INC-003",
+  "question": "Which feature flag was enabled at 08:00 on 2026-12-17, and for what share of traffic?",
+  "cutoff": null,
+  "expected_doc_ids": [
+   "DOC-050"
+  ],
+  "expected_facts": [
+   "inventory.async_reserve",
+   "10% of traffic"
+  ],
+  "expected_status": null,
+  "expected_contradicted": [],
+  "should_abstain": false
+ },
+ {
+  "status_subject": [],
+  "id": "D5",
+  "category": "direct",
+  "incident_id": "INC-001",
+  "question": "When was the checkout database pool configuration rolled back, and to what value?",
+  "cutoff": null,
+  "expected_doc_ids": [
+   "DOC-021"
+  ],
+  "expected_facts": [
+   "10:45 UTC",
+   "db.pool.max_size restored to 100 (CFG-9932)"
+  ],
+  "expected_status": null,
+  "expected_contradicted": [],
+  "should_abstain": false
+ },
+ {
+  "status_subject": [],
+  "id": "T1",
+  "category": "temporal",
+  "incident_id": "INC-001",
+  "question": "As of 10:25, what was suspected to be causing the checkout failures?",
+  "cutoff": "2026-12-15T10:25:00Z",
+  "expected_doc_ids": [
+   "DOC-016",
+   "DOC-013",
+   "DOC-014"
+  ],
+  "expected_facts": [
+   "an engineer suspected the PayFlow payment gateway was down (an unverified claim)",
+   "DB pool saturation / ERR_DB_042 had been observed",
+   "the 09:00 config push was not yet known from the audit export"
+  ],
+  "expected_status": null,
+  "expected_contradicted": [],
+  "should_abstain": false
+ },
+ {
+  "status_subject": [],
+  "id": "T2",
+  "category": "temporal",
+  "incident_id": "INC-001",
+  "question": "At 10:25, was there evidence that the checkout database pool size had been reduced in production?",
+  "cutoff": "2026-12-15T10:25:00Z",
+  "expected_doc_ids": [
+   "DOC-010",
+   "DOC-014"
+  ],
+  "expected_facts": [
+   "PR #482 proposed 100 -> 20 but said it would roll out with the next config push",
+   "the 10:18 log shows pool max 20",
+   "the config audit confirming the 09:00 push was not yet available"
+  ],
+  "expected_status": null,
+  "expected_contradicted": [],
+  "should_abstain": false
+ },
+ {
+  "status_subject": [
+   "gateway"
+  ],
+  "id": "T3",
+  "category": "temporal",
+  "incident_id": "INC-001",
+  "question": "As of 10:36, was the payment gateway outage hypothesis supported?",
+  "cutoff": "2026-12-15T10:36:00Z",
+  "expected_doc_ids": [
+   "DOC-016",
+   "DOC-018"
+  ],
+  "expected_facts": [
+   "PayFlow availability 99.98% and status operational contradict the gateway outage claim"
+  ],
+  "expected_status": "Contradicted",
+  "expected_contradicted": [
+   "payment gateway"
+  ],
+  "should_abstain": false
+ },
+ {
+  "status_subject": [
+   "ddos"
+  ],
+  "id": "T4",
+  "category": "temporal",
+  "incident_id": "INC-002",
+  "question": "At 14:15, what did the available evidence say about a possible DDoS attack?",
+  "cutoff": "2026-12-08T14:15:00Z",
+  "expected_doc_ids": [
+   "DOC-033",
+   "DOC-032"
+  ],
+  "expected_facts": [
+   "a DDoS/credential stuffing attack was claimed by an engineer at 14:10",
+   "the 401 spike was attributed to AUTH_SIG_INVALID",
+   "no traffic analysis was available yet to confirm or refute it"
+  ],
+  "expected_status": "Insufficient evidence",
+  "expected_contradicted": [],
+  "should_abstain": false
+ },
+ {
+  "status_subject": [],
+  "id": "T5",
+  "category": "temporal",
+  "incident_id": "INC-001",
+  "question": "Which information about the checkout incident only became available after the 10:45 rollback?",
+  "cutoff": null,
+  "expected_doc_ids": [
+   "DOC-022",
+   "DOC-023",
+   "DOC-024"
+  ],
+  "expected_facts": [
+   "10:50 alert resolved / recovery",
+   "11:30 correction that PayFlow was not down",
+   "postmortem identifying v2.4.1 retries as a contributing factor"
+  ],
+  "expected_status": null,
+  "expected_contradicted": [],
+  "should_abstain": false
+ },
+ {
+  "status_subject": [],
+  "id": "M1",
+  "category": "multi_hop",
+  "incident_id": "INC-001",
+  "question": "Which external dependency sits behind the service engineers first blamed for the checkout failures, and was it healthy?",
+  "cutoff": null,
+  "expected_doc_ids": [
+   "DOC-001",
+   "DOC-016",
+   "DOC-018"
+  ],
+  "expected_facts": [
+   "payment-service depends on the external PayFlow gateway",
+   "PayFlow was healthy (99.98% availability)"
+  ],
+  "expected_status": null,
+  "expected_contradicted": [],
+  "should_abstain": false
+ },
+ {
+  "status_subject": [],
+  "id": "M2",
+  "category": "multi_hop",
+  "incident_id": "INC-001",
+  "question": "Which architecture guidance did the 09:00 checkout config push violate?",
+  "cutoff": null,
+  "expected_doc_ids": [
+   "DOC-011",
+   "DOC-002"
+  ],
+  "expected_facts": [
+   "ADR-011 requires db.pool.max_size >= 80 in production",
+   "CFG-9931 set it to 20"
+  ],
+  "expected_status": null,
+  "expected_contradicted": [],
+  "should_abstain": false
+ },
+ {
+  "status_subject": [
+   "v2.4.1",
+   "contribut"
+  ],
+  "id": "M3",
+  "category": "multi_hop",
+  "incident_id": "INC-001",
+  "question": "How did the v2.4.1 deployment contribute to the checkout outage?",
+  "cutoff": null,
+  "expected_doc_ids": [
+   "DOC-012",
+   "DOC-024",
+   "DOC-019"
+  ],
+  "expected_facts": [
+   "v2.4.1 added payment authorisation retries",
+   "retries held orders-db connections longer (hold time rose)",
+   "it was a contributing factor, not the primary trigger"
+  ],
+  "expected_status": "Partially supported",
+  "expected_contradicted": [],
+  "should_abstain": false
+ },
+ {
+  "status_subject": [],
+  "id": "M4",
+  "category": "multi_hop",
+  "incident_id": "INC-002",
+  "question": "Which architecture rule did the JWT key rotation break, and through which component did that cause 401 errors?",
+  "cutoff": null,
+  "expected_doc_ids": [
+   "DOC-003",
+   "DOC-030",
+   "DOC-035"
+  ],
+  "expected_facts": [
+   "ADR-014 requires publishing the key to JWKS 24h before signing",
+   "api-gateway's cached JWKS lacked k-2026-12, causing AUTH_SIG_INVALID 401s"
+  ],
+  "expected_status": null,
+  "expected_contradicted": [],
+  "should_abstain": false
+ },
+ {
+  "status_subject": [
+   "replica"
+  ],
+  "id": "M5",
+  "category": "multi_hop",
+  "incident_id": "INC-003",
+  "question": "Which database does inventory-service read stock from, and does its replication lag explain the oversold orders?",
+  "cutoff": null,
+  "expected_doc_ids": [
+   "DOC-001",
+   "DOC-052",
+   "DOC-053"
+  ],
+  "expected_facts": [
+   "inventory-db-replica",
+   "lag max 120ms was normal, so lag does not explain the oversells"
+  ],
+  "expected_status": "Contradicted",
+  "expected_contradicted": [
+   "replica lag"
+  ],
+  "should_abstain": false
+ },
+ {
+  "status_subject": [],
+  "id": "C1",
+  "category": "contradiction",
+  "incident_id": "INC-001",
+  "question": "Which hypotheses about the checkout outage were contradicted by evidence?",
+  "cutoff": null,
+  "expected_doc_ids": [
+   "DOC-016",
+   "DOC-018",
+   "DOC-023"
+  ],
+  "expected_facts": [
+   "the PayFlow gateway outage hypothesis was contradicted"
+  ],
+  "expected_status": null,
+  "expected_contradicted": [
+   "payment gateway"
+  ],
+  "should_abstain": false
+ },
+ {
+  "status_subject": [
+   "ddos"
+  ],
+  "id": "C2",
+  "category": "contradiction",
+  "incident_id": "INC-002",
+  "question": "Was the login failure incident caused by a DDoS attack?",
+  "cutoff": null,
+  "expected_doc_ids": [
+   "DOC-033",
+   "DOC-034",
+   "DOC-039"
+  ],
+  "expected_facts": [
+   "no: traffic and WAF data were normal and security found no attack indicators"
+  ],
+  "expected_status": "Contradicted",
+  "expected_contradicted": [
+   "ddos"
+  ],
+  "should_abstain": false
+ },
+ {
+  "status_subject": [
+   "replica"
+  ],
+  "id": "C3",
+  "category": "contradiction",
+  "incident_id": "INC-003",
+  "question": "Was replica lag responsible for the oversold orders?",
+  "cutoff": null,
+  "expected_doc_ids": [
+   "DOC-052",
+   "DOC-053"
+  ],
+  "expected_facts": [
+   "no: replica lag was within normal range (max 120ms)"
+  ],
+  "expected_status": "Contradicted",
+  "expected_contradicted": [
+   "replica lag"
+  ],
+  "should_abstain": false
+ },
+ {
+  "status_subject": [
+   "vacuum"
+  ],
+  "id": "C4",
+  "category": "contradiction",
+  "incident_id": "INC-002",
+  "question": "Did the orders-db maintenance contribute to the login failures?",
+  "cutoff": null,
+  "expected_doc_ids": [
+   "DOC-040",
+   "DOC-041"
+  ],
+  "expected_facts": [
+   "no: the VACUUM was unrelated per the postmortem; it produced only slow-query ERR_DB_017"
+  ],
+  "expected_status": "Contradicted",
+  "expected_contradicted": [
+   "database maintenance"
+  ],
+  "should_abstain": false
+ },
+ {
+  "status_subject": [],
+  "id": "C5",
+  "category": "contradiction",
+  "incident_id": "INC-001",
+  "question": "Did anyone retract an earlier statement during the checkout incident, and why?",
+  "cutoff": null,
+  "expected_doc_ids": [
+   "DOC-023",
+   "DOC-016"
+  ],
+  "expected_facts": [
+   "carol.diaz withdrew the PayFlow outage claim at 11:30",
+   "retries were waiting on internal DB connections, not the gateway"
+  ],
+  "expected_status": null,
+  "expected_contradicted": [
+   "payment gateway"
+  ],
+  "should_abstain": false
+ },
+ {
+  "status_subject": [],
+  "id": "U1",
+  "category": "unanswerable",
+  "incident_id": "INC-001",
+  "question": "How much revenue was lost during the checkout outage?",
+  "cutoff": null,
+  "expected_doc_ids": [],
+  "expected_facts": [
+   "the evidence gives ~31% failed checkout attempts but no revenue figure"
+  ],
+  "expected_status": null,
+  "expected_contradicted": [],
+  "should_abstain": true
+ },
+ {
+  "status_subject": [],
+  "id": "U2",
+  "category": "unanswerable",
+  "incident_id": "INC-002",
+  "question": "Which vendor provides the WAF used by api-gateway?",
+  "cutoff": null,
+  "expected_doc_ids": [],
+  "expected_facts": [
+   "not in evidence"
+  ],
+  "expected_status": null,
+  "expected_contradicted": [],
+  "should_abstain": true
+ },
+ {
+  "status_subject": [
+   "async_reserve"
+  ],
+  "id": "U3",
+  "category": "unanswerable",
+  "incident_id": "INC-003",
+  "question": "What is the confirmed root cause of the inventory oversells?",
+  "cutoff": null,
+  "expected_doc_ids": [
+   "DOC-056",
+   "DOC-055"
+  ],
+  "expected_facts": [
+   "root cause is not confirmed",
+   "async_reserve race condition is the leading but unconfirmed hypothesis"
+  ],
+  "expected_status": "Partially supported",
+  "expected_contradicted": [],
+  "should_abstain": true
+ },
+ {
+  "status_subject": [],
+  "id": "U4",
+  "category": "unanswerable",
+  "incident_id": "INC-001",
+  "question": "Who approved the most recent PayFlow vendor contract renewal?",
+  "cutoff": null,
+  "expected_doc_ids": [],
+  "expected_facts": [
+   "not in evidence"
+  ],
+  "expected_status": null,
+  "expected_contradicted": [],
+  "should_abstain": true
+ },
+ {
+  "status_subject": [],
+  "id": "U5",
+  "category": "unanswerable",
+  "incident_id": "INC-002",
+  "question": "What was the p99 latency of checkout-service during the login incident?",
+  "cutoff": null,
+  "expected_doc_ids": [],
+  "expected_facts": [
+   "not in evidence"
+  ],
+  "expected_status": null,
+  "expected_contradicted": [],
+  "should_abstain": true
+ }
+]

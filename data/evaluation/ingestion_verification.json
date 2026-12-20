@@ -1,0 +1,23 @@
+{
+ "dense_count": 59,
+ "sparse_count": 59,
+ "expected": 59,
+ "dense_top5": [
+  "DOC-020#c0",
+  "DOC-021#c0",
+  "DOC-024#c0",
+  "DOC-012#c0",
+  "DOC-017#c0"
+ ],
+ "sparse_top5": [
+  "DOC-024#c0",
+  "DOC-020#c0",
+  "DOC-021#c0",
+  "DOC-014#c0",
+  "DOC-022#c0"
+ ],
+ "incident_filter_ok": true,
+ "temporal_hits": 18,
+ "temporal_leaks": [],
+ "DOC-019_hidden_at_1025": true
+}
