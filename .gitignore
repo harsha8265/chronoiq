@@ -1,0 +1,10 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+logs/
+*.log
+.streamlit/secrets.toml
+data/graph/*.html
+data/evaluation/run_log*.txt
