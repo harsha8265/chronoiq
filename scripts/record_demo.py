@@ -52,6 +52,10 @@ NARRATION = [
                        "inference, not proof."),
     ("chat", "The same system also works as a chat. Back at 10:25, I ask whether the payment gateway was responsible. "
              "It answers only from evidence available at that moment, and lists its sources with their observation times."),
+    ("tracing", "Every investigation is traced in LangSmith. This view is built from the LangSmith trace of the chat "
+                "question I just asked, pulled through the LangSmith API. It shows each LangGraph node, the dense and "
+                "sparse Pinecone searches, graph ranking, reranking, and the single model call, with the time each step "
+                "took. Tracing showed me that model calls dominated latency, which is what led to the single call mode."),
     ("evaluation", "For evaluation, I built a 25 question benchmark and compared six variants. Dense and hybrid RAG put "
                    "about 60 percent future evidence into context, and cited it. The temporal variants had zero. "
                    "Ablations show reranking is the largest retrieval gain, the graph adds 10 points of recall when "
@@ -60,7 +64,7 @@ NARRATION = [
                    "tuned on this same benchmark, and simple temporal RAG is still slightly more accurate on plain answers."),
     ("ai_tools", "I built this with Claude Code in VS Code. It scaffolded the repository, wrote the pipeline and 29 "
                  "tests, and debugged a model tool choice error, rate limits, and a LangSmith endpoint issue. It also "
-                 "caught a graph bug, and bugs in my own evaluation harness. Every step is traced in LangSmith."),
+                 "caught a graph bug, and bugs in my own evaluation harness, and I reviewed and committed every change myself."),
     ("close", "The key ideas are time of knowledge as a retrieval filter, provenance on every graph edge, and an honest "
               "benchmark. Next, I would route between single call and full modes, and add live Slack, Jira, and GitHub "
               "connectors. Thanks for watching."),
@@ -89,6 +93,64 @@ $s.SetOutputToNull()
         with wave.open(str(clips / f"{name}.wav")) as w:
             out[name] = w.getnframes() / w.getframerate()
     return out
+
+
+HIDE = ("Runnable", "ChatPromptTemplate", "PydanticOutputParser", "JsonOutputParser", "RunnableLambda")
+COLORS = {"chain": "#257de0", "retriever": "#f47230", "llm": "#00a888", "tool": "#6a4ce2", "parser": "#999999"}
+
+
+def build_trace_view(path: Path) -> str:
+    """Render the latest single-call investigation trace (fetched from the LangSmith API) as a waterfall page."""
+    import html
+    import warnings
+    warnings.filterwarnings("ignore")
+    from langsmith import Client
+    client = Client()
+    root = None
+    for _ in range(20):  # wait for the trace to finish ingesting
+        roots = [r for r in client.list_runs(project_name="chronoiq-local", is_root=True, limit=10)
+                 if r.name.startswith("chronoiq_investigation") and r.end_time]
+        if roots:
+            root = roots[0]
+            runs = list(client.list_runs(trace_id=root.trace_id))
+            if len(runs) > 5 and all(r.end_time for r in runs):
+                break
+        time.sleep(1.5)
+    byid = {r.id: r for r in runs}
+
+    def depth(r):
+        d = 0
+        while r.parent_run_id in byid:
+            r, d = byid[r.parent_run_id], d + 1
+        return d
+
+    t0, t1 = root.start_time, root.end_time
+    total = (t1 - t0).total_seconds()
+    shown = sorted((r for r in runs if not r.name.startswith(HIDE)), key=lambda r: (r.start_time, depth(r)))
+    rows = []
+    for r in shown:
+        st, du = (r.start_time - t0).total_seconds(), ((r.end_time or t1) - r.start_time).total_seconds()
+        tok = getattr(r, "total_tokens", None)
+        extra = f" · {tok:,} tokens" if tok else ""
+        rows.append(f'<tr><td style="padding-left:{depth(r) * 18 + 8}px">{html.escape(r.name)}</td>'
+                    f'<td class="t">{r.run_type}</td><td class="bar"><div style="margin-left:{st / total * 100:.2f}%;'
+                    f'width:{max(du / total * 100, 0.4):.2f}%;background:{COLORS.get(r.run_type, "#999")}"></div></td>'
+                    f'<td class="d">{du:.2f}s{extra}</td></tr>')
+    meta = root.extra.get("metadata", {}) if root.extra else {}
+    page = f"""<!doctype html><html><head><meta charset="utf-8"><style>
+body{{font-family:Segoe UI,Arial,sans-serif;margin:28px 40px;color:#191919}} h1{{font-size:22px;margin:0}}
+.sub{{color:#555;margin:6px 0 18px}} table{{border-collapse:collapse;width:100%;font-size:13.5px}}
+td{{padding:4px 8px;border-bottom:1px solid #eee;white-space:nowrap}} td.t{{color:#666;width:70px}}
+td.d{{width:190px;text-align:right;color:#333}} td.bar{{width:52%}} td.bar div{{height:12px;border-radius:3px}}
+.legend span{{display:inline-block;margin-right:16px}} .legend i{{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:5px;vertical-align:-1px}}
+</style></head><body>
+<h1>LangSmith trace · {html.escape(root.name)}</h1>
+<div class="sub">Data fetched from the LangSmith API (project chronoiq-local) · {len(runs)} spans ({len(shown)} shown, generic runnables hidden)
+ · total {total:.1f}s · incident {html.escape(str(meta.get('incident_id')))} · cutoff {html.escape(str(meta.get('cutoff')))} · tags {html.escape(', '.join(root.tags or []))}</div>
+<div class="sub legend">{''.join(f'<span><i style="background:{c}"></i>{k}</span>' for k, c in COLORS.items())}</div>
+<table>{''.join(rows)}</table></body></html>"""
+    path.write_text(page, encoding="utf-8")
+    return path.resolve().as_uri()
 
 
 class Director:
@@ -206,7 +268,17 @@ def run(url: str, shots: Path) -> tuple[Path, dict[str, float]]:
             pg.wait_for_timeout(1000)
             pg.screenshot(path=str(shots / "7_chat_1025.png"))
 
+        def tracing(pg):
+            uri = build_trace_view(OUT / "trace_view.html")
+            pg.goto(uri, wait_until="load")
+            pg.wait_for_timeout(1500)
+            pg.screenshot(path=str(shots / "9_trace.png"))
+            smooth_scroll(pg, 400, pause=300)
+
         def evaluation(pg):
+            pg.goto(url, wait_until="domcontentloaded")
+            pg.get_by_role("button", name="Investigate / re-run").wait_for(timeout=60000)
+            pg.wait_for_timeout(1200)
             pg.get_by_role("tab", name="Evaluation").click()
             pg.wait_for_timeout(int(durations["evaluation"] * 450))
             pg.screenshot(path=str(shots / "8_evaluation.png"))
@@ -224,7 +296,7 @@ def run(url: str, shots: Path) -> tuple[Path, dict[str, float]]:
         for name, fn in [("intro", intro), ("architecture", architecture), ("time_machine", time_machine),
                          ("investigate", investigate), ("hypotheses_timeline", hypotheses_timeline),
                          ("evidence", evidence), ("cutoff_forward", cutoff_forward), ("chat", chat),
-                         ("evaluation", evaluation), ("ai_tools", ai_tools), ("close", close)]:
+                         ("tracing", tracing), ("evaluation", evaluation), ("ai_tools", ai_tools), ("close", close)]:
             d.segment(name, fn)
         video_path = Path(page.video.path())
         ctx.close()
