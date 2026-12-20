@@ -1,42 +1,54 @@
 # ChronoIQ architecture
 
 ```mermaid
-flowchart LR
-  subgraph Ingestion
-    G[dataset_generator<br/>60 synthetic docs + 33 events] --> C[clean · dedupe · chunk]
-    C --> PD[(Pinecone dense<br/>llama-text-embed-v2)]
-    C --> PS[(Pinecone sparse<br/>pinecone-sparse-english-v0)]
-    G --> KG[(NetworkX temporal<br/>MultiDiGraph)]
-  end
-  subgraph Retrieval["Retrieval (cutoff enforced at every step)"]
-    Q[planner queries] --> D[dense top-20] & S[sparse top-20]
-    D & S --> F[RRF fusion]
-    D & S --> GX[2-hop graph proximity ranking<br/>on eligible subgraph]
-    GX --> F
-    F --> R[bge-reranker-v2-m3]
-    R --> V[deterministic temporal<br/>validation → E01..E10]
-  end
-  PD --> D
-  PS --> S
-  KG --> GX
-  V --> W[LangGraph workflow]
-  W --> UI[Streamlit dashboard]
+flowchart TB
+  G["Synthetic corpus<br/>60 records · 33 events"] --> C["Clean · dedupe · chunk<br/>1 record = 1 chunk"]
+  C --> PD[("Pinecone dense<br/>llama-text-embed-v2")]
+  C --> PS[("Pinecone sparse<br/>pinecone-sparse-english-v0")]
+  G --> KG[("Temporal knowledge graph<br/>NetworkX · 150 nodes")]
+  Q(["Question + incident + observation cutoff"]) --> D["Dense top-20"]
+  Q --> S["Sparse top-20"]
+  PD -.-> D
+  PS -.-> S
+  KG -.-> GR["2-hop graph<br/>proximity ranking"]
+  D --> GR
+  S --> GR
+  D --> F["Reciprocal Rank Fusion"]
+  S --> F
+  GR --> F
+  F --> R["Rerank<br/>bge-reranker-v2-m3"] --> V["Temporal validation → evidence E01–E10"]
+  V --> T["Timeline (observed events only)"] --> H["Hypotheses + evidence assessment"] --> RP["Report with citations"] --> CV["Citation verification"] --> UI(["Streamlit dashboard + Chat"])
+  classDef ing fill:#e8f1fc,stroke:#257de0,color:#191919
+  classDef ret fill:#fff3e6,stroke:#f47230,color:#191919
+  classDef agt fill:#e6f7f2,stroke:#00a888,color:#191919
+  classDef io fill:#f2f2f2,stroke:#666666,color:#191919
+  class G,C,PD,PS,KG ing
+  class D,S,GR,F,R,V ret
+  class T,H,RP,CV agt
+  class Q,UI io
 ```
 
-## Investigation workflow (LangGraph)
+Colours: blue = ingestion, orange = retrieval (cutoff enforced), green = LangGraph investigation.
+
+## Investigation modes (LangGraph)
 
 ```mermaid
-stateDiagram-v2
-  [*] --> plan: Haiku – objectives + 2-4 queries
-  plan --> retrieve
-  retrieve --> timeline: deterministic, from events observed ≤ cutoff
-  timeline --> hypothesize: Sonnet
-  hypothesize --> assess: Sonnet – supporting / contradicting / missing + status
-  assess --> critic: Haiku
-  critic --> retrieve: needs more evidence & iteration < 2
-  critic --> report: Sonnet
-  report --> verify: citation checks + Haiku grounding
-  verify --> [*]
+flowchart TB
+  subgraph ONE["Single-call mode · 1 model call · P95 10.8s · default"]
+    direction LR
+    c1["Rule-based<br/>query plan"] --> c2["Retrieve"] --> c3["Timeline"] --> c4["Investigator<br/>Sonnet"] --> c5["Citation<br/>checks"]
+  end
+  subgraph FAST["Fast mode · 3 model calls · P95 24s"]
+    direction LR
+    b1["Plan<br/>Haiku"] --> b2["Retrieve"] --> b3["Timeline"] --> b4["Analyst<br/>Sonnet"] --> b5["Report<br/>Sonnet"] --> b6["Citation<br/>checks"]
+  end
+  subgraph FULL["Full mode · ~8 model calls · P95 90s"]
+    direction LR
+    a1["Plan<br/>Haiku"] --> a2["Retrieve"] --> a3["Timeline"] --> a4["Hypotheses<br/>Sonnet"] --> a5["Assess<br/>Sonnet"] --> a6{"Critic<br/>Haiku"}
+    a6 -- "more evidence<br/>(max 2 loops)" --> a2
+    a6 --> a7["Report<br/>Sonnet"] --> a8["Grounding check<br/>Haiku"]
+  end
+  ONE ~~~ FAST ~~~ FULL
 ```
 
 ## Hindsight-free guarantees

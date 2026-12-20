@@ -60,6 +60,16 @@ The data is synthetic, built for a fictional company (Northwind Market), and gen
 
 ## 6. Architecture
 
+![ChronoIQ architecture](https://raw.githubusercontent.com/harsha8265/chronoiq/main/docs/images/architecture.png)
+
+*Figure 1. Architecture. Blue = ingestion, orange = retrieval (observation cutoff enforced), green = LangGraph investigation.*
+
+![Investigation modes](https://raw.githubusercontent.com/harsha8265/chronoiq/main/docs/images/workflow.png)
+
+*Figure 2. The three LangGraph investigation modes, with model calls and measured P95 latency.*
+
+Text version of the pipeline:
+
 ```mermaid
 flowchart LR
   Q[question + incident + cutoff] --> P[Planner]

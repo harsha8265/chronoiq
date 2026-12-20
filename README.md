@@ -27,6 +27,12 @@ ChronoIQ is an evidence-grounded investigation engine for production incidents. 
 
 Details: [docs/architecture.md](docs/architecture.md) · [docs/rag_framework.md](docs/rag_framework.md) · [docs/demo_script.md](docs/demo_script.md) · [evaluation report](data/evaluation/evaluation_report.md) · [evaluation validity](docs/evaluation_validity.md)
 
+## Architecture
+
+![ChronoIQ architecture](docs/images/architecture.png)
+
+![Investigation modes](docs/images/workflow.png)
+
 ## Technology stack
 
 Python 3.11 · LangGraph · LangChain (langchain-openai through OpenRouter) · Pydantic · Pinecone serverless with integrated `llama-text-embed-v2`, `pinecone-sparse-english-v0` and `bge-reranker-v2-m3` · NetworkX · Streamlit · Plotly · PyVis · Pytest. Default models: `anthropic/claude-sonnet-5.5` for reasoning and `anthropic/claude-haiku-5.5` for planner, critic, verifier and judge. Both can be changed in `.env`.

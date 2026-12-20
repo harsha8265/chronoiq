@@ -1,0 +1,25 @@
+flowchart TB
+  G["Synthetic corpus<br/>60 records · 33 events"] --> C["Clean · dedupe · chunk<br/>1 record = 1 chunk"]
+  C --> PD[("Pinecone dense<br/>llama-text-embed-v2")]
+  C --> PS[("Pinecone sparse<br/>pinecone-sparse-english-v0")]
+  G --> KG[("Temporal knowledge graph<br/>NetworkX · 150 nodes")]
+  Q(["Question + incident + observation cutoff"]) --> D["Dense top-20"]
+  Q --> S["Sparse top-20"]
+  PD -.-> D
+  PS -.-> S
+  KG -.-> GR["2-hop graph<br/>proximity ranking"]
+  D --> GR
+  S --> GR
+  D --> F["Reciprocal Rank Fusion"]
+  S --> F
+  GR --> F
+  F --> R["Rerank<br/>bge-reranker-v2-m3"] --> V["Temporal validation → evidence E01–E10"]
+  V --> T["Timeline (observed events only)"] --> H["Hypotheses + evidence assessment"] --> RP["Report with citations"] --> CV["Citation verification"] --> UI(["Streamlit dashboard + Chat"])
+  classDef ing fill:#e8f1fc,stroke:#257de0,color:#191919
+  classDef ret fill:#fff3e6,stroke:#f47230,color:#191919
+  classDef agt fill:#e6f7f2,stroke:#00a888,color:#191919
+  classDef io fill:#f2f2f2,stroke:#666666,color:#191919
+  class G,C,PD,PS,KG ing
+  class D,S,GR,F,R,V ret
+  class T,H,RP,CV agt
+  class Q,UI io

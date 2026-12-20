@@ -1,0 +1,16 @@
+flowchart TB
+  subgraph ONE["Single-call mode · 1 model call · P95 10.8s · default"]
+    direction LR
+    c1["Rule-based<br/>query plan"] --> c2["Retrieve"] --> c3["Timeline"] --> c4["Investigator<br/>Sonnet"] --> c5["Citation<br/>checks"]
+  end
+  subgraph FAST["Fast mode · 3 model calls · P95 24s"]
+    direction LR
+    b1["Plan<br/>Haiku"] --> b2["Retrieve"] --> b3["Timeline"] --> b4["Analyst<br/>Sonnet"] --> b5["Report<br/>Sonnet"] --> b6["Citation<br/>checks"]
+  end
+  subgraph FULL["Full mode · ~8 model calls · P95 90s"]
+    direction LR
+    a1["Plan<br/>Haiku"] --> a2["Retrieve"] --> a3["Timeline"] --> a4["Hypotheses<br/>Sonnet"] --> a5["Assess<br/>Sonnet"] --> a6{"Critic<br/>Haiku"}
+    a6 -- "more evidence<br/>(max 2 loops)" --> a2
+    a6 --> a7["Report<br/>Sonnet"] --> a8["Grounding check<br/>Haiku"]
+  end
+  ONE ~~~ FAST ~~~ FULL
