@@ -205,6 +205,19 @@ def retrieve(queries: list[str], incident_id: str | None, cutoff_ts: int | None,
             rankings[f"sparse:{qi}"] = pinecone_search(s.sparse_index, q, s.retrieval_top_k, flt, s)
     timings["pinecone"] = (time.perf_counter() - t) * 1000
 
+    paths: dict[str, str] = {}
+    if cfg.graph:
+        # Graph proximity is a third ranked list in RRF: documents 1-2 hops from the top vector hits
+        # (and from entities named in the query) are promoted, and new ones become candidates.
+        t = time.perf_counter()
+        first = [cid for cid, *_ in rrf_fuse(rankings, k=s.rrf_k) if cid in store]
+        seed_docs = list(dict.fromkeys(store[c].doc_id for c in first))[:5]
+        expanded, _ = graph_expand(seed_docs, " ".join(queries), cutoff_ts if cfg.temporal else None,
+                                   incident_id if cfg.temporal else None, s.graph_max_hops, limit=s.retrieval_top_k)
+        rankings["graph"] = [c for doc_id, _ in expanded for c in store if store[c].doc_id == doc_id]
+        paths = dict(expanded)
+        timings["graph"] = (time.perf_counter() - t) * 1000
+
     fused = rrf_fuse(rankings, k=s.rrf_k)
     evidence: list[Evidence] = []
     for cid, score, ranks in fused:
@@ -214,24 +227,6 @@ def retrieve(queries: list[str], incident_id: str | None, cutoff_ts: int | None,
         best = {m: min(r for k, r in ranks.items() if k.startswith(m)) for m in methods}
         evidence.append(to_evidence(store[cid], methods, best, round(score, 5)))
     candidates = len(evidence)
-
-    paths: dict[str, str] = {}
-    if cfg.graph:
-        t = time.perf_counter()
-        seed_docs = [e.doc_id for e in evidence[:8]]
-        expanded, _ = graph_expand(seed_docs, " ".join(queries), cutoff_ts if cfg.temporal else None,
-                                   incident_id if cfg.temporal else None, s.graph_max_hops)
-        have = {e.doc_id for e in evidence}
-        for doc_id, path in expanded:
-            paths[doc_id] = path
-            if doc_id in have:
-                for e in evidence:
-                    if e.doc_id == doc_id and "graph" not in e.methods:
-                        e.methods.append("graph")
-                continue
-            for cid in (c for c in store if store[c].doc_id == doc_id):
-                evidence.append(to_evidence(store[cid], ["graph"], {}, 0.0))
-        timings["graph"] = (time.perf_counter() - t) * 1000
 
     if cfg.temporal:
         evidence = validate_temporal(evidence, cutoff_ts)
