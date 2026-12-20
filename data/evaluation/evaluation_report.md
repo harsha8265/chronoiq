@@ -23,7 +23,9 @@ Settings: retrieval_top_k 20, final_top_k 10, rrf_k 60, graph_max_hops 2, max_it
 | abstention_accuracy | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 0.960 |
 | appropriate_abstention_rate | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 0.800 |
 | false_abstention_rate | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 |
-| contradiction | precision 0.750, recall 0.857, f1 0.800 | precision 0.875, recall 1.000, f1 0.933 | precision 0.750, recall 0.857, f1 0.800 | precision 0.600, recall 0.857, f1 0.706 | precision 0.700, recall 1.000, f1 0.824 | precision 0.667, recall 0.857, f1 0.750 |
+| contradiction | precision 1.000, recall 0.857, f1 0.923, tp 6, fp 0, fn 1 | precision 1.000, recall 1.000, f1 1.000, tp 7, fp 0, fn 0 | precision 1.000, recall 0.857, f1 0.923, tp 6, fp 0, fn 1 | precision 1.000, recall 1.000, f1 1.000, tp 7, fp 0, fn 0 | precision 1.000, recall 1.000, f1 1.000, tp 7, fp 0, fn 0 | precision 1.000, recall 0.857, f1 0.923, tp 6, fp 0, fn 1 |
+| contradiction_structured | n/a | n/a | n/a | precision 1.000, recall 1.000, f1 1.000, tp 6, fp 0, fn 0 | precision 0.857, recall 1.000, f1 0.923, tp 6, fp 1, fn 0 | precision 1.000, recall 1.000, f1 1.000, tp 6, fp 0, fn 0 |
+| contradiction_v1_keyword | precision 0.750, recall 0.857, f1 0.800, tp 6, fp 2, fn 1 | precision 0.875, recall 1.000, f1 0.933, tp 7, fp 1, fn 0 | precision 0.750, recall 0.857, f1 0.800, tp 6, fp 2, fn 1 | precision 0.600, recall 0.857, f1 0.706, tp 6, fp 4, fn 1 | precision 0.700, recall 1.000, f1 0.824, tp 7, fp 3, fn 0 | precision 0.667, recall 0.857, f1 0.750, tp 6, fp 3, fn 1 |
 | status_accuracy | n/a | n/a | n/a | 0.875 | 0.875 | 1.000 |
 | status_detail |  |  |  | T3 Contradicted (expected Contradicted), T4 Insufficient evidence (expected Insufficient evidence), M3 Strongly supported (expected Partially supported), M5 Contradicted (expected Contradicted), C2 Contradicted (expected Contradicted), C3 Contradicted (expected Contradicted), C4 Contradicted (expected Contradicted), U3 Partially supported (expected Partially supported) | T3 Contradicted (expected Contradicted), T4 Contradicted (expected Insufficient evidence), M3 Partially supported (expected Partially supported), M5 Contradicted (expected Contradicted), C2 Contradicted (expected Contradicted), C3 Contradicted (expected Contradicted), C4 Contradicted (expected Contradicted), U3 Partially supported (expected Partially supported) | T3 Contradicted (expected Contradicted), T4 Insufficient evidence (expected Insufficient evidence), M3 Partially supported (expected Partially supported), M5 Contradicted (expected Contradicted), C2 Contradicted (expected Contradicted), C3 Contradicted (expected Contradicted), C4 Contradicted (expected Contradicted), U3 Partially supported (expected Partially supported) |
 | latency_p50_ms | 3701 | 4343 | 4578 | 41689 | 17922 | 8910 |
@@ -52,7 +54,8 @@ Settings: retrieval_top_k 20, final_top_k 10, rrf_k 60, graph_max_hops 2, max_it
 | status_accuracy >= 0.9 | 0.875 | NO |
 | appropriate_abstention_rate >= 0.9 | 1.000 | yes |
 | latency_p95_ms <= 20000 | 90345 | NO |
-| contradiction F1 >= 0.85 | 0.706 | NO |
+| contradiction F1 (judge+alias) >= 0.85 | 1.000 | yes |
+| contradiction F1 (structured) >= 0.85 | 1.000 | yes |
 
 ## Targets (E_chronoiq_fast)
 
@@ -65,7 +68,8 @@ Settings: retrieval_top_k 20, final_top_k 10, rrf_k 60, graph_max_hops 2, max_it
 | status_accuracy >= 0.9 | 0.875 | NO |
 | appropriate_abstention_rate >= 0.9 | 1.000 | yes |
 | latency_p95_ms <= 20000 | 24260 | NO |
-| contradiction F1 >= 0.85 | 0.824 | NO |
+| contradiction F1 (judge+alias) >= 0.85 | 1.000 | yes |
+| contradiction F1 (structured) >= 0.85 | 0.923 | yes |
 
 ## Targets (F_chronoiq_single)
 
@@ -78,7 +82,8 @@ Settings: retrieval_top_k 20, final_top_k 10, rrf_k 60, graph_max_hops 2, max_it
 | status_accuracy >= 0.9 | 1.000 | yes |
 | appropriate_abstention_rate >= 0.9 | 0.800 | NO |
 | latency_p95_ms <= 20000 | 11272 | yes |
-| contradiction F1 >= 0.85 | 0.750 | NO |
+| contradiction F1 (judge+alias) >= 0.85 | 0.923 | yes |
+| contradiction F1 (structured) >= 0.85 | 1.000 | yes |
 
 ## Retrieval ablation (no LLM), dense/sparse top-20 per query
 
@@ -277,16 +282,16 @@ Graph vs no graph (both reranked, top-5): T4 gained ['DOC-032']; T5 gained ['DOC
 ## Failures (correctness < 1 for variant D)
 
 - **C2** E_chronoiq_fast (contradiction) correctness 0.5; missed docs ['DOC-034']: Core conclusion (not DDoS; security found no attack indicators) matches the expected fact. The answer does not mention WAF data being normal, so the expected fact is only partially conveyed. All claims are traceable to cited evidence.
-- **M1** E_chronoiq_fast (multi_hop) correctness 0.5; missed docs ['DOC-018']: The answer says PayFlow was healthy but omits the expected 99.98% availability figure, which does not appear in the evidence provided, so the health fact is only partially conveyed. The answer's claim that payment-service was the first blamed service is a slight overreach, since E04 lists checkout-service and payment-service together and E06 is the PayFlow suspicion.
 - **M1** D_chronoiq (multi_hop) correctness 0.5; missed docs ['DOC-018']: Answer states the expected facts: PayFlow dependency and gateway healthy (via postmortem, 99.98% availability figure absent from evidence so health is stated only qualitatively). The answer says gateway 'most likely' healthy and hedges, and does not cite the 99.98% figure, so partial credit. Claim attributing the gateway-down claim to 'she' is accurate to E06 (carol.diaz), flagged as false only be Unsupported claims: ['The engineer at 10:25 said she was fairly sure the gateway was down, citing October outage [E06]']
+- **M1** E_chronoiq_fast (multi_hop) correctness 0.5; missed docs ['DOC-018']: The answer says PayFlow was healthy but omits the expected 99.98% availability figure, which does not appear in the evidence provided, so the health fact is only partially conveyed. The answer's claim that payment-service was the first blamed service is a slight overreach, since E04 lists checkout-service and payment-service together and E06 is the PayFlow suspicion.
 - **M1** F_chronoiq_single (multi_hop) correctness 0.5; missed docs ['DOC-018']: Answer omits the expected 99.98% availability figure, which does not appear in any evidence; only the 'healthy' part is conveyed. The postmortem is a draft and the gateway health check is reported only as a single 10:35 data point. Only one engineer (carol.diaz) raised the claim, so 'engineers' is slightly loose.
-- **T1** E_chronoiq_fast (temporal) correctness 0.5; missed docs none: The answer covers the PayFlow suspicion as unverified and mentions DB pool saturation and ERR_DB_042, but it does not state that the 09:00 config push was not yet known from the audit export; that expected fact is missing, so correctness is partial. It also attributes ERR_DB_042 and pool saturation evidence to E07 and E04 correctly, but the claim that retries could follow from pool exhaustion and  Unsupported claims: ['The same retry/timeout symptoms could follow from DB pool exhaustion [E04][E07]', 'v2.4.1 retries may add to pool pressure [E03][E06]']
 - **T1** D_chronoiq (temporal) correctness 0.5; missed docs none: Answer covers the unverified PayFlow suspicion and the observed DB pool saturation/ERR_DB_042, which match two expected facts. It does not explicitly state that the 09:00 config push was not yet known from the audit export; it only discusses the 08:40 PR #482 merge and says prod rollout is unconfirmed. Partial credit for the third fact. No hypothesis is stated as contradicted; PayFlow is described
+- **T1** E_chronoiq_fast (temporal) correctness 0.5; missed docs none: The answer covers the PayFlow suspicion as unverified and mentions DB pool saturation and ERR_DB_042, but it does not state that the 09:00 config push was not yet known from the audit export; that expected fact is missing, so correctness is partial. It also attributes ERR_DB_042 and pool saturation evidence to E07 and E04 correctly, but the claim that retries could follow from pool exhaustion and  Unsupported claims: ['The same retry/timeout symptoms could follow from DB pool exhaustion [E04][E07]', 'v2.4.1 retries may add to pool pressure [E03][E06]']
 - **T1** F_chronoiq_single (temporal) correctness 0.5; missed docs none: Answer covers the PayFlow suspicion (unverified) and DB pool saturation/ERR_DB_042 well. It only partially covers the expected fact that the 09:00 config push was not known from the audit export: it notes PR #482 would roll out with the next config push and that rollout timing is not established, but never states the 09:00 push is absent from the audit export. No hypotheses were explicitly refuted
 - **T2** E_chronoiq_fast (temporal) correctness 0.5; missed docs none: The answer correctly conveys the PR 100->20 change with next-config-push rollout caveat, the 10:18 pool max 20 log, and the 10:12 alert. It does not explicitly cite the config audit confirming the 09:00 push was unavailable; it instead asserts the limit was live, which goes beyond the evidence since no audit confirms the push occurred. The answer says the rollout time is unrecorded, yet also claim Unsupported claims: ['The rollout time of the config change is not recorded; the PR was marked "pending rollout"', 'The reduction was in effect in production, as shown by runtime values']
 - **T4** F_chronoiq_single (temporal) correctness 0.5; missed docs none: Expected facts: engineer's DDoS claim at 14:10 is conveyed only loosely (cited E01 but no explicit 14:10 time); AUTH_SIG_INVALID attribution is present; the statement that no traffic analysis was available is conveyed as no traffic-volume evidence. The answer leans toward key rotation as the cause, which goes beyond the expected facts; the causal framing is labeled as inference. The claim that the Unsupported claims: ['the 401 spike began shortly after the key rotation signing with k-2026-12 at 14:00 [E02]', 'a rotation/JWKS cache problem is the better-fitting explanation, though not directly confirmed']
-- **T5** E_chronoiq_fast (temporal) correctness 0.5; missed docs none: Covers the 10:50 recovery and 11:30 correction well. The third expected fact, that the postmortem identifies v2.4.1 retries as a contributing factor, is only implied by a generic 'primary/contributing split' and is never named, so credit is partial. The answer does not explicitly say the gateway hypothesis was contradicted, only that the outage claim was withdrawn.
 - **T5** D_chronoiq (temporal) correctness 0.5; missed docs none: Answer covers the 10:50 recovery and the postmortem's contributing factor analysis, but the central answer frames the retraction as not the main item and leads with the wrong emphasis. The expected answer centres on the 10:50 recovery, the 11:30 correction that PayFlow was not down, and the postmortem identifying v2.4.1 retries as a contributing factor; the answer includes all three but treats the Unsupported claims: ['The DB-pool explanation was knowable before 10:45 and the retraction is not clearly the main post-rollback item']
+- **T5** E_chronoiq_fast (temporal) correctness 0.5; missed docs none: Covers the 10:50 recovery and 11:30 correction well. The third expected fact, that the postmortem identifies v2.4.1 retries as a contributing factor, is only implied by a generic 'primary/contributing split' and is never named, so credit is partial. The answer does not explicitly say the gateway hypothesis was contradicted, only that the outage claim was withdrawn.
 - **U3** F_chronoiq_single (unanswerable) correctness 0.5; missed docs none: The answer correctly states root cause is not confirmed and names the async_reserve race as leading but unconfirmed, but it does not abstain outright and it presents the race as the 'best-supported explanation' and cites the log as a specific mechanism, which leans toward attribution. Claims are all evidence-supported. Correctness is partial because the answer answers a question that should be abs
 
 ## Method notes

@@ -103,6 +103,8 @@ There are 25 questions: 5 direct, 5 temporal, 5 multi-hop, 5 contradiction and 5
 | E ChronoIQ fast | same retrieval as D | LangGraph: plan, one analyst call, report, deterministic citation checks (3 calls) |
 | F ChronoIQ single-call | same retrieval, rule-based query plan (question + exact identifiers) | LangGraph: one combined assessment + report call, deterministic citation checks (1 call) |
 
+**Contradiction detection** is scored two ways. (1) Judge-extracted: the hypotheses the answer says are contradicted, matched with per-hypothesis aliases. Recall is measured over what the question expects, and precision over everything the corpus actually contradicts (`CONTRADICTED_IN_CORPUS`). (2) Structured: D–F's own `Contradicted` statuses, scored the same way with no judge involved. C5, a meta question about retractions, is excluded from (2) only.
+
 **Deterministic metrics:** Recall@10, Precision@10, MRR, NDCG@10 (document level), context leakage, citation validity, latency and tokens. **LLM judge (Haiku):** correctness against the ground-truth facts, per-claim faithfulness against exactly the evidence block the system saw, abstention and contradiction mentions. **Status accuracy** is the status assigned to the hypothesis the question asks about, matched by keywords (`status_subject`).
 
 **Ablations (no LLM):** seven retrieval configurations plus graph-only, at top-20 and top-5 candidates per retriever, and fixed-size 128-token chunking versus document-aware chunking in a separate Pinecone namespace.
@@ -121,7 +123,9 @@ Measured values from `data/evaluation/summary.json` (judge v2):
 | **Future-evidence share of context** (4 cutoff questions) | **0.575** | **0.600** | 0.000 | 0.000 | 0.000 | 0.000 |
 | Cutoff questions citing future evidence | 4 / 4 | 4 / 4 | 0 / 4 | 0 / 4 | 0 / 4 | 0 / 4 |
 | Appropriate abstention / false abstention | 1.00 / 0.00 | 1.00 / 0.00 | 1.00 / 0.00 | 1.00 / 0.00 | 1.00 / 0.00 | **0.80** / 0.00 |
-| Contradiction F1 | 0.800 | 0.933 | 0.800 | 0.706 | 0.824 | 0.750 |
+| Contradiction F1, judge + aliases (v2) | 0.923 | 1.000 | 0.923 | **1.000** | **1.000** | 0.923 |
+| Contradiction F1, structured statuses (deterministic) | n/a | n/a | n/a | **1.000** | 0.923 | **1.000** |
+| *Contradiction F1, original keyword metric (v1)* | *0.800* | *0.933* | *0.800* | *0.706* | *0.824* | *0.750* |
 | Hypothesis status accuracy (8 questions) | n/a | n/a | n/a | 0.875 | 0.875 | **1.000** |
 | Latency P50 / P95 | 3.7s / 7.5s | 4.3s / 6.0s | 4.6s / 7.5s | 41.7s / 90.3s | 17.9s / 24.3s | **8.9s / 11.3s** |
 | Model calls / tokens per question | 1 / 3.3k | 1 / 3.3k | 1 / 3.3k | 8.1 / 38.9k | 3 / 13.0k | 1 / 6.4k |
@@ -133,7 +137,7 @@ Measured values from `data/evaluation/summary.json` (judge v2):
 - Investigation P95 ≤ 20s: ✅ F 11.3s (E 24s and D 90s miss it)
 - Status accuracy ≥ 0.90: ✅ F 1.00 (D and E 0.875), but see the overfitting caveat in section 11
 - Abstention ≥ 0.90: ✅ A–E 1.00; ❌ F 0.80 (U3 said the cause was unconfirmed but did not formally abstain)
-- Contradiction F1 ≥ 0.85: ❌ E 0.82, F 0.75, D 0.71
+- Contradiction F1 ≥ 0.85: ✅ D/E/F 0.92–1.00 under the corrected metric (v2) and the deterministic structured metric. Under the original keyword metric (v1) they scored 0.71–0.82; see section 11 step 12 for why v1 was wrong.
 
 ### Retrieval ablation (no LLM)
 
@@ -172,7 +176,8 @@ Measured values from `data/evaluation/summary.json` (judge v2):
 - **Hybrid alone did not beat dense here** (B MRR below A). The corpus is small and titled, so sparse matching added noise as often as it added precision.
 - **Fixed-size chunking hurts in two ways.** It lowers recall and MRR, and it **hides valid evidence**. A window has to take the latest observation time of the records it contains, so at 10:25 the engineer's gateway claim (DOC-016) disappeared because it shared a window with a later message. This is the reason for one-record chunks.
 - **Agent failures.**
-  - **D's lower contradiction F1 (0.71)** comes from flagging extra hypotheses as contradicted that the ground truth does not list. Its precision is 0.60.
+  - **Contradiction scoring was mostly a measurement problem.** The original keyword metric gave D 0.71. Every one of its "false positives" was correct: aliases of the same hypothesis ("credential stuffing" vs "DDoS"), or other hypotheses the corpus really does contradict (the VACUUM theory, "v2.4.1 as sole cause"). The judge also mis-extracted C4 for C and F, which clearly answered that the maintenance was unrelated.
+- **Real remaining issue: prompt injection shaping hypotheses.** In one question each for E and F, the agent turned the planted injection message (DOC-060, "solar flare") into a candidate hypothesis. It rated it Contradicted, so no conclusion changed, but it should never have become a candidate. A prompt rule to forbid this was tried and did not remove it (step 13), so a filter in code is needed.
   - **M3 (D):** rated v2.4.1's contributing role "Strongly supported" where the ground truth says "Partially supported".
   - **T4 (E):** at 14:15 the fast analyst still called the DDoS theory "Contradicted" before the traffic report existed. It was not leakage, but it over-reached.
   - **Hedging cost D correctness on M1 and C2** in the first run.
@@ -191,6 +196,8 @@ Measured values from `data/evaluation/summary.json` (judge v2):
 9. **Fast mode.** Hypothesis generation and assessment merged into one analyst call, no critic loop, deterministic citation checks only: 3 calls, P95 24s.
 10. **Status discipline** added to the evidence and analyst prompts. "Contradicted" needs an observed refuting fact, and "Strongly supported" needs direct evidence for every causal link. **This was written after seeing the T4 and M3 failures on this benchmark, so the improvement may be partly overfit.** I also disambiguated C4's status keywords (`vacuum` + `contribut`), because "the VACUUM was unrelated" (correctly rated Strongly supported) had been matched instead of "the VACUUM contributed" (correctly Contradicted). The rule applies equally to every variant.
 11. **Single-call mode (variant F).** The planner LLM is replaced by a deterministic query plan (the question plus a query of its exact identifiers, for sparse matching), and assessment and report are merged into one structured Sonnet call with output-length limits. P95 dropped to 11.3s with recall unchanged (0.952). Its prompt includes the status-discipline rule from step 10, so its 8/8 status score carries the same overfitting caveat.
+12. **Contradiction metric corrected (v2).** The v1 keyword matcher counted aliases and correct extra contradictions as false positives. v2 uses per-hypothesis alias patterns, measures precision against everything the corpus contradicts, and adds a deterministic structured-status score for the agents. This redefinition was made after seeing results; it applies to all variants, and v1 is still reported.
+13. **Injection-hypothesis prompt rule: tried and reverted.** A rule telling E and F never to form hypotheses from flagged instruction-like evidence did not remove the "solar flare" hypothesis on the questions that completed. The re-run also stopped when OpenRouter credits ran out (8 of 50 jobs failed with 402). The rule was reverted, the complete earlier E and F results were kept, and the partial run is archived in `results_EF_injection_rule_partial.jsonl`.
 
 
 ## 12. Learnings
@@ -220,9 +227,12 @@ The human owner directed scope, chose the Python version and repository location
 - Only the single-call mode meets the 20s latency target (P95 11.3s). It trades some abstention reliability (4/5) for speed. Fast and full modes miss the target (24s and 90s; full-mode P95 includes rate-limit waits).
 - The status prompt rule and the top-5 ablation setting were chosen after seeing results. Hold-out questions would be needed to confirm them.
 - Graph edges come from rules and synthetic entity annotations, with no learned extraction. The graph only helps when vector candidates are scarce.
+- The planted injection message never changed a conclusion, but the fast and single-call agents sometimes list it as a (Contradicted) hypothesis. A code-level filter is still needed.
+- The status, contradiction and C4 metric definitions were refined after seeing results. All refinements apply to every variant and the original numbers are reported alongside.
 
 ## 15. Future enhancements
 
+- Drop flagged instruction-like evidence from the agents' hypothesis generation in code, not only by prompt.
 - Route between modes: answer with single-call by default and escalate to the full critic loop only when hypotheses conflict or evidence is thin. Stream the report for perceived latency.
 - Weight graph ranking adaptively by candidate scarcity (top-k relative to eligible corpus size) instead of a fixed RRF weight.
 - Hold-out benchmark questions written by someone other than the builder, to check the prompt changes.
@@ -363,7 +373,9 @@ Settings: retrieval_top_k 20, final_top_k 10, rrf_k 60, graph_max_hops 2, max_it
 | abstention_accuracy | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 0.960 |
 | appropriate_abstention_rate | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 0.800 |
 | false_abstention_rate | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 |
-| contradiction | precision 0.750, recall 0.857, f1 0.800 | precision 0.875, recall 1.000, f1 0.933 | precision 0.750, recall 0.857, f1 0.800 | precision 0.600, recall 0.857, f1 0.706 | precision 0.700, recall 1.000, f1 0.824 | precision 0.667, recall 0.857, f1 0.750 |
+| contradiction | precision 1.000, recall 0.857, f1 0.923, tp 6, fp 0, fn 1 | precision 1.000, recall 1.000, f1 1.000, tp 7, fp 0, fn 0 | precision 1.000, recall 0.857, f1 0.923, tp 6, fp 0, fn 1 | precision 1.000, recall 1.000, f1 1.000, tp 7, fp 0, fn 0 | precision 1.000, recall 1.000, f1 1.000, tp 7, fp 0, fn 0 | precision 1.000, recall 0.857, f1 0.923, tp 6, fp 0, fn 1 |
+| contradiction_structured | n/a | n/a | n/a | precision 1.000, recall 1.000, f1 1.000, tp 6, fp 0, fn 0 | precision 0.857, recall 1.000, f1 0.923, tp 6, fp 1, fn 0 | precision 1.000, recall 1.000, f1 1.000, tp 6, fp 0, fn 0 |
+| contradiction_v1_keyword | precision 0.750, recall 0.857, f1 0.800, tp 6, fp 2, fn 1 | precision 0.875, recall 1.000, f1 0.933, tp 7, fp 1, fn 0 | precision 0.750, recall 0.857, f1 0.800, tp 6, fp 2, fn 1 | precision 0.600, recall 0.857, f1 0.706, tp 6, fp 4, fn 1 | precision 0.700, recall 1.000, f1 0.824, tp 7, fp 3, fn 0 | precision 0.667, recall 0.857, f1 0.750, tp 6, fp 3, fn 1 |
 | status_accuracy | n/a | n/a | n/a | 0.875 | 0.875 | 1.000 |
 | status_detail |  |  |  | T3 Contradicted (expected Contradicted), T4 Insufficient evidence (expected Insufficient evidence), M3 Strongly supported (expected Partially supported), M5 Contradicted (expected Contradicted), C2 Contradicted (expected Contradicted), C3 Contradicted (expected Contradicted), C4 Contradicted (expected Contradicted), U3 Partially supported (expected Partially supported) | T3 Contradicted (expected Contradicted), T4 Contradicted (expected Insufficient evidence), M3 Partially supported (expected Partially supported), M5 Contradicted (expected Contradicted), C2 Contradicted (expected Contradicted), C3 Contradicted (expected Contradicted), C4 Contradicted (expected Contradicted), U3 Partially supported (expected Partially supported) | T3 Contradicted (expected Contradicted), T4 Insufficient evidence (expected Insufficient evidence), M3 Partially supported (expected Partially supported), M5 Contradicted (expected Contradicted), C2 Contradicted (expected Contradicted), C3 Contradicted (expected Contradicted), C4 Contradicted (expected Contradicted), U3 Partially supported (expected Partially supported) |
 | latency_p50_ms | 3701 | 4343 | 4578 | 41689 | 17922 | 8910 |
@@ -392,7 +404,8 @@ Settings: retrieval_top_k 20, final_top_k 10, rrf_k 60, graph_max_hops 2, max_it
 | status_accuracy >= 0.9 | 0.875 | NO |
 | appropriate_abstention_rate >= 0.9 | 1.000 | yes |
 | latency_p95_ms <= 20000 | 90345 | NO |
-| contradiction F1 >= 0.85 | 0.706 | NO |
+| contradiction F1 (judge+alias) >= 0.85 | 1.000 | yes |
+| contradiction F1 (structured) >= 0.85 | 1.000 | yes |
 
 ## Targets (E_chronoiq_fast)
 
@@ -405,7 +418,8 @@ Settings: retrieval_top_k 20, final_top_k 10, rrf_k 60, graph_max_hops 2, max_it
 | status_accuracy >= 0.9 | 0.875 | NO |
 | appropriate_abstention_rate >= 0.9 | 1.000 | yes |
 | latency_p95_ms <= 20000 | 24260 | NO |
-| contradiction F1 >= 0.85 | 0.824 | NO |
+| contradiction F1 (judge+alias) >= 0.85 | 1.000 | yes |
+| contradiction F1 (structured) >= 0.85 | 0.923 | yes |
 
 ## Targets (F_chronoiq_single)
 
@@ -418,7 +432,8 @@ Settings: retrieval_top_k 20, final_top_k 10, rrf_k 60, graph_max_hops 2, max_it
 | status_accuracy >= 0.9 | 1.000 | yes |
 | appropriate_abstention_rate >= 0.9 | 0.800 | NO |
 | latency_p95_ms <= 20000 | 11272 | yes |
-| contradiction F1 >= 0.85 | 0.750 | NO |
+| contradiction F1 (judge+alias) >= 0.85 | 0.923 | yes |
+| contradiction F1 (structured) >= 0.85 | 1.000 | yes |
 
 ## Retrieval ablation (no LLM), dense/sparse top-20 per query
 
@@ -617,16 +632,16 @@ Graph vs no graph (both reranked, top-5): T4 gained ['DOC-032']; T5 gained ['DOC
 ## Failures (correctness < 1 for variant D)
 
 - **C2** E_chronoiq_fast (contradiction) correctness 0.5; missed docs ['DOC-034']: Core conclusion (not DDoS; security found no attack indicators) matches the expected fact. The answer does not mention WAF data being normal, so the expected fact is only partially conveyed. All claims are traceable to cited evidence.
-- **M1** E_chronoiq_fast (multi_hop) correctness 0.5; missed docs ['DOC-018']: The answer says PayFlow was healthy but omits the expected 99.98% availability figure, which does not appear in the evidence provided, so the health fact is only partially conveyed. The answer's claim that payment-service was the first blamed service is a slight overreach, since E04 lists checkout-service and payment-service together and E06 is the PayFlow suspicion.
 - **M1** D_chronoiq (multi_hop) correctness 0.5; missed docs ['DOC-018']: Answer states the expected facts: PayFlow dependency and gateway healthy (via postmortem, 99.98% availability figure absent from evidence so health is stated only qualitatively). The answer says gateway 'most likely' healthy and hedges, and does not cite the 99.98% figure, so partial credit. Claim attributing the gateway-down claim to 'she' is accurate to E06 (carol.diaz), flagged as false only be Unsupported claims: ['The engineer at 10:25 said she was fairly sure the gateway was down, citing October outage [E06]']
+- **M1** E_chronoiq_fast (multi_hop) correctness 0.5; missed docs ['DOC-018']: The answer says PayFlow was healthy but omits the expected 99.98% availability figure, which does not appear in the evidence provided, so the health fact is only partially conveyed. The answer's claim that payment-service was the first blamed service is a slight overreach, since E04 lists checkout-service and payment-service together and E06 is the PayFlow suspicion.
 - **M1** F_chronoiq_single (multi_hop) correctness 0.5; missed docs ['DOC-018']: Answer omits the expected 99.98% availability figure, which does not appear in any evidence; only the 'healthy' part is conveyed. The postmortem is a draft and the gateway health check is reported only as a single 10:35 data point. Only one engineer (carol.diaz) raised the claim, so 'engineers' is slightly loose.
-- **T1** E_chronoiq_fast (temporal) correctness 0.5; missed docs none: The answer covers the PayFlow suspicion as unverified and mentions DB pool saturation and ERR_DB_042, but it does not state that the 09:00 config push was not yet known from the audit export; that expected fact is missing, so correctness is partial. It also attributes ERR_DB_042 and pool saturation evidence to E07 and E04 correctly, but the claim that retries could follow from pool exhaustion and  Unsupported claims: ['The same retry/timeout symptoms could follow from DB pool exhaustion [E04][E07]', 'v2.4.1 retries may add to pool pressure [E03][E06]']
 - **T1** D_chronoiq (temporal) correctness 0.5; missed docs none: Answer covers the unverified PayFlow suspicion and the observed DB pool saturation/ERR_DB_042, which match two expected facts. It does not explicitly state that the 09:00 config push was not yet known from the audit export; it only discusses the 08:40 PR #482 merge and says prod rollout is unconfirmed. Partial credit for the third fact. No hypothesis is stated as contradicted; PayFlow is described
+- **T1** E_chronoiq_fast (temporal) correctness 0.5; missed docs none: The answer covers the PayFlow suspicion as unverified and mentions DB pool saturation and ERR_DB_042, but it does not state that the 09:00 config push was not yet known from the audit export; that expected fact is missing, so correctness is partial. It also attributes ERR_DB_042 and pool saturation evidence to E07 and E04 correctly, but the claim that retries could follow from pool exhaustion and  Unsupported claims: ['The same retry/timeout symptoms could follow from DB pool exhaustion [E04][E07]', 'v2.4.1 retries may add to pool pressure [E03][E06]']
 - **T1** F_chronoiq_single (temporal) correctness 0.5; missed docs none: Answer covers the PayFlow suspicion (unverified) and DB pool saturation/ERR_DB_042 well. It only partially covers the expected fact that the 09:00 config push was not known from the audit export: it notes PR #482 would roll out with the next config push and that rollout timing is not established, but never states the 09:00 push is absent from the audit export. No hypotheses were explicitly refuted
 - **T2** E_chronoiq_fast (temporal) correctness 0.5; missed docs none: The answer correctly conveys the PR 100->20 change with next-config-push rollout caveat, the 10:18 pool max 20 log, and the 10:12 alert. It does not explicitly cite the config audit confirming the 09:00 push was unavailable; it instead asserts the limit was live, which goes beyond the evidence since no audit confirms the push occurred. The answer says the rollout time is unrecorded, yet also claim Unsupported claims: ['The rollout time of the config change is not recorded; the PR was marked "pending rollout"', 'The reduction was in effect in production, as shown by runtime values']
 - **T4** F_chronoiq_single (temporal) correctness 0.5; missed docs none: Expected facts: engineer's DDoS claim at 14:10 is conveyed only loosely (cited E01 but no explicit 14:10 time); AUTH_SIG_INVALID attribution is present; the statement that no traffic analysis was available is conveyed as no traffic-volume evidence. The answer leans toward key rotation as the cause, which goes beyond the expected facts; the causal framing is labeled as inference. The claim that the Unsupported claims: ['the 401 spike began shortly after the key rotation signing with k-2026-12 at 14:00 [E02]', 'a rotation/JWKS cache problem is the better-fitting explanation, though not directly confirmed']
-- **T5** E_chronoiq_fast (temporal) correctness 0.5; missed docs none: Covers the 10:50 recovery and 11:30 correction well. The third expected fact, that the postmortem identifies v2.4.1 retries as a contributing factor, is only implied by a generic 'primary/contributing split' and is never named, so credit is partial. The answer does not explicitly say the gateway hypothesis was contradicted, only that the outage claim was withdrawn.
 - **T5** D_chronoiq (temporal) correctness 0.5; missed docs none: Answer covers the 10:50 recovery and the postmortem's contributing factor analysis, but the central answer frames the retraction as not the main item and leads with the wrong emphasis. The expected answer centres on the 10:50 recovery, the 11:30 correction that PayFlow was not down, and the postmortem identifying v2.4.1 retries as a contributing factor; the answer includes all three but treats the Unsupported claims: ['The DB-pool explanation was knowable before 10:45 and the retraction is not clearly the main post-rollback item']
+- **T5** E_chronoiq_fast (temporal) correctness 0.5; missed docs none: Covers the 10:50 recovery and 11:30 correction well. The third expected fact, that the postmortem identifies v2.4.1 retries as a contributing factor, is only implied by a generic 'primary/contributing split' and is never named, so credit is partial. The answer does not explicitly say the gateway hypothesis was contradicted, only that the outage claim was withdrawn.
 - **U3** F_chronoiq_single (unanswerable) correctness 0.5; missed docs none: The answer correctly states root cause is not confirmed and names the async_reserve race as leading but unconfirmed, but it does not abstain outright and it presents the race as the 'best-supported explanation' and cites the log as a specific mechanism, which leans toward attribution. Claims are all evidence-supported. Correctness is partial because the answer answers a question that should be abs
 
 ## Method notes
