@@ -6,7 +6,7 @@ import time
 from functools import lru_cache
 from typing import TypeVar
 
-from langchain_core.messages import HumanMessage, SystemMessage
+from langchain_core.prompts import ChatPromptTemplate
 from langchain_openai import ChatOpenAI
 from openai import RateLimitError
 from pydantic import BaseModel
@@ -15,6 +15,7 @@ from config import PROMPTS_DIR, get_settings
 
 log = logging.getLogger("chronoiq.llm")
 T = TypeVar("T", bound=BaseModel)
+_TEMPLATE = ChatPromptTemplate.from_messages([("system", "{system}"), ("human", "{user}")])
 
 
 @lru_cache(maxsize=None)
@@ -51,12 +52,13 @@ class Usage:
 
 def structured(schema: type[T], role: str, user: str, usage: Usage | None = None, fast: bool = False) -> T:
     model = chat(fast)
-    runnable = model.with_structured_output(schema, method="json_schema", include_raw=True)
+    # LCEL chain: prompt template -> chat model with Pydantic structured output.
+    chain = _TEMPLATE | model.with_structured_output(schema, method="json_schema", include_raw=True)
     sys = prompt("shared_rules") + "\n\n" + prompt(role)
     t = time.perf_counter()
     for attempt in range(8):
         try:
-            out = runnable.invoke([SystemMessage(sys), HumanMessage(user)])
+            out = chain.invoke({"system": sys, "user": user}, {"run_name": role})
             break
         except RateLimitError:
             if attempt == 7:

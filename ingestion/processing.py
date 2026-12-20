@@ -59,18 +59,16 @@ def n_tokens(text: str) -> int:
 
 
 def split_tokens(text: str, size: int = CHUNK_TOKENS, overlap: int = OVERLAP_TOKENS) -> list[str]:
+    """Records within the budget stay whole (event-level units). Longer records are split with LangChain's
+    RecursiveCharacterTextSplitter measured in cl100k tokens, preferring paragraph/line/sentence boundaries."""
     if size <= overlap:
         raise ValueError("chunk size must exceed overlap")
-    toks = _ENC.encode(text)
-    if len(toks) <= size:
+    if n_tokens(text) <= size:
         return [text]
-    pieces, start = [], 0
-    while start < len(toks):
-        pieces.append(_ENC.decode(toks[start:start + size]))
-        if start + size >= len(toks):
-            break
-        start += size - overlap
-    return pieces
+    from langchain_text_splitters import RecursiveCharacterTextSplitter
+    splitter = RecursiveCharacterTextSplitter.from_tiktoken_encoder(
+        encoding_name="cl100k_base", chunk_size=size, chunk_overlap=overlap, separators=["\n\n", "\n", ". ", " ", ""])
+    return splitter.split_text(text)
 
 
 def chunk_document(doc: Document, size: int = CHUNK_TOKENS, overlap: int = OVERLAP_TOKENS) -> list[Chunk]:
