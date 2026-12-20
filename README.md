@@ -21,7 +21,7 @@ ChronoIQ is an evidence-grounded investigation engine for production incidents. 
 - Hypothesis comparison, an evidence explorer (retrieval method, ranks, timestamps), and a PyVis graph that shows provenance and marks inferred edges.
 - A four-way RAG comparison (dense / hybrid / temporal hybrid / ChronoIQ) and an evaluation dashboard built from saved, measured results.
 
-Details: [docs/architecture.md](docs/architecture.md) · [docs/rag_framework.md](docs/rag_framework.md) · [docs/project_report.md](docs/project_report.md) · [evaluation report](data/evaluation/evaluation_report.md)
+Details: [docs/architecture.md](docs/architecture.md) · [docs/rag_framework.md](docs/rag_framework.md) · [docs/project_report.md](docs/project_report.md) · [evaluation report](data/evaluation/evaluation_report.md) · [evaluation validity](docs/evaluation_validity.md)
 
 ## Technology stack
 
