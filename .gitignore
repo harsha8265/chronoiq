@@ -8,3 +8,4 @@ logs/
 .streamlit/secrets.toml
 data/graph/*.html
 data/evaluation/run_log*.txt
+demo/
