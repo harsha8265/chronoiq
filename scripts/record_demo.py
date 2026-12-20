@@ -5,13 +5,14 @@ Windows text-to-speech narrates each segment. Audio clips are placed at each seg
 start time and merged with the video into demo/chronoiq_demo.mp4.
 
 Usage (the app must be running):  python -m scripts.record_demo --url http://localhost:8503
-Note: the narration voice is synthetic (Windows SAPI), not the project owner's voice.
+Note: the narration voice is synthetic (Windows SAPI or Microsoft neural via edge-tts), not the project owner's voice.
 """
 from __future__ import annotations
 
 import argparse
 import shutil
 import subprocess
+import sys
 import time
 import wave
 from pathlib import Path
@@ -20,66 +21,89 @@ import imageio_ffmpeg
 from playwright.sync_api import Page, sync_playwright
 
 from config import ROOT
+from scripts.demo_slides import write_all
 
 OUT = ROOT / "demo"
 REPO = "https://github.com/harsha8265/chronoiq"
 VOICE, RATE, SR = "Microsoft David Desktop", 1, 22050
+EDGE_RATE = "+22%"  # neural voices speak more slowly; keeps the video under 5 minutes
 
 NARRATION = [
-    ("intro", "Hi, this is ChronoIQ, my Week 2 RAG project. During an incident, the first explanation is often wrong. "
-              "In this example, an engineer blamed the payment gateway at 10:25, but the real trigger, a configuration "
-              "change at 9 AM, only surfaced at 10:38. Normal RAG answers with full hindsight. It reads the postmortem "
-              "and rewrites history. Retrospectives and audits need to know what was known, and when."),
-    ("architecture", "ChronoIQ is a temporal hybrid GraphRAG investigator. Every record has an event time and an "
-                     "observation time. Pinecone dense and sparse search, plus two-hop knowledge graph proximity, are "
-                     "fused with reciprocal rank fusion and reranked, behind a LangChain retriever that enforces the "
-                     "time cutoff. LangGraph then runs the investigation in three modes: full, fast, and single call."),
-    ("time_machine", "This is the dashboard. The Knowledge Time Machine sets the observation cutoff. At 10:25, only 13 "
-                     "of the 26 records for this incident exist, and nothing observed later can enter retrieval, the "
-                     "knowledge graph, the timeline, or the answer. I'll investigate in single call mode."),
+    ("problem", "Hi, this is ChronoIQ, my Week 2 RAG project. Here is the problem. In this checkout outage, a "
+                "configuration change at 9 AM caused the failure, but nobody could see it until an audit export arrived "
+                "at 10:38. At 10:25, the on call engineer guessed that the payment gateway was down. If you ask normal "
+                "RAG what was known at 10:25, it also reads the audit export and the next day's postmortem, and answers "
+                "with hindsight. In my benchmark, about 60 percent of plain RAG's context was future evidence."),
+    ("fix", "ChronoIQ fixes this by giving every record two timestamps: when it happened, and when it became known. "
+            "You pick a cutoff, and anything that became known later is filtered out of search, the knowledge graph, "
+            "the timeline, and the citations. So at 10:25, ChronoIQ only sees what the team saw. It treats the gateway "
+            "theory as an unverified claim, and points to evidence that was already there: the database connection "
+            "pool hitting its limit."),
+    ("architecture", "Under the hood, Pinecone dense and sparse search and a temporal knowledge graph are fused and "
+                     "reranked, behind a LangChain retriever that enforces the cutoff. A LangGraph workflow then "
+                     "analyses the evidence and writes a cited report."),
+    ("modes", "That analysis can run in three modes. Single call, the default, does the whole analysis and report in "
+              "one model call, in about ten seconds. Full mode works like a team of specialists: a planner, separate "
+              "steps for hypotheses and evidence, a critic that can send it back for more evidence, and a final fact "
+              "check. It takes up to a minute and a half. Fast mode sits in between. In my tests, single call was as "
+              "accurate as full mode, and much faster, so it's the default."),
+    ("time_machine", "This is the dashboard. The Knowledge Time Machine sets the cutoff. At 10:25, only 13 of the 26 "
+                     "records for this incident exist. The mode selector is set to single call. Let's investigate."),
     ("investigate", "This retrieves live from Pinecone and makes one model call. At 10:25, connection pool exhaustion "
                     "is the best supported explanation, and the payment gateway outage is treated only as an "
                     "engineer's unverified claim. Every finding is labelled as a fact, a claim, or an inference, "
                     "and carries citations."),
     ("hypotheses_timeline", "Here are the competing hypotheses, with supporting and contradicting evidence. On the "
-                            "timeline, events that were not yet observed are hidden. The metrics backfill describing "
-                            "10 AM only arrived at 10:35, so it is not shown. Dashed lines mark knowledge that arrived late."),
-    ("evidence", "In the evidence explorer, every source shows how it was retrieved, its scores, and its observation "
-                 "time. All of them are before the cutoff."),
-    ("cutoff_forward", "Now I move the cutoff to 10:40 and run it again. By now, the gateway health check and the "
-                       "config audit export are available, and the conclusion updates. The knowledge graph shows the "
-                       "inferred link from the configuration change to the pool alert. It is dashed, because it is an "
-                       "inference, not proof."),
+                            "timeline, events that were not yet known are hidden. The metrics backfill describing "
+                            "10 AM only arrived at 10:35, so it is not shown."),
+    ("evidence", "In the evidence explorer, every source shows how it was retrieved, and when it became known. All "
+                 "of them are before the cutoff."),
+    ("cutoff_forward", "Now I move the cutoff to 10:40 and run it again. The gateway health check and the config "
+                       "audit are now known, and the conclusion updates. The knowledge graph shows the inferred link "
+                       "from the configuration change to the pool alert, dashed, because it is an inference, not proof."),
     ("chat", "The same system also works as a chat. Back at 10:25, I ask whether the payment gateway was responsible. "
-             "It answers only from evidence available at that moment, and lists its sources with their observation times."),
-    ("tracing", "Every investigation is traced in LangSmith. This view is built from the LangSmith trace of the chat "
-                "question I just asked, pulled through the LangSmith API. It shows each LangGraph node, the dense and "
-                "sparse Pinecone searches, graph ranking, reranking, and the single model call, with the time each step "
-                "took. Tracing showed me that model calls dominated latency, which is what led to the single call mode."),
-    ("evaluation", "For evaluation, I built a 25 question benchmark and compared six variants. Dense and hybrid RAG put "
-                   "about 60 percent future evidence into context, and cited it. The temporal variants had zero. "
-                   "Ablations show reranking is the largest retrieval gain, the graph adds 10 points of recall when "
-                   "candidates are scarce, and fixed size chunking hides valid evidence. Single call mode cut P95 "
-                   "latency from 91 seconds to 11, and meets every target I set. The honest caveat: some fixes were "
-                   "tuned on this same benchmark, and simple temporal RAG is still slightly more accurate on plain answers."),
+             "It answers only from evidence known at that moment, and lists its sources."),
+    ("tracing", "Every investigation is traced in LangSmith. This view is built from the LangSmith trace of that chat "
+                "question, pulled through the LangSmith API. It shows each LangGraph step, the Pinecone searches, "
+                "graph ranking, reranking, and the single model call, which took most of the time. That is exactly "
+                "what tracing told me, and why I built the single call mode."),
+    ("evaluation", "For evaluation, I built a 25 question benchmark and compared six variants. The temporal variants "
+                   "had zero future evidence. Reranking was the largest retrieval gain, the graph adds 10 points of "
+                   "recall when candidates are scarce, and fixed size chunking hid valid evidence. Single call mode "
+                   "meets every target I set. The honest caveat: some fixes were tuned on this same benchmark."),
     ("ai_tools", "I built this with Claude Code in VS Code. It scaffolded the repository, wrote the pipeline and 29 "
                  "tests, and debugged a model tool choice error, rate limits, and a LangSmith endpoint issue. It also "
                  "caught a graph bug, and bugs in my own evaluation harness, and I reviewed and committed every change myself."),
-    ("close", "The key ideas are time of knowledge as a retrieval filter, provenance on every graph edge, and an honest "
-              "benchmark. Next, I would route between single call and full modes, and add live Slack, Jira, and GitHub "
-              "connectors. Thanks for watching."),
+    ("close", "That's ChronoIQ: answers that only use what was known at the time. Thanks for watching."),
 ]
 
 
-def synthesize(clips: Path) -> dict[str, float]:
-    """Render each narration segment to a WAV with Windows SAPI; return durations in seconds."""
+def synthesize_edge(clips: Path, voice: str) -> None:
+    """Microsoft online neural voice via edge-tts (sends the narration text to Microsoft's service)."""
+    ff = imageio_ffmpeg.get_ffmpeg_exe()
+    exe = Path(sys.executable).with_name("edge-tts.exe")
+    for name, text in NARRATION:
+        mp3 = clips / f"{name}.mp3"
+        subprocess.run([str(exe), "--voice", voice, f"--rate={EDGE_RATE}", "--text", text, "--write-media", str(mp3)], check=True)
+        subprocess.run([ff, "-y", "-loglevel", "error", "-i", str(mp3), "-ac", "1", "-ar", str(SR),
+                        "-sample_fmt", "s16", str(clips / f"{name}.wav")], check=True)
+
+
+def synthesize(clips: Path, voice: str = VOICE) -> dict[str, float]:
+    """Render each narration segment to a WAV; return durations in seconds.
+    Voices like 'en-IN-PrabhatNeural' use edge-tts (online); others use local Windows SAPI."""
     clips.mkdir(parents=True, exist_ok=True)
+    for f in clips.glob("*.*"):
+        f.unlink()
     for name, text in NARRATION:
         (clips / f"{name}.txt").write_text(text, encoding="utf-8")
+    if voice.endswith("Neural"):
+        synthesize_edge(clips, voice)
+        return _durations(clips)
     ps = f"""
 Add-Type -AssemblyName System.Speech
 $s = New-Object System.Speech.Synthesis.SpeechSynthesizer
-$s.SelectVoice('{VOICE}'); $s.Rate = {RATE}
+$s.SelectVoice('{voice}'); $s.Rate = {RATE}
 $fmt = New-Object System.Speech.AudioFormat.SpeechAudioFormatInfo({SR}, [System.Speech.AudioFormat.AudioBitsPerSample]::Sixteen, [System.Speech.AudioFormat.AudioChannel]::Mono)
 Get-ChildItem '{clips}' -Filter *.txt | ForEach-Object {{
   $s.SetOutputToWaveFile(($_.FullName -replace '\\.txt$', '.wav'), $fmt)
@@ -88,6 +112,10 @@ Get-ChildItem '{clips}' -Filter *.txt | ForEach-Object {{
 $s.SetOutputToNull()
 """
     subprocess.run(["powershell", "-NoProfile", "-Command", ps], check=True)
+    return _durations(clips)
+
+
+def _durations(clips: Path) -> dict[str, float]:
     out = {}
     for name, _ in NARRATION:
         with wave.open(str(clips / f"{name}.wav")) as w:
@@ -175,9 +203,9 @@ def smooth_scroll(page: Page, total: int, steps: int = 12, pause: int = 120) -> 
         page.wait_for_timeout(pause)
 
 
-def run(url: str, shots: Path) -> tuple[Path, dict[str, float]]:
+def run(url: str, shots: Path, voice: str = VOICE) -> tuple[Path, dict[str, float]]:
     clips = OUT / "clips"
-    durations = synthesize(clips)
+    durations = synthesize(clips, voice)
     vid_dir = OUT / "raw"
     shutil.rmtree(vid_dir, ignore_errors=True)
     with sync_playwright() as p:
@@ -189,12 +217,29 @@ def run(url: str, shots: Path) -> tuple[Path, dict[str, float]]:
         d = Director(page, durations, t0)
         page.mouse.move(800, 450)
 
-        def intro(pg):
-            pg.goto(REPO, wait_until="domcontentloaded")
-            pg.wait_for_timeout(1500)
-            smooth_scroll(pg, 500)
+        slides = write_all(OUT / "slides")
+
+        def problem(pg):
+            pg.goto(slides["problem"], wait_until="load")
+            pg.wait_for_timeout(400)
+            pg.mouse.move(820, 460)
+            pg.mouse.move(800, 450)
+
+        def fix(pg):
+            pg.goto(slides["fix"], wait_until="load")
+            pg.wait_for_timeout(400)
+            pg.mouse.move(820, 460)
+            pg.mouse.move(800, 450)
+
+        def modes(pg):
+            pg.goto(slides["modes"], wait_until="load")
+            pg.wait_for_timeout(400)
+            pg.mouse.move(820, 460)
+            pg.mouse.move(800, 450)
 
         def architecture(pg):
+            pg.goto(REPO, wait_until="domcontentloaded")
+            pg.wait_for_timeout(1200)
             pg.locator("article img[alt='ChronoIQ architecture']").first.scroll_into_view_if_needed()
             pg.wait_for_timeout(int(durations["architecture"] * 450))
             pg.locator("article img[alt='Investigation modes']").first.scroll_into_view_if_needed()
@@ -207,6 +252,8 @@ def run(url: str, shots: Path) -> tuple[Path, dict[str, float]]:
             if dismiss.count():
                 dismiss.first.click()
             pg.get_by_text("Knowledge Time Machine").first.hover()
+            pg.wait_for_timeout(int(durations["time_machine"] * 550))
+            pg.get_by_text("Single-call (1 model call)").first.hover()
 
         def investigate(pg):
             pg.get_by_role("button", name="Investigate / re-run").click()
@@ -293,7 +340,8 @@ def run(url: str, shots: Path) -> tuple[Path, dict[str, float]]:
             pg.goto(REPO, wait_until="domcontentloaded")
             pg.wait_for_timeout(1500)
 
-        for name, fn in [("intro", intro), ("architecture", architecture), ("time_machine", time_machine),
+        for name, fn in [("problem", problem), ("fix", fix), ("architecture", architecture), ("modes", modes),
+                         ("time_machine", time_machine),
                          ("investigate", investigate), ("hypotheses_timeline", hypotheses_timeline),
                          ("evidence", evidence), ("cutoff_forward", cutoff_forward), ("chat", chat),
                          ("tracing", tracing), ("evaluation", evaluation), ("ai_tools", ai_tools), ("close", close)]:
@@ -329,10 +377,11 @@ def build_audio(starts: dict[str, float], total_s: float) -> Path:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--url", default="http://localhost:8503")
+    ap.add_argument("--voice", default=VOICE, help="e.g. 'Microsoft David Desktop' (local) or 'en-IN-PrabhatNeural' (online)")
     args = ap.parse_args()
     shots = OUT / "checks"
     shots.mkdir(parents=True, exist_ok=True)
-    video, starts = run(args.url, shots)
+    video, starts = run(args.url, shots, args.voice)
     ff = imageio_ffmpeg.get_ffmpeg_exe()
     probe = subprocess.run([ff, "-i", str(video)], capture_output=True, text=True).stderr
     dur = probe.split("Duration: ")[1].split(",")[0]
