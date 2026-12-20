@@ -129,6 +129,26 @@ def analyze(question, incident_id, cutoff_ts, evidence, tl: str, usage: Usage) -
     return structured(Assessment, "analyst", user, usage)
 
 
+IDENT = re.compile(r"\b(?:[A-Z]+_[A-Z0-9_]+|v\d+\.\d+\.\d+|[A-Z]+-\d+|PR #?\d+|[a-z]+(?:\.[a-z_]+)+|[a-z]+(?:-[a-z]+)*-(?:service|gateway|db))\b")
+
+
+def rule_plan(question: str) -> list[str]:
+    """Deterministic query plan (no LLM): the question, plus an exact-identifier query for sparse matching."""
+    idents = list(dict.fromkeys(IDENT.findall(question)))
+    return [question] + ([" ".join(idents)] if idents else [])
+
+
+class Investigation(BaseModel):
+    hypotheses: list[Hypothesis]
+    report: Report
+
+
+def investigate_once(question, incident_id, cutoff_ts, evidence, tl: str, usage: Usage) -> Investigation:
+    """Single-call mode: hypothesis assessment and final report in one structured response."""
+    user = f"{header(question, incident_id, cutoff_ts)}\nTimeline of observable events:\n{tl}\n\nEvidence:\n{format_context(evidence)}"
+    return structured(Investigation, "investigator", user, usage)
+
+
 def critique(question, incident_id, cutoff_ts, evidence, assessment: Assessment, usage: Usage) -> Critique:
     user = (f"{header(question, incident_id, cutoff_ts)}\nAssessment:\n{assessment.model_dump_json(indent=1)}\n\n"
             f"Evidence:\n{format_context(evidence)}")

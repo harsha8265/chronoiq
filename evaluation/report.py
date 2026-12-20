@@ -69,7 +69,7 @@ def main() -> None:
     out += ["", "## Correctness by category", "", "| category | " + " | ".join(names) + " |", "|---|" + "---|" * len(names)]
     for c in V[names[0]]["by_category"]:
         out.append(f"| {c} | " + " | ".join(fmt(V[v]["by_category"].get(c, {}).get("correctness")) for v in names) + " |")
-    for tv in [v for v in ("D_chronoiq", "E_chronoiq_fast") if v in V]:
+    for tv in [v for v in ("D_chronoiq", "E_chronoiq_fast", "F_chronoiq_single") if v in V]:
         d = V[tv]
         out += ["", f"## Targets ({tv})", "", "| target | measured | met? |", "|---|---|---|"]
         for k, (op, t) in TARGETS.items():
@@ -86,7 +86,7 @@ def main() -> None:
                    f"{fmt(r['retrieval']['recall']) if r['retrieval'] else 'n/a'} | {r['abstained']} ({r['should_abstain']}) | "
                    f"{len(r['leaked_context_docs'])} | {r['total_ms'] / 1000:.1f} |")
     out += ["", "## Failures (correctness < 1 for variant D)", ""]
-    for r in sorted((r for r in rows if r["variant"] in ("D_chronoiq", "E_chronoiq_fast") and r["correctness"] < 1), key=lambda r: r["id"]):
+    for r in sorted((r for r in rows if r["variant"] in ("D_chronoiq", "E_chronoiq_fast", "F_chronoiq_single") and r["correctness"] < 1), key=lambda r: r["id"]):
         missed = sorted(set(GT[r["id"]]) - set(r["evidence_doc_ids"]))
         out.append(f"- **{r['id']}** {r['variant']} ({r['category']}) correctness {r['correctness']}; missed docs {missed or 'none'}: {r['judge_notes'][:400]}"
                    + (f" Unsupported claims: {r['unsupported_claims'][:2]}" if r["unsupported_claims"] else ""))

@@ -167,6 +167,35 @@ def build_fast_workflow():
     return g.compile()
 
 
+@_timed("plan")
+def n_rule_plan(s: InvestigationState) -> dict:
+    return {"objectives": [], "queries": A.rule_plan(s["question"]), "iteration": 0}
+
+
+@_timed("investigate")
+def n_investigate_once(s: InvestigationState) -> dict:
+    if not s["evidence"]:
+        rep = A.Report(answer="No evidence was available at this observation cutoff, so the question cannot be answered.",
+                       abstain=True, evidence_gaps=["No eligible evidence retrieved"])
+        return {"assessment": A.Assessment(hypotheses=[]), "report": rep, "hypotheses": A.HypothesisSet(hypotheses=[])}
+    out = A.investigate_once(s["question"], s["incident_id"], s["cutoff_ts"], s["evidence"],
+                             A.timeline_text(s["timeline"]), s["usage"])
+    return {"assessment": A.Assessment(hypotheses=out.hypotheses), "report": out.report,
+            "hypotheses": A.HypothesisSet(hypotheses=[])}
+
+
+def build_single_workflow():
+    """1 model call: rule-based plan -> retrieve -> timeline -> investigate (assess + report) -> citation checks."""
+    g = StateGraph(InvestigationState)
+    for name, fn in [("plan", n_rule_plan), ("retrieve", n_retrieve), ("timeline", n_timeline),
+                     ("investigate", n_investigate_once), ("verify", n_verify_fast)]:
+        g.add_node(name, fn)
+    for a, b in [(START, "plan"), ("plan", "retrieve"), ("retrieve", "timeline"), ("timeline", "investigate"),
+                 ("investigate", "verify"), ("verify", END)]:
+        g.add_edge(a, b)
+    return g.compile()
+
+
 def build_workflow():
     g = StateGraph(InvestigationState)
     for name, fn in [("plan", n_plan), ("retrieve", n_retrieve), ("timeline", n_timeline), ("hypothesize", n_hypothesize),
@@ -187,12 +216,16 @@ def build_workflow():
 
 _WORKFLOW = None
 _FAST = None
+_SINGLE = None
 
 
 def investigate(question: str, incident_id: str | None, cutoff_ts: int | None,
                 retrieval_cfg: RetrievalConfig | None = None, mode: str = "full") -> dict[str, Any]:
-    global _WORKFLOW, _FAST
-    if mode == "fast":
+    global _WORKFLOW, _FAST, _SINGLE
+    if mode == "single":
+        _SINGLE = _SINGLE or build_single_workflow()
+        wf = _SINGLE
+    elif mode == "fast":
         _FAST = _FAST or build_fast_workflow()
         wf = _FAST
     else:

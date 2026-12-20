@@ -19,7 +19,7 @@ from retrieval.core import chunk_store, knowledge_graph
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(levelname)s %(message)s")
 st.set_page_config(page_title="ChronoIQ", page_icon="⏱", layout="wide")
 
-SERIES = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac"]  # validated categorical slots 1-5, fixed order
+SERIES = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17"]  # validated categorical slots 1-6, fixed order
 STATUS_COLOR = {"observed": "#257de0", "claim": "#f47230", "correction": "#6a4ce2"}
 STATUS_BADGE = {"Strongly supported": "🟢", "Partially supported": "🟡", "Contradicted": "🔴", "Insufficient evidence": "⚪"}
 
@@ -68,8 +68,10 @@ with st.sidebar:
     c1, c2 = st.columns(2)
     c1.metric("Available evidence", f"{len(avail)}/{len(scope)}")
     c2.metric("Cutoff", "none" if full else hhmm(cutoff_ts))
-    fast = st.toggle("Fast mode (3 model calls, no critic loop)", value=False,
-                     help="Single analyst call for hypotheses + evidence, deterministic citation checks only.")
+    mode_label = st.radio("Investigation mode", ["Single-call (1 model call)", "Fast (3 calls)", "Full (critic loop + grounding)"],
+                          index=0, help="Single-call: rule-based query plan + one combined analysis/report call. "
+                                        "Full: planner, hypotheses, evidence, critic loop, report and LLM grounding.")
+    fast = {"S": "single", "F": "fast"}.get(mode_label[0], "full")
     run = st.button("🔎 Investigate / re-run", type="primary", use_container_width=True)
 
 s = get_settings()
@@ -86,7 +88,7 @@ if run:
         with st.status("Investigating… plan → hybrid retrieval → graph → timeline → hypotheses → evidence → critic → report → verify",
                        expanded=False) as status:
             try:
-                st.session_state["result"] = investigate(question.strip(), inc, cutoff_ts, mode="fast" if fast else "full")
+                st.session_state["result"] = investigate(question.strip(), inc, cutoff_ts, mode=fast)
                 st.session_state["result_key"] = key
                 status.update(label="Investigation complete", state="complete")
             except Exception as exc:  # surface API/config failures without crashing the app

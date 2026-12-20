@@ -66,3 +66,18 @@ def test_fast_mode_uses_single_analysis_call(mocked, monkeypatch):
     monkeypatch.setattr(A, "critique", lambda *a: (_ for _ in ()).throw(AssertionError("critic must not run in fast mode")))
     out = W.investigate("why?", "INC-001", 10**10, mode="fast")
     assert called["analyze"] == 1 and mocked["retrieve"] == 1 and out["citations"]["valid"] and out["grounding"] is None
+
+
+def test_single_mode_makes_one_model_call(mocked, monkeypatch):
+    monkeypatch.setattr(A, "plan", lambda *a: (_ for _ in ()).throw(AssertionError("no LLM planner in single mode")))
+    calls = {"n": 0}
+
+    def fake_once(*a):
+        calls["n"] += 1
+        return A.Investigation(hypotheses=[Hypothesis(hypothesis_id="H1", statement="pool", status="Partially supported", supporting=["E01"])],
+                               report=A.Report(answer="Pool exhausted [E01]", leading_hypothesis_id="H1"))
+
+    monkeypatch.setattr(A, "investigate_once", fake_once)
+    out = W.investigate("What caused ERR_DB_042 after v2.4.1?", "INC-001", 10**10, mode="single")
+    assert calls["n"] == 1 and out["queries"] == ["What caused ERR_DB_042 after v2.4.1?", "ERR_DB_042 v2.4.1"]
+    assert out["citations"]["valid"] and out["report"].leading_hypothesis_id == "H1"
