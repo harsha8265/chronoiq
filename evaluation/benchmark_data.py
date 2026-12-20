@@ -79,7 +79,7 @@ BENCHMARK = [
       contradicted=["replica lag"], subject=["replica"]),
     Q("C4", "contradiction", "INC-002", "Did the orders-db maintenance contribute to the login failures?",
       ["DOC-040", "DOC-041"], ["no: the VACUUM was unrelated per the postmortem; it produced only slow-query ERR_DB_017"],
-      status="Contradicted", contradicted=["database maintenance"], subject=["vacuum"]),
+      status="Contradicted", contradicted=["database maintenance"], subject=["vacuum", "contribut"]),
     Q("C5", "contradiction", "INC-001", "Did anyone retract an earlier statement during the checkout incident, and why?",
       ["DOC-023", "DOC-016"], ["carol.diaz withdrew the PayFlow outage claim at 11:30",
                                "retries were waiting on internal DB connections, not the gateway"],

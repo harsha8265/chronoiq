@@ -123,6 +123,12 @@ def assess(question, incident_id, cutoff_ts, evidence, hyps: HypothesisSet, usag
     return structured(Assessment, "evidence", user, usage)
 
 
+def analyze(question, incident_id, cutoff_ts, evidence, tl: str, usage: Usage) -> Assessment:
+    """Fast mode: hypothesis generation and evidence assessment in a single call."""
+    user = f"{header(question, incident_id, cutoff_ts)}\nTimeline of observable events:\n{tl}\n\nEvidence:\n{format_context(evidence)}"
+    return structured(Assessment, "analyst", user, usage)
+
+
 def critique(question, incident_id, cutoff_ts, evidence, assessment: Assessment, usage: Usage) -> Critique:
     user = (f"{header(question, incident_id, cutoff_ts)}\nAssessment:\n{assessment.model_dump_json(indent=1)}\n\n"
             f"Evidence:\n{format_context(evidence)}")

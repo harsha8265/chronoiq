@@ -31,7 +31,7 @@ from retrieval.core import chunk_store, format_context, to_evidence
 from workflows.investigation import investigate, simple_rag
 
 logging.basicConfig(level=logging.WARNING)
-VARIANTS = ["A_dense", "B_hybrid", "C_temporal_hybrid", "D_chronoiq"]
+VARIANTS = ["A_dense", "B_hybrid", "C_temporal_hybrid", "D_chronoiq", "E_chronoiq_fast"]
 RESULTS = EVAL_DIR / "results.jsonl"
 K = 10
 
@@ -92,8 +92,8 @@ def retrieval_metrics(doc_ids: list[str], expected: list[str]) -> dict[str, floa
 def run_one(q: dict, variant: str) -> dict[str, Any]:
     cutoff = to_ts(q["cutoff"]) if q["cutoff"] else None
     t = time.perf_counter()
-    if variant == "D_chronoiq":
-        st = investigate(q["question"], q["incident_id"], cutoff)
+    if variant in ("D_chronoiq", "E_chronoiq_fast"):
+        st = investigate(q["question"], q["incident_id"], cutoff, mode="fast" if variant == "E_chronoiq_fast" else "full")
         rep = st["report"]
         answer = rep.answer + "\n" + "\n".join(f"- {f.text} {''.join('[' + c + ']' for c in f.citations)}" for f in rep.findings)
         evidence, abstain, usage = st["evidence"], rep.abstain, st["usage_summary"]

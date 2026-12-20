@@ -144,6 +144,29 @@ def n_verify(s: InvestigationState) -> dict:
     return {"citations": cites, "grounding": grounding, "report": rep}
 
 
+@_timed("analyze")
+def n_analyze(s: InvestigationState) -> dict:
+    a = A.analyze(s["question"], s["incident_id"], s["cutoff_ts"], s["evidence"], A.timeline_text(s["timeline"]), s["usage"])
+    return {"assessment": a, "hypotheses": A.HypothesisSet(hypotheses=[])}
+
+
+@_timed("verify")
+def n_verify_fast(s: InvestigationState) -> dict:
+    return {"citations": A.verify_citations(s["report"], s["evidence"], s["cutoff_ts"]), "grounding": None}
+
+
+def build_fast_workflow():
+    """3 model calls: plan -> retrieve -> timeline -> analyze -> report -> deterministic citation checks."""
+    g = StateGraph(InvestigationState)
+    for name, fn in [("plan", n_plan), ("retrieve", n_retrieve), ("timeline", n_timeline), ("analyze", n_analyze),
+                     ("report", n_report), ("verify", n_verify_fast)]:
+        g.add_node(name, fn)
+    for a, b in [(START, "plan"), ("plan", "retrieve"), ("retrieve", "timeline"), ("timeline", "analyze"),
+                 ("analyze", "report"), ("report", "verify"), ("verify", END)]:
+        g.add_edge(a, b)
+    return g.compile()
+
+
 def build_workflow():
     g = StateGraph(InvestigationState)
     for name, fn in [("plan", n_plan), ("retrieve", n_retrieve), ("timeline", n_timeline), ("hypothesize", n_hypothesize),
@@ -163,22 +186,29 @@ def build_workflow():
 
 
 _WORKFLOW = None
+_FAST = None
 
 
 def investigate(question: str, incident_id: str | None, cutoff_ts: int | None,
-                retrieval_cfg: RetrievalConfig | None = None) -> dict[str, Any]:
-    global _WORKFLOW
-    _WORKFLOW = _WORKFLOW or build_workflow()
+                retrieval_cfg: RetrievalConfig | None = None, mode: str = "full") -> dict[str, Any]:
+    global _WORKFLOW, _FAST
+    if mode == "fast":
+        _FAST = _FAST or build_fast_workflow()
+        wf = _FAST
+    else:
+        _WORKFLOW = _WORKFLOW or build_workflow()
+        wf = _WORKFLOW
     usage = Usage()
     t = time.perf_counter()
-    state = _WORKFLOW.invoke({"investigation_id": uuid.uuid4().hex[:8], "question": question, "incident_id": incident_id,
+    state = wf.invoke({"investigation_id": uuid.uuid4().hex[:8], "question": question, "incident_id": incident_id,
                               "cutoff_ts": cutoff_ts, "usage": usage, "node_ms": {},
                               "retrieval_cfg": retrieval_cfg or RetrievalConfig()},
-                             {"recursion_limit": 40, "run_name": "chronoiq_investigation",
-                              "tags": ["chronoiq", incident_id or "all", "hindsight" if cutoff_ts is None else "time-machine"],
+                             {"recursion_limit": 40, "run_name": f"chronoiq_investigation_{mode}",
+                              "tags": ["chronoiq", mode, incident_id or "all", "hindsight" if cutoff_ts is None else "time-machine"],
                               "metadata": {"incident_id": incident_id, "cutoff": iso(cutoff_ts) if cutoff_ts else None,
                                            "question": question}})
     state["total_ms"] = (time.perf_counter() - t) * 1000
+    state["mode"] = mode
     state["usage_summary"] = usage.summary
     return state
 
