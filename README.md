@@ -9,7 +9,7 @@ ChronoIQ is an evidence-grounded investigation engine for production incidents. 
 | Normal RAG | ChronoIQ |
 |---|---|
 | Uses every document it can find | Uses only documents **observable at the cutoff**: `event_time` and `observed_time` are tracked separately |
-| Dense similarity only | Dense + sparse (Pinecone) → Reciprocal Rank Fusion → 2-hop temporal knowledge-graph expansion → rerank |
+| Dense similarity only | Dense + sparse (Pinecone) + 2-hop temporal-graph proximity, fused with Reciprocal Rank Fusion → rerank |
 | Generates one answer | LangGraph agents: planner → timeline → hypotheses → evidence assessment → critic (bounded loop) → report → verification |
 | Citations are decorative | Citations are verified to exist, to have been retrieved and to be temporally eligible, and are then checked semantically. Unsupported findings are labelled `[UNVERIFIED]` |
 | Confident guesses | Categorical hypothesis status and explicit "insufficient evidence" answers |
@@ -57,7 +57,8 @@ All data is **synthetic**: a fictional company, people, vendor and tickets. Ther
 
 ## Known limitations
 
-- The full agentic investigation is slow: P50 61s and P95 91s, against a 20s target. Simple temporal hybrid RAG (variant C) matched or beat it on correctness at about 5s. See the evaluation report.
+- Investigation latency misses the 20s P95 target: fast mode 24s, full mode 90s. Simple temporal hybrid RAG (variant C) is the most accurate on plain answers (0.97) at about 5s.
+- The graph improves recall only when vector candidates are scarce (+0.10 at top-5, neutral at top-20). See the ablations in the evaluation report.
 - The corpus is small (60 documents) and synthetic, and it was written by the system's builder, so the benchmark is indicative only.
 - Graph relationships come from rules and synthetic annotations (entities, events), not from learned extraction.
 - Correctness, faithfulness and abstention are graded by an LLM judge, which is noisy.

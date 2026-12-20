@@ -23,6 +23,34 @@ def fmt(x):
     return str(x)
 
 
+def ablation_sections() -> list[str]:
+    out = []
+    for k in (20, 5):
+        f = EVAL_DIR / f"ablation_top{k}.json"
+        if not f.exists():
+            continue
+        a = json.loads(f.read_text())
+        out += ["", f"## Retrieval ablation (no LLM), dense/sparse top-{k} per query", "",
+                "| config | recall@10 | MRR | NDCG@10 | multi-hop recall | leaked docs (cutoff Qs) |", "|---|---|---|---|---|---|"]
+        for n, v in a["configs"].items():
+            out.append(f"| {n} | {v['recall']:.3f} | {v['mrr']:.3f} | {v['ndcg']:.3f} | {v['by_category_recall'].get('multi_hop', 0):.3f} | {v['leaked_docs_on_cutoff_questions']} |")
+        wins = a["graph_vs_no_graph_reranked"]
+        out += ["", f"Graph vs no graph (both reranked, top-{k}): " + ("; ".join(
+            f"{w['id']} gained {w['gained_relevant']}" + (f", lost {w['lost_relevant']}" if w["lost_relevant"] else "") for w in wins)
+            if wins else "no difference on any question.")]
+    f = EVAL_DIR / "chunking_ablation.json"
+    if f.exists():
+        c = json.loads(f.read_text())["summary"]["fixed_size_128"]
+        a20 = json.loads((EVAL_DIR / "ablation_top20.json").read_text())["configs"]["hybrid+temporal+rerank"]
+        out += ["", "## Chunking: document-aware vs fixed 128-token windows (hybrid + temporal + rerank)", "",
+                "| | document-aware | fixed-size 128/16 |", "|---|---|---|",
+                f"| recall@10 (doc coverage) | {a20['recall']:.3f} | {c['recall@10_doc_coverage']:.3f} |",
+                f"| MRR | {a20['mrr']:.3f} | {c['mrr']:.3f} |",
+                f"| chunks | 59 | {c['chunks']} (avg {c['mean_docs_per_chunk']} records each) |",
+                f"| relevant docs hidden at cutoff by window observed_ts | 0 | {c['expected_docs_made_unavailable_at_cutoff']} |"]
+    return out
+
+
 def main() -> None:
     summ = json.loads((EVAL_DIR / "summary.json").read_text())
     rows = [json.loads(x) for x in (EVAL_DIR / "results.jsonl").read_text(encoding="utf-8").splitlines()]
@@ -41,15 +69,16 @@ def main() -> None:
     out += ["", "## Correctness by category", "", "| category | " + " | ".join(names) + " |", "|---|" + "---|" * len(names)]
     for c in V[names[0]]["by_category"]:
         out.append(f"| {c} | " + " | ".join(fmt(V[v]["by_category"].get(c, {}).get("correctness")) for v in names) + " |")
-    if "D_chronoiq" in V:
-        d = V["D_chronoiq"]
-        out += ["", "## Targets (ChronoIQ variant D)", "", "| target | measured | met? |", "|---|---|---|"]
+    for tv in [v for v in ("D_chronoiq", "E_chronoiq_fast") if v in V]:
+        d = V[tv]
+        out += ["", f"## Targets ({tv})", "", "| target | measured | met? |", "|---|---|---|"]
         for k, (op, t) in TARGETS.items():
             m = d.get(k)
             ok = m is not None and {">=": m >= t, "<=": m <= t, "==": m == t}[op]
             out.append(f"| {k} {op} {t} | {fmt(m)} | {'yes' if ok else 'NO'} |")
         cf = d["contradiction"]
         out.append(f"| contradiction F1 >= 0.85 | {fmt(cf.get('f1'))} | {'yes' if (cf.get('f1') or 0) >= 0.85 else 'NO'} |")
+    out += ablation_sections()
     out += ["", "## Per-question results", "", "| id | variant | correct | faithful | recall@10 | abstained (expected) | leaked ctx | latency s |",
             "|---|---|---|---|---|---|---|---|"]
     for r in sorted(rows, key=lambda r: (r["id"], r["variant"])):
@@ -57,9 +86,9 @@ def main() -> None:
                    f"{fmt(r['retrieval']['recall']) if r['retrieval'] else 'n/a'} | {r['abstained']} ({r['should_abstain']}) | "
                    f"{len(r['leaked_context_docs'])} | {r['total_ms'] / 1000:.1f} |")
     out += ["", "## Failures (correctness < 1 for variant D)", ""]
-    for r in sorted((r for r in rows if r["variant"] == "D_chronoiq" and r["correctness"] < 1), key=lambda r: r["id"]):
+    for r in sorted((r for r in rows if r["variant"] in ("D_chronoiq", "E_chronoiq_fast") and r["correctness"] < 1), key=lambda r: r["id"]):
         missed = sorted(set(GT[r["id"]]) - set(r["evidence_doc_ids"]))
-        out.append(f"- **{r['id']}** ({r['category']}) correctness {r['correctness']}; missed docs {missed or 'none'}: {r['judge_notes'][:400]}"
+        out.append(f"- **{r['id']}** {r['variant']} ({r['category']}) correctness {r['correctness']}; missed docs {missed or 'none'}: {r['judge_notes'][:400]}"
                    + (f" Unsupported claims: {r['unsupported_claims'][:2]}" if r["unsupported_claims"] else ""))
     out += ["", "## Method notes", "",
             "- Retrieval metrics are deterministic, computed on unique document ids in the final context (top 10); questions with no relevant documents are skipped.",

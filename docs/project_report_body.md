@@ -10,9 +10,10 @@ ChronoIQ investigates production incidents with retrieval-augmented generation. 
 
 The system uses Pinecone dense and sparse retrieval with Reciprocal Rank Fusion, a NetworkX temporal knowledge graph, reranking, a LangGraph multi-agent investigation (planner, hypotheses, evidence assessment, critic, report, verification) and a Streamlit dashboard with a "Knowledge Time Machine" slider.
 
-On a 25-question benchmark against three simpler RAG variants:
-- **Temporal filtering removes hindsight leakage.** On the time-cutoff questions, 57–60% of the dense and hybrid baselines' context was future evidence, and they cited it in all 4 such questions. The temporal variants had 0%.
-- **The full agentic pipeline did not beat simple temporal hybrid RAG on answer correctness** (0.88 vs 0.97), and it was about 12× slower (P95 91s). Its added value is structured hypothesis statuses, contradiction tracking and verified citations, not raw accuracy. This report documents that result rather than hiding it.
+On a 25-question benchmark against three simpler RAG variants, plus retrieval and chunking ablations:
+- **Temporal filtering removes hindsight leakage.** On the cutoff questions, 57–60% of the dense and hybrid baselines' context was future evidence, and they cited it in all 4 such questions. The temporal variants had 0%.
+- **The knowledge graph helps when candidates are scarce.** At top-5 retrieval it adds +0.10 recall (0.825 → 0.929; multi-hop 0.63 → 0.77), winning on 6 questions and losing none. At top-20 the vector search already covers each incident's small eligible corpus, so the graph is neutral.
+- **A fast agent mode (3 model calls) cut P95 latency from 91s to 24s.** The full mode reaches 0.94 correctness and 0.875 hypothesis-status accuracy. Simple temporal hybrid RAG is still the most accurate on plain answers (0.97) at about 5s. The agent modes add structured hypothesis statuses, contradiction tracking and verified citations.
 
 ## 2. Problem
 
@@ -37,9 +38,9 @@ See `docs/rag_framework.md` for the full table. Summary:
 | Ingestion + cleaning | Entity decoding, markup and boilerplate stripping, whitespace normalisation, hash dedupe (1 duplicate dropped), UTC normalisation. Identifiers are preserved |
 | Freshness | Idempotent upserts keyed on deterministic chunk ids, plus incremental re-ingest. Measured: searchable about 0.3s after upsert (SLA 60s) |
 | Chunking + embedding | One record = one chunk, with a source header. Records over 500 tokens are split 500/50. `llama-text-embed-v2` (dense) and `pinecone-sparse-english-v0` (sparse) |
-| Retrieve | Pinecone dense top-20 + sparse top-20 per query → RRF (k=60) → 2-hop graph expansion → `bge-reranker-v2-m3` → top 10, with incident and observation-time filters |
-| Latency | Targets: RAG P95 < 10s (met: 6–7.5s), full investigation P95 < 20s (**missed**: 91s) |
-| Faithfulness | Target 95% (met at 0.950 under judge v2) |
+| Retrieve | Pinecone dense top-20 + sparse top-20 per query → RRF (k=60) over dense, sparse and 2-hop graph-proximity rankings → `bge-reranker-v2-m3` → top 10, with incident and observation-time filters |
+| Latency | Targets: RAG P95 < 10s (met: 6–7.5s), investigation P95 < 20s (**missed**: fast mode 24s, full mode 90s) |
+| Faithfulness | Target 95% (met: full 0.967, fast 0.959) |
 | Refusal path | Explicit "insufficient evidence" report, no numeric confidence, `[UNVERIFIED]` labels on findings that fail grounding |
 
 ## 5. Dataset
@@ -60,7 +61,7 @@ The data is synthetic, built for a fictional company (Northwind Market), and gen
 flowchart LR
   Q[question + incident + cutoff] --> P[Planner]
   P --> R[Dense + Sparse Pinecone<br/>filter: observed_ts ≤ cutoff]
-  R --> F[RRF] --> G[2-hop graph expansion<br/>eligible subgraph only] --> RR[Rerank] --> V[Temporal validation]
+  R --> G[2-hop graph proximity ranking<br/>eligible subgraph only] --> F[RRF of dense, sparse and graph] --> RR[Rerank] --> V[Temporal validation]
   V --> T[Timeline] --> H[Hypotheses] --> E[Evidence assessment] --> C{Critic}
   C -- more evidence, ≤2 loops --> R
   C --> Rep[Report] --> Ver[Citation + grounding verification] --> UI[Streamlit dashboard]
@@ -83,6 +84,7 @@ The Streamlit dashboard has:
 - **Summary:** leading hypothesis, status, support and contradiction counts, latency, findings labelled fact, claim or inference, gaps, next steps, verification results and an execution trace.
 - **Timeline:** Plotly, event time versus observation time, delayed knowledge drawn dashed, the cutoff line, and status colours.
 - **Hypotheses:** each hypothesis with supporting, contradicting and missing evidence.
+- **Fast mode toggle:** 3 model calls instead of about 8.
 - **Evidence explorer:** retrieval method, ranks, RRF and rerank scores, timestamps and graph path.
 - **Knowledge graph:** PyVis view of the eligible subgraph, with inferred edges dashed and provenance on hover.
 - **4-way RAG comparison**, flagging future evidence.
@@ -90,50 +92,88 @@ The Streamlit dashboard has:
 
 ## 8. Evaluation methodology
 
-There are 25 questions: 5 direct, 5 temporal, 5 multi-hop, 5 contradiction and 5 unanswerable. Each was run through four variants with the same corpus, answer model and context budget (10 chunks):
+There are 25 questions: 5 direct, 5 temporal, 5 multi-hop, 5 contradiction and 5 unanswerable. They were run through five variants with the same corpus, answer model and context budget (10 chunks):
 
 | Variant | Retrieval | Generation |
 |---|---|---|
 | A Dense | dense only, no filters | single answer call |
 | B Hybrid | dense + sparse + RRF, no filters | single answer call |
 | C Temporal hybrid | B + incident/cutoff filters + rerank | single answer call |
-| D ChronoIQ | C + graph expansion + planner queries + critic loop | LangGraph agents + verification |
+| D ChronoIQ full | C + graph ranking + planner queries + critic loop | LangGraph: plan, hypotheses, assessment, critic, report, LLM grounding (about 8 calls) |
+| E ChronoIQ fast | same retrieval as D | LangGraph: plan, one analyst call, report, deterministic citation checks (3 calls) |
 
-**Deterministic metrics:** Recall@10, Precision@10, MRR, NDCG@10 (document level), context leakage, citation validity, latency and token counts. **LLM judge (Haiku):** correctness against the ground-truth facts, per-claim faithfulness against exactly the evidence the system saw, abstention and contradiction mentions. D's status accuracy is the status assigned to the hypothesis the question asks about.
+**Deterministic metrics:** Recall@10, Precision@10, MRR, NDCG@10 (document level), context leakage, citation validity, latency and tokens. **LLM judge (Haiku):** correctness against the ground-truth facts, per-claim faithfulness against exactly the evidence block the system saw, abstention and contradiction mentions. **Status accuracy** is the status assigned to the hypothesis the question asks about, matched by keywords (`status_subject`).
+
+**Ablations (no LLM):** seven retrieval configurations plus graph-only, at top-20 and top-5 candidates per retriever, and fixed-size 128-token chunking versus document-aware chunking in a separate Pinecone namespace.
 
 ## 9. Results
 
-Results are the measured values from `data/evaluation/summary.json` (judge v2):
+Measured values from `data/evaluation/summary.json` (judge v2):
 
-| metric | A Dense | B Hybrid | C Temporal hybrid | D ChronoIQ |
+| metric | A Dense | B Hybrid | C Temporal hybrid | D ChronoIQ full | E ChronoIQ fast |
+|---|---|---|---|---|---|
+| Recall@10 | 0.873 | 0.857 | 0.952 | 0.952 | 0.952 |
+| MRR | 0.762 | 0.678 | 0.762 | 0.762 | 0.762 |
+| Correctness | 0.940 | 0.930 | **0.970** | 0.940 | 0.900 |
+| Faithfulness | 0.975 | 0.982 | **0.986** | 0.967 | 0.959 |
+| Citation validity | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 |
+| **Future-evidence share of context** (4 cutoff questions) | **0.575** | **0.600** | 0.000 | 0.000 | 0.000 |
+| Cutoff questions citing future evidence | 4 / 4 | 4 / 4 | 0 / 4 | 0 / 4 | 0 / 4 |
+| Appropriate abstention / false abstention | 1.00 / 0.00 | 1.00 / 0.00 | 1.00 / 0.00 | 1.00 / 0.00 | 1.00 / 0.00 |
+| Contradiction F1 | 0.800 | 0.933 | 0.800 | 0.706 | 0.824 |
+| Hypothesis status accuracy (8 questions) | n/a | n/a | n/a | **0.875** | **0.875** |
+| Latency P50 / P95 | 3.7s / 7.5s | 4.3s / 6.0s | 4.6s / 7.5s | 41.7s / 90.3s | **17.9s / 24.3s** |
+| Model calls / tokens per question | 1 / 3.3k | 1 / 3.3k | 1 / 3.3k | 8.1 / 38.9k | 3 / 13.0k |
+
+**Before and after the iteration-2 fixes (D):** correctness 0.88 → 0.94, faithfulness 0.950 → 0.967, status accuracy 0.75 → 0.875, contradiction F1 0.82 → 0.71 (worse), P95 91s → 90s. The fast mode E reached P95 24s.
+
+**Targets.**
+- Met: Recall@10 ≥ 0.90 ✅ · faithfulness ≥ 0.95 ✅ · citation validity ✅ · zero leakage ✅ · abstention ≥ 0.90 ✅
+- Status accuracy ≥ 0.90: ❌ 0.875 (1 of 8 short)
+- Contradiction F1 ≥ 0.85: ❌ E 0.82, D 0.71
+- Investigation P95 ≤ 20s: ❌ E 24s, D 90s
+
+### Retrieval ablation (no LLM)
+
+| configuration | recall@10 (top-20) | recall@10 (top-5) | multi-hop recall (top-5) | leaked docs |
 |---|---|---|---|---|
-| Recall@10 | 0.873 | 0.857 | 0.952 | 0.952 |
-| MRR | 0.762 | 0.678 | 0.762 | 0.762 |
-| NDCG@10 | 0.725 | 0.676 | 0.774 | 0.774 |
-| Correctness | 0.940 | 0.930 | **0.970** | 0.880 |
-| Faithfulness | 0.975 | 0.982 | **0.986** | 0.950 |
-| Citation validity | 1.000 | 1.000 | 1.000 | 1.000 |
-| **Future-evidence share of context** (4 cutoff questions) | **0.575** | **0.600** | 0.000 | 0.000 |
-| Cutoff questions citing future evidence | 4 / 4 | 4 / 4 | 0 / 4 | 0 / 4 |
-| Appropriate abstention (5 unanswerable) | 1.00 | 1.00 | 1.00 | 1.00 |
-| False abstention | 0.00 | 0.00 | 0.00 | 0.00 |
-| Contradiction F1 | 0.800 | 0.933 | 0.800 | 0.824 |
-| Hypothesis status accuracy (8 questions) | n/a | n/a | n/a | 0.750 |
-| Latency P50 / P95 | 3.7s / 7.5s | 4.3s / 6.0s | 4.6s / 7.5s | 61.4s / 90.7s |
-| Model calls / tokens per question | 1 / 3.3k | 1 / 3.3k | 1 / 3.3k | 8.8 / 42.5k |
+| dense | 0.873 | 0.738 | 0.500 | 23 / 12 |
+| sparse | 0.786 | 0.619 | 0.633 | 22 / 13 |
+| hybrid RRF | 0.857 | 0.770 | 0.633 | 24 / 17 |
+| + temporal filter | 0.897 | 0.825 | 0.633 | 0 |
+| + rerank | 0.952 | 0.825 | 0.633 | 0 |
+| + graph ranking (no rerank) | 0.651 | 0.913 | 0.767 | 0 |
+| + graph ranking + rerank | 0.952 | **0.929** | **0.767** | 0 |
+| graph only | 0.151 | 0.127 | 0.333 | 0 |
 
-**Targets (D):** Recall@10 ≥ 0.90 ✅ · faithfulness ≥ 0.95 ✅ (0.950, at the boundary) · citation validity ✅ · zero leakage ✅ · abstention ≥ 0.90 ✅ · status accuracy ≥ 0.90 ❌ (0.75) · contradiction F1 ≥ 0.85 ❌ (0.82) · P95 ≤ 20s ❌ (91s).
+### Chunking ablation (hybrid + temporal + rerank)
+
+| | document-aware (1 record = 1 chunk) | fixed 128-token windows |
+|---|---|---|
+| Recall@10 (document coverage) | **0.952** | 0.873 |
+| MRR | **0.762** | 0.698 |
+| Context tokens per answer | **855** | 1,178 |
+| Relevant evidence hidden at the cutoff | **0** | 2 (T1: DOC-016, T4: DOC-033) |
 
 ## 10. Retrieval quality and failure analysis
 
-- **Temporal filtering is the decisive component.** Without it, dense and hybrid retrieval happily surfaced the postmortem, the 11:30 correction and the 10:38 audit export for "what was known at 10:25?". The answers then cited them, which is exactly the hindsight leakage ChronoIQ exists to prevent. Temporal filtering also *improved* recall (0.95 vs 0.86–0.87), because scoping to the incident removed distractors from other days.
-- **Hybrid alone did not beat dense here.** B had a lower MRR than A. The corpus is small and every record carries a descriptive title, so sparse matching added noise as often as precision. Sparse search still earned its place on identifier queries (ERR_DB_042, PR #482) in manual inspection.
-- **Graph expansion gave no measurable retrieval gain** (C = D on recall@10). With 10-chunk budgets, the reranker usually keeps the documents dense and sparse already found. The graph's value in this build is explanatory (paths, provenance, the dashboard view), not recall.
-- **Agentic investigation cost more than it returned on this benchmark.** D's lower correctness mostly came from *hedging*. For example, on M1 it called the gateway "probably healthy" even though a health report was available, and on C2 it said traffic data was "not in evidence" when a traffic report had been retrieved. The critic and evidence agents push towards caution, and the judge penalises missing expected facts.
-- **Status failures.**
-  - **T4:** at 14:15 the system rated the DDoS theory *Contradicted*, while the ground truth expects *Insufficient evidence* because the traffic report arrived at 14:20. Its reasoning used available evidence (signature errors, not login failures), so it was not leakage, but it over-reached.
-  - **M3:** it rated v2.4.1's contributing role *Strongly supported* where the ground truth says *Partially supported*.
-- **Ground-truth subtlety found during evaluation:** the 10:18 log already says "pool max 20". The pool reduction *was* inferable before the audit export, so ChronoIQ correctly led with it at 10:25 in live runs. The original ground truth said otherwise and was corrected before any benchmark run.
+- **Temporal filtering is the decisive component.** Without it, dense and hybrid retrieval surfaced the postmortem, the 11:30 correction and the 10:38 audit export for "what was known at 10:25?", and the answers cited them. Telling the model the cutoff in the prompt (A and B were told) did not prevent it. Filtering also *raised* recall (0.86 → 0.90) by removing other incidents' distractors.
+- **Reranking is the largest single retrieval gain at top-20** (+0.055 recall). It rescued DOC-032 (T4), DOC-016 (M1) and DOC-019 (M3).
+- **When the graph wins over vector retrieval.** The graph helps only as a complement, and only when vector candidates are scarce. At top-5 it gained relevant evidence on 6 questions and lost none:
+  - T4: the 401 alert, reached through the error code.
+  - M1: the gateway-blame Slack message, reached through the payment-service → PayFlow dependency.
+  - M4: the JWKS-cache log, reached through the `jwks` / `k-2026-12` nodes.
+  - C2: the traffic report, reached through the api-gateway.
+  - T5 and C1: later documents, reached through PRECEDED / SUPERSEDES edges.
+
+  These are relationship hops whose text is not similar to the question. At top-20, vector search already returns nearly every eligible chunk (an incident has 15–29), so the graph has nothing new to add. Without reranking it even hurts (0.897 → 0.651), because hub nodes like `checkout-service` promote loosely related documents. Graph-only retrieval (0.15) never beats dense, because it has no notion of textual relevance.
+- **Hybrid alone did not beat dense here** (B MRR below A). The corpus is small and titled, so sparse matching added noise as often as it added precision.
+- **Fixed-size chunking hurts in two ways.** It lowers recall and MRR, and it **hides valid evidence**. A window has to take the latest observation time of the records it contains, so at 10:25 the engineer's gateway claim (DOC-016) disappeared because it shared a window with a later message. This is the reason for one-record chunks.
+- **Agent failures.**
+  - **D's lower contradiction F1 (0.71)** comes from flagging extra hypotheses as contradicted that the ground truth does not list. Its precision is 0.60.
+  - **M3 (D):** rated v2.4.1's contributing role "Strongly supported" where the ground truth says "Partially supported".
+  - **T4 (E):** at 14:15 the fast analyst still called the DDoS theory "Contradicted" before the traffic report existed. It was not leakage, but it over-reached.
+  - **Hedging cost D correctness on M1 and C2** in the first run.
 
 ## 11. Experiments and iterations (actual)
 
@@ -143,6 +183,11 @@ Results are the measured values from `data/evaluation/summary.json` (judge v2):
 4. **Metric bug.** Status accuracy first compared against the *leading* hypothesis, which gave 0.125. Fixed to score the asked-about hypothesis, which gave 0.75.
 5. **Judge bug.** Judge v1 saw evidence without timestamps, so correct time claims were graded unsupported for every variant. All 100 answers were re-graded with identical evidence (v1 results are kept in `results_judge_v1.jsonl`). D correctness moved from 0.94 to 0.88 between judge versions. That swing is the judge-noise floor for this benchmark.
 6. **LangSmith.** The key returned 403 on the default endpoint. Setting `LANGSMITH_ENDPOINT=https://aws.api.smith.langchain.com` and an agent address (`LANGSMITH_AGENT_ID=chronoiq`, `LANGSMITH_AGENT_ENVIRONMENT=local`) fixed it. One investigation produced 181 spans.
+
+7. **Graph bug.** Graph-discovered chunks were appended after up to 160 fused hits and then truncated away before reranking, so the graph never actually contributed. I redesigned it as a **third RRF ranking** seeded from the top vector hits.
+8. **Retrieval and chunking ablations** (sections 9–10) to isolate each component, including a top-5 setting. That setting was chosen after seeing the top-20 result, and both are reported.
+9. **Fast mode.** Hypothesis generation and assessment merged into one analyst call, no critic loop, deterministic citation checks only: 3 calls, P95 24s.
+10. **Status discipline** added to the evidence and analyst prompts. "Contradicted" needs an observed refuting fact, and "Strongly supported" needs direct evidence for every causal link. **This was written after seeing the T4 and M3 failures on this benchmark, so the improvement may be partly overfit.** I also disambiguated C4's status keywords (`vacuum` + `contribut`), because "the VACUUM was unrelated" (correctly rated Strongly supported) had been matched instead of "the VACUUM contributed" (correctly Contradicted). The rule applies equally to every variant.
 
 ## 12. Learnings
 
@@ -168,16 +213,16 @@ The human owner directed scope, chose the Python version and repository location
 
 - The corpus is small (60 records), synthetic and written by the builder, and the benchmark has n = 25. Results are indicative only.
 - The LLM judge is noisy (±0.06 correctness between judge versions).
-- Full investigations take 61s at P50 and 91s at P95, versus a 20s target. P95 includes rate-limit waits.
-- Graph edges come from rules and synthetic entity annotations. There is no learned extraction.
-- Isolated ablations (graph only, rerank only, chunking strategies) were not run. D bundles several changes, so its result cannot be attributed to any single component.
+- Investigation latency misses the 20s target: fast mode P95 24s, full mode P95 90s. P95 includes rate-limit waits on a 20 requests-per-minute account.
+- The status prompt rule and the top-5 ablation setting were chosen after seeing results. Hold-out questions would be needed to confirm them.
+- Graph edges come from rules and synthetic entity annotations, with no learned extraction. The graph only helps when vector candidates are scarce.
 
 ## 15. Future enhancements
 
-- A "fast investigation" mode: merge the hypothesis and evidence agents, run the critic only when the evidence assessment contains contradictions, and stream partial results.
-- Ablations for rerank, graph and planner queries, plus a fixed-size versus document-aware chunking comparison on a corpus with long documents.
-- LLM-based event extraction to build the graph from raw text, and confidence-free "what changed since T" diffs.
-- Live connectors (Slack, Jira, GitHub, PagerDuty) with real observation timestamps from ingestion time.
+- Reach under 20s: run the planner and retrieval in parallel, stream the report, and use Haiku for the analyst with Sonnet only on low-agreement cases.
+- Weight graph ranking adaptively by candidate scarcity (top-k relative to eligible corpus size) instead of a fixed RRF weight.
+- Hold-out benchmark questions written by someone other than the builder, to check the prompt changes.
+- LLM-based event extraction for the graph, and live connectors (Slack, Jira, GitHub, PagerDuty) with real observation timestamps.
 
 ## 16. Local setup
 

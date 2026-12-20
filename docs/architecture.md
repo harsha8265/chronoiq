@@ -11,8 +11,9 @@ flowchart LR
   subgraph Retrieval["Retrieval (cutoff enforced at every step)"]
     Q[planner queries] --> D[dense top-20] & S[sparse top-20]
     D & S --> F[RRF fusion]
-    F --> GX[2-hop graph expansion<br/>on eligible subgraph]
-    GX --> R[bge-reranker-v2-m3]
+    D & S --> GX[2-hop graph proximity ranking<br/>on eligible subgraph]
+    GX --> F
+    F --> R[bge-reranker-v2-m3]
     R --> V[deterministic temporal<br/>validation → E01..E10]
   end
   PD --> D

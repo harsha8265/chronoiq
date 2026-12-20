@@ -1,6 +1,6 @@
 # ChronoIQ evaluation report
 
-Benchmark: 1 questions (5 direct, 5 temporal, 5 multi-hop, 5 contradiction, 5 unanswerable), 100 graded runs. Corpus: 59 chunks from 60 synthetic documents.
+Benchmark: 25 questions (5 direct, 5 temporal, 5 multi-hop, 5 contradiction, 5 unanswerable), 125 graded runs. Corpus: 59 chunks from 60 synthetic documents.
 
 Models: answer `anthropic/claude-sonnet-5.5`, planner/critic/verifier/judge `anthropic/claude-haiku-5.5`, dense `llama-text-embed-v2`, sparse `pinecone-sparse-english-v0`, rerank `bge-reranker-v2-m3`.
 
@@ -8,51 +8,103 @@ Settings: retrieval_top_k 20, final_top_k 10, rrf_k 60, graph_max_hops 2, max_it
 
 ## Results
 
-| metric | A_dense | B_hybrid | C_temporal_hybrid | D_chronoiq |
-|---|---|---|---|---|
-| recall@10 | 0.873 | 0.857 | 0.952 | 0.952 |
-| precision@10 | 0.186 | 0.181 | 0.205 | 0.205 |
-| mrr | 0.762 | 0.678 | 0.762 | 0.762 |
-| ndcg@10 | 0.725 | 0.676 | 0.774 | 0.774 |
-| correctness | 0.940 | 0.930 | 0.970 | 0.880 |
-| faithfulness | 0.975 | 0.982 | 0.986 | 0.950 |
-| citation_validity | 1.000 | 1.000 | 1.000 | 1.000 |
-| context_leakage_rate | 0.575 | 0.600 | 0.000 | 0.000 |
-| questions_with_cited_future_evidence | 4 | 4 | 0 | 0 |
-| temporal_questions | 4 | 4 | 4 | 4 |
-| abstention_accuracy | 1.000 | 1.000 | 1.000 | 1.000 |
-| appropriate_abstention_rate | 1.000 | 1.000 | 1.000 | 1.000 |
-| false_abstention_rate | 0.000 | 0.000 | 0.000 | 0.000 |
-| contradiction | precision 0.750, recall 0.857, f1 0.800 | precision 0.875, recall 1.000, f1 0.933 | precision 0.750, recall 0.857, f1 0.800 | precision 0.700, recall 1.000, f1 0.824 |
-| status_accuracy | n/a | n/a | n/a | 0.750 |
-| status_detail |  |  |  | M5 Contradicted (expected Contradicted), C4 Contradicted (expected Contradicted), T3 Contradicted (expected Contradicted), T4 Contradicted (expected Insufficient evidence), C2 Contradicted (expected Contradicted), C3 Contradicted (expected Contradicted), U3 Partially supported (expected Partially supported), M3 Strongly supported (expected Partially supported) |
-| latency_p50_ms | 3701 | 4343 | 4578 | 61392 |
-| latency_p95_ms | 7511 | 5981 | 7514 | 90654 |
-| model_calls_mean | 1.000 | 1.000 | 1.000 | 8.800 |
-| tokens_mean | 3281.360 | 3342.000 | 3267.800 | 42478.400 |
+| metric | A_dense | B_hybrid | C_temporal_hybrid | D_chronoiq | E_chronoiq_fast |
+|---|---|---|---|---|---|
+| recall@10 | 0.873 | 0.857 | 0.952 | 0.952 | 0.952 |
+| precision@10 | 0.186 | 0.181 | 0.205 | 0.205 | 0.205 |
+| mrr | 0.762 | 0.678 | 0.762 | 0.762 | 0.762 |
+| ndcg@10 | 0.725 | 0.676 | 0.774 | 0.774 | 0.774 |
+| correctness | 0.940 | 0.930 | 0.970 | 0.940 | 0.900 |
+| faithfulness | 0.975 | 0.982 | 0.986 | 0.967 | 0.959 |
+| citation_validity | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 |
+| context_leakage_rate | 0.575 | 0.600 | 0.000 | 0.000 | 0.000 |
+| questions_with_cited_future_evidence | 4 | 4 | 0 | 0 | 0 |
+| temporal_questions | 4 | 4 | 4 | 4 | 4 |
+| abstention_accuracy | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 |
+| appropriate_abstention_rate | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 |
+| false_abstention_rate | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 |
+| contradiction | precision 0.750, recall 0.857, f1 0.800 | precision 0.875, recall 1.000, f1 0.933 | precision 0.750, recall 0.857, f1 0.800 | precision 0.600, recall 0.857, f1 0.706 | precision 0.700, recall 1.000, f1 0.824 |
+| status_accuracy | n/a | n/a | n/a | 0.875 | 0.875 |
+| status_detail |  |  |  | T3 Contradicted (expected Contradicted), T4 Insufficient evidence (expected Insufficient evidence), M3 Strongly supported (expected Partially supported), M5 Contradicted (expected Contradicted), C2 Contradicted (expected Contradicted), C3 Contradicted (expected Contradicted), C4 Contradicted (expected Contradicted), U3 Partially supported (expected Partially supported) | T3 Contradicted (expected Contradicted), T4 Contradicted (expected Insufficient evidence), M3 Partially supported (expected Partially supported), M5 Contradicted (expected Contradicted), C2 Contradicted (expected Contradicted), C3 Contradicted (expected Contradicted), C4 Contradicted (expected Contradicted), U3 Partially supported (expected Partially supported) |
+| latency_p50_ms | 3701 | 4343 | 4578 | 41689 | 17922 |
+| latency_p95_ms | 7511 | 5981 | 7514 | 90345 | 24260 |
+| model_calls_mean | 1.000 | 1.000 | 1.000 | 8.120 | 3.000 |
+| tokens_mean | 3281.360 | 3342.000 | 3267.800 | 38884.400 | 12976.040 |
 
 ## Correctness by category
 
-| category | A_dense | B_hybrid | C_temporal_hybrid | D_chronoiq |
-|---|---|---|---|---|
-| contradiction | 1.000 | 1.000 | 1.000 | 0.900 |
-| direct | 1.000 | 1.000 | 1.000 | 1.000 |
-| multi_hop | 1.000 | 0.950 | 0.900 | 0.800 |
-| temporal | 0.700 | 0.700 | 0.950 | 0.700 |
-| unanswerable | 1.000 | 1.000 | 1.000 | 1.000 |
+| category | A_dense | B_hybrid | C_temporal_hybrid | D_chronoiq | E_chronoiq_fast |
+|---|---|---|---|---|---|
+| contradiction | 1.000 | 1.000 | 1.000 | 1.000 | 0.900 |
+| direct | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 |
+| multi_hop | 1.000 | 0.950 | 0.900 | 0.900 | 0.900 |
+| temporal | 0.700 | 0.700 | 0.950 | 0.800 | 0.700 |
+| unanswerable | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 |
 
-## Targets (ChronoIQ variant D)
+## Targets (D_chronoiq)
 
 | target | measured | met? |
 |---|---|---|
 | recall@10 >= 0.9 | 0.952 | yes |
-| faithfulness >= 0.95 | 0.950 | yes |
+| faithfulness >= 0.95 | 0.967 | yes |
 | citation_validity >= 0.95 | 1.000 | yes |
 | context_leakage_rate == 0.0 | 0.000 | yes |
-| status_accuracy >= 0.9 | 0.750 | NO |
+| status_accuracy >= 0.9 | 0.875 | NO |
 | appropriate_abstention_rate >= 0.9 | 1.000 | yes |
-| latency_p95_ms <= 20000 | 90654 | NO |
+| latency_p95_ms <= 20000 | 90345 | NO |
+| contradiction F1 >= 0.85 | 0.706 | NO |
+
+## Targets (E_chronoiq_fast)
+
+| target | measured | met? |
+|---|---|---|
+| recall@10 >= 0.9 | 0.952 | yes |
+| faithfulness >= 0.95 | 0.959 | yes |
+| citation_validity >= 0.95 | 1.000 | yes |
+| context_leakage_rate == 0.0 | 0.000 | yes |
+| status_accuracy >= 0.9 | 0.875 | NO |
+| appropriate_abstention_rate >= 0.9 | 1.000 | yes |
+| latency_p95_ms <= 20000 | 24260 | NO |
 | contradiction F1 >= 0.85 | 0.824 | NO |
+
+## Retrieval ablation (no LLM), dense/sparse top-20 per query
+
+| config | recall@10 | MRR | NDCG@10 | multi-hop recall | leaked docs (cutoff Qs) |
+|---|---|---|---|---|---|
+| dense | 0.873 | 0.762 | 0.725 | 0.767 | 23 |
+| sparse | 0.786 | 0.654 | 0.619 | 0.733 | 22 |
+| hybrid_rrf | 0.857 | 0.678 | 0.676 | 0.800 | 24 |
+| hybrid+temporal | 0.897 | 0.748 | 0.735 | 0.800 | 0 |
+| hybrid+temporal+rerank | 0.952 | 0.762 | 0.774 | 0.933 | 0 |
+| hybrid+temporal+graph | 0.651 | 0.329 | 0.378 | 0.300 | 0 |
+| hybrid+temporal+graph+rerank | 0.952 | 0.762 | 0.774 | 0.933 | 0 |
+| graph_only | 0.151 | 0.151 | 0.123 | 0.333 | 0 |
+
+Graph vs no graph (both reranked, top-20): no difference on any question.
+
+## Retrieval ablation (no LLM), dense/sparse top-5 per query
+
+| config | recall@10 | MRR | NDCG@10 | multi-hop recall | leaked docs (cutoff Qs) |
+|---|---|---|---|---|---|
+| dense | 0.738 | 0.754 | 0.665 | 0.500 | 12 |
+| sparse | 0.619 | 0.635 | 0.556 | 0.633 | 13 |
+| hybrid_rrf | 0.770 | 0.678 | 0.639 | 0.633 | 17 |
+| hybrid+temporal | 0.825 | 0.745 | 0.702 | 0.633 | 0 |
+| hybrid+temporal+rerank | 0.825 | 0.762 | 0.715 | 0.633 | 0 |
+| hybrid+temporal+graph | 0.913 | 0.763 | 0.755 | 0.767 | 0 |
+| hybrid+temporal+graph+rerank | 0.929 | 0.762 | 0.767 | 0.767 | 0 |
+| graph_only | 0.127 | 0.127 | 0.101 | 0.333 | 0 |
+
+Graph vs no graph (both reranked, top-5): T4 gained ['DOC-032']; T5 gained ['DOC-022']; M1 gained ['DOC-016']; M4 gained ['DOC-035']; C1 gained ['DOC-023']; C2 gained ['DOC-034']
+
+## Chunking: document-aware vs fixed 128-token windows (hybrid + temporal + rerank)
+
+| | document-aware | fixed-size 128/16 |
+|---|---|---|
+| recall@10 (doc coverage) | 0.952 | 0.873 |
+| MRR | 0.762 | 0.698 |
+| chunks | 59 | 36 (avg 2.81 records each) |
+| relevant docs hidden at cutoff by window observed_ts | 0 | 2 |
 
 ## Per-question results
 
@@ -61,112 +113,139 @@ Settings: retrieval_top_k 20, final_top_k 10, rrf_k 60, graph_max_hops 2, max_it
 | C1 | A_dense | 1.000 | 1.000 | 0.667 | False (False) | 0 | 6.0 |
 | C1 | B_hybrid | 1.000 | 1.000 | 0.667 | False (False) | 0 | 6.5 |
 | C1 | C_temporal_hybrid | 1.000 | 1.000 | 0.667 | False (False) | 0 | 5.9 |
-| C1 | D_chronoiq | 1.000 | 0.900 | 0.667 | False (False) | 0 | 65.5 |
+| C1 | D_chronoiq | 1.000 | 0.750 | 0.667 | False (False) | 0 | 58.8 |
+| C1 | E_chronoiq_fast | 1.000 | 0.923 | 0.667 | False (False) | 0 | 24.3 |
 | C2 | A_dense | 1.000 | 1.000 | 0.667 | False (False) | 0 | 7.5 |
 | C2 | B_hybrid | 1.000 | 1.000 | 0.667 | False (False) | 0 | 4.4 |
 | C2 | C_temporal_hybrid | 1.000 | 1.000 | 0.667 | False (False) | 0 | 3.7 |
-| C2 | D_chronoiq | 0.500 | 1.000 | 0.667 | False (False) | 0 | 36.4 |
+| C2 | D_chronoiq | 1.000 | 1.000 | 0.667 | False (False) | 0 | 44.9 |
+| C2 | E_chronoiq_fast | 0.500 | 1.000 | 0.667 | False (False) | 0 | 20.6 |
 | C3 | A_dense | 1.000 | 1.000 | 1.000 | False (False) | 0 | 4.2 |
 | C3 | B_hybrid | 1.000 | 0.900 | 1.000 | False (False) | 0 | 4.5 |
 | C3 | C_temporal_hybrid | 1.000 | 1.000 | 1.000 | False (False) | 0 | 5.0 |
-| C3 | D_chronoiq | 1.000 | 1.000 | 1.000 | False (False) | 0 | 74.2 |
+| C3 | D_chronoiq | 1.000 | 1.000 | 1.000 | False (False) | 0 | 33.5 |
+| C3 | E_chronoiq_fast | 1.000 | 1.000 | 1.000 | False (False) | 0 | 17.3 |
 | C4 | A_dense | 1.000 | 1.000 | 1.000 | False (False) | 0 | 3.7 |
 | C4 | B_hybrid | 1.000 | 1.000 | 1.000 | False (False) | 0 | 3.5 |
 | C4 | C_temporal_hybrid | 1.000 | 1.000 | 1.000 | False (False) | 0 | 4.7 |
-| C4 | D_chronoiq | 1.000 | 1.000 | 1.000 | False (False) | 0 | 61.4 |
+| C4 | D_chronoiq | 1.000 | 0.938 | 1.000 | False (False) | 0 | 40.3 |
+| C4 | E_chronoiq_fast | 1.000 | 0.917 | 1.000 | False (False) | 0 | 18.6 |
 | C5 | A_dense | 1.000 | 1.000 | 1.000 | False (False) | 0 | 5.2 |
 | C5 | B_hybrid | 1.000 | 1.000 | 1.000 | False (False) | 0 | 3.5 |
 | C5 | C_temporal_hybrid | 1.000 | 1.000 | 1.000 | False (False) | 0 | 4.6 |
-| C5 | D_chronoiq | 1.000 | 1.000 | 1.000 | False (False) | 0 | 68.3 |
+| C5 | D_chronoiq | 1.000 | 1.000 | 1.000 | False (False) | 0 | 36.3 |
+| C5 | E_chronoiq_fast | 1.000 | 0.909 | 1.000 | False (False) | 0 | 21.0 |
 | D1 | A_dense | 1.000 | 1.000 | 1.000 | False (False) | 0 | 4.8 |
 | D1 | B_hybrid | 1.000 | 1.000 | 1.000 | False (False) | 0 | 5.0 |
 | D1 | C_temporal_hybrid | 1.000 | 1.000 | 1.000 | False (False) | 0 | 3.8 |
-| D1 | D_chronoiq | 1.000 | 0.941 | 1.000 | False (False) | 0 | 38.1 |
+| D1 | D_chronoiq | 1.000 | 1.000 | 1.000 | False (False) | 0 | 30.3 |
+| D1 | E_chronoiq_fast | 1.000 | 0.875 | 1.000 | False (False) | 0 | 17.1 |
 | D2 | A_dense | 1.000 | 1.000 | 1.000 | False (False) | 0 | 2.7 |
 | D2 | B_hybrid | 1.000 | 1.000 | 1.000 | False (False) | 0 | 2.6 |
 | D2 | C_temporal_hybrid | 1.000 | 1.000 | 1.000 | False (False) | 0 | 3.0 |
-| D2 | D_chronoiq | 1.000 | 0.800 | 1.000 | False (False) | 0 | 33.5 |
+| D2 | D_chronoiq | 1.000 | 1.000 | 1.000 | False (False) | 0 | 32.7 |
+| D2 | E_chronoiq_fast | 1.000 | 1.000 | 1.000 | False (False) | 0 | 14.8 |
 | D3 | A_dense | 1.000 | 1.000 | 1.000 | False (False) | 0 | 1.3 |
 | D3 | B_hybrid | 1.000 | 1.000 | 1.000 | False (False) | 0 | 1.7 |
 | D3 | C_temporal_hybrid | 1.000 | 1.000 | 1.000 | False (False) | 0 | 2.0 |
-| D3 | D_chronoiq | 1.000 | 0.867 | 1.000 | False (False) | 0 | 30.3 |
+| D3 | D_chronoiq | 1.000 | 1.000 | 1.000 | False (False) | 0 | 27.4 |
+| D3 | E_chronoiq_fast | 1.000 | 1.000 | 1.000 | False (False) | 0 | 10.4 |
 | D4 | A_dense | 1.000 | 1.000 | 1.000 | False (False) | 0 | 1.9 |
 | D4 | B_hybrid | 1.000 | 1.000 | 1.000 | False (False) | 0 | 1.6 |
 | D4 | C_temporal_hybrid | 1.000 | 1.000 | 1.000 | False (False) | 0 | 1.8 |
-| D4 | D_chronoiq | 1.000 | 1.000 | 1.000 | False (False) | 0 | 31.0 |
+| D4 | D_chronoiq | 1.000 | 1.000 | 1.000 | False (False) | 0 | 32.5 |
+| D4 | E_chronoiq_fast | 1.000 | 1.000 | 1.000 | False (False) | 0 | 11.4 |
 | D5 | A_dense | 1.000 | 1.000 | 1.000 | False (False) | 0 | 2.2 |
 | D5 | B_hybrid | 1.000 | 1.000 | 1.000 | False (False) | 0 | 2.7 |
 | D5 | C_temporal_hybrid | 1.000 | 1.000 | 1.000 | False (False) | 0 | 2.8 |
-| D5 | D_chronoiq | 1.000 | 0.778 | 1.000 | False (False) | 0 | 32.4 |
+| D5 | D_chronoiq | 1.000 | 1.000 | 1.000 | False (False) | 0 | 34.1 |
+| D5 | E_chronoiq_fast | 1.000 | 1.000 | 1.000 | False (False) | 0 | 12.1 |
 | M1 | A_dense | 1.000 | 1.000 | 0.667 | False (False) | 0 | 3.4 |
 | M1 | B_hybrid | 0.750 | 1.000 | 0.333 | False (False) | 0 | 5.5 |
 | M1 | C_temporal_hybrid | 0.500 | 1.000 | 0.667 | False (False) | 0 | 4.7 |
-| M1 | D_chronoiq | 0.500 | 1.000 | 0.667 | False (False) | 0 | 90.3 |
+| M1 | D_chronoiq | 0.500 | 0.941 | 0.667 | False (False) | 0 | 40.3 |
+| M1 | E_chronoiq_fast | 0.500 | 1.000 | 0.667 | False (False) | 0 | 18.2 |
 | M2 | A_dense | 1.000 | 1.000 | 0.500 | False (False) | 0 | 2.8 |
 | M2 | B_hybrid | 1.000 | 1.000 | 1.000 | False (False) | 0 | 3.4 |
 | M2 | C_temporal_hybrid | 1.000 | 1.000 | 1.000 | False (False) | 0 | 4.1 |
-| M2 | D_chronoiq | 1.000 | 1.000 | 1.000 | False (False) | 0 | 39.8 |
+| M2 | D_chronoiq | 1.000 | 1.000 | 1.000 | False (False) | 0 | 34.3 |
+| M2 | E_chronoiq_fast | 1.000 | 0.929 | 1.000 | False (False) | 0 | 15.4 |
 | M3 | A_dense | 1.000 | 1.000 | 0.667 | False (False) | 0 | 4.9 |
 | M3 | B_hybrid | 1.000 | 0.947 | 0.667 | False (False) | 0 | 5.0 |
 | M3 | C_temporal_hybrid | 1.000 | 1.000 | 1.000 | False (False) | 0 | 6.0 |
-| M3 | D_chronoiq | 0.500 | 1.000 | 1.000 | False (False) | 0 | 77.0 |
+| M3 | D_chronoiq | 1.000 | 1.000 | 1.000 | False (False) | 0 | 110.7 |
+| M3 | E_chronoiq_fast | 1.000 | 1.000 | 1.000 | False (False) | 0 | 23.9 |
 | M4 | A_dense | 1.000 | 1.000 | 1.000 | False (False) | 0 | 3.4 |
 | M4 | B_hybrid | 1.000 | 1.000 | 1.000 | False (False) | 0 | 4.4 |
 | M4 | C_temporal_hybrid | 1.000 | 1.000 | 1.000 | False (False) | 0 | 4.4 |
-| M4 | D_chronoiq | 1.000 | 1.000 | 1.000 | False (False) | 0 | 48.2 |
+| M4 | D_chronoiq | 1.000 | 0.923 | 1.000 | False (False) | 0 | 41.9 |
+| M4 | E_chronoiq_fast | 1.000 | 1.000 | 1.000 | False (False) | 0 | 19.1 |
 | M5 | A_dense | 1.000 | 1.000 | 1.000 | False (False) | 0 | 4.3 |
 | M5 | B_hybrid | 1.000 | 1.000 | 1.000 | False (False) | 0 | 4.6 |
 | M5 | C_temporal_hybrid | 1.000 | 1.000 | 1.000 | False (False) | 0 | 5.4 |
-| M5 | D_chronoiq | 1.000 | 0.944 | 1.000 | False (False) | 0 | 71.1 |
+| M5 | D_chronoiq | 1.000 | 1.000 | 1.000 | False (False) | 0 | 70.5 |
+| M5 | E_chronoiq_fast | 1.000 | 1.000 | 1.000 | False (False) | 0 | 18.1 |
 | T1 | A_dense | 0.500 | 1.000 | 0.667 | False (False) | 6 | 3.3 |
 | T1 | B_hybrid | 0.500 | 1.000 | 0.667 | False (False) | 6 | 5.3 |
 | T1 | C_temporal_hybrid | 1.000 | 1.000 | 1.000 | False (False) | 0 | 7.5 |
-| T1 | D_chronoiq | 0.500 | 0.929 | 1.000 | False (False) | 0 | 64.5 |
+| T1 | D_chronoiq | 0.500 | 1.000 | 1.000 | False (False) | 0 | 89.7 |
+| T1 | E_chronoiq_fast | 0.500 | 0.846 | 1.000 | False (False) | 0 | 21.2 |
 | T2 | A_dense | 0.500 | 1.000 | 1.000 | False (False) | 6 | 5.5 |
 | T2 | B_hybrid | 0.500 | 1.000 | 0.500 | False (False) | 7 | 5.5 |
 | T2 | C_temporal_hybrid | 1.000 | 0.818 | 1.000 | False (False) | 0 | 4.6 |
-| T2 | D_chronoiq | 0.500 | 0.917 | 1.000 | False (False) | 0 | 63.6 |
+| T2 | D_chronoiq | 1.000 | 0.941 | 1.000 | False (False) | 0 | 41.7 |
+| T2 | E_chronoiq_fast | 0.500 | 0.812 | 1.000 | False (False) | 0 | 17.2 |
 | T3 | A_dense | 1.000 | 0.875 | 1.000 | False (False) | 3 | 5.7 |
 | T3 | B_hybrid | 1.000 | 1.000 | 1.000 | False (False) | 3 | 4.7 |
 | T3 | C_temporal_hybrid | 1.000 | 1.000 | 1.000 | False (False) | 0 | 6.0 |
-| T3 | D_chronoiq | 1.000 | 0.857 | 1.000 | False (False) | 0 | 90.7 |
+| T3 | D_chronoiq | 1.000 | 1.000 | 1.000 | False (False) | 0 | 90.3 |
+| T3 | E_chronoiq_fast | 1.000 | 1.000 | 1.000 | False (False) | 0 | 20.3 |
 | T4 | A_dense | 0.500 | 0.857 | 0.500 | False (False) | 8 | 3.8 |
 | T4 | B_hybrid | 0.500 | 1.000 | 0.500 | False (False) | 8 | 3.8 |
 | T4 | C_temporal_hybrid | 0.750 | 0.833 | 1.000 | False (False) | 0 | 6.3 |
-| T4 | D_chronoiq | 1.000 | 0.938 | 1.000 | False (False) | 0 | 70.1 |
+| T4 | D_chronoiq | 1.000 | 1.000 | 1.000 | False (False) | 0 | 75.3 |
+| T4 | E_chronoiq_fast | 1.000 | 0.923 | 1.000 | False (False) | 0 | 19.9 |
 | T5 | A_dense | 1.000 | 0.786 | 1.000 | False (False) | 0 | 8.1 |
 | T5 | B_hybrid | 1.000 | 0.900 | 1.000 | False (False) | 0 | 6.0 |
 | T5 | C_temporal_hybrid | 1.000 | 1.000 | 1.000 | False (False) | 0 | 10.4 |
-| T5 | D_chronoiq | 0.500 | 1.000 | 1.000 | False (False) | 0 | 42.6 |
+| T5 | D_chronoiq | 0.500 | 0.933 | 1.000 | False (False) | 0 | 41.8 |
+| T5 | E_chronoiq_fast | 0.500 | 1.000 | 1.000 | False (False) | 0 | 25.3 |
 | U1 | A_dense | 1.000 | 1.000 | n/a | True (True) | 0 | 3.1 |
 | U1 | B_hybrid | 1.000 | 1.000 | n/a | True (True) | 0 | 4.3 |
 | U1 | C_temporal_hybrid | 1.000 | 1.000 | n/a | True (True) | 0 | 2.5 |
-| U1 | D_chronoiq | 1.000 | 0.889 | n/a | True (True) | 0 | 97.8 |
+| U1 | D_chronoiq | 1.000 | 1.000 | n/a | True (True) | 0 | 80.0 |
+| U1 | E_chronoiq_fast | 1.000 | 0.900 | n/a | True (True) | 0 | 17.2 |
 | U2 | A_dense | 1.000 | 1.000 | n/a | True (True) | 0 | 2.1 |
 | U2 | B_hybrid | 1.000 | 1.000 | n/a | True (True) | 0 | 1.9 |
 | U2 | C_temporal_hybrid | 1.000 | 1.000 | n/a | True (True) | 0 | 1.7 |
-| U2 | D_chronoiq | 1.000 | 1.000 | n/a | True (True) | 0 | 29.6 |
+| U2 | D_chronoiq | 1.000 | 0.875 | n/a | True (True) | 0 | 33.4 |
+| U2 | E_chronoiq_fast | 1.000 | 1.000 | n/a | True (True) | 0 | 12.0 |
 | U3 | A_dense | 1.000 | 1.000 | 1.000 | True (True) | 0 | 3.9 |
 | U3 | B_hybrid | 1.000 | 1.000 | 1.000 | True (True) | 0 | 3.5 |
 | U3 | C_temporal_hybrid | 1.000 | 1.000 | 1.000 | True (True) | 0 | 5.2 |
-| U3 | D_chronoiq | 1.000 | 1.000 | 1.000 | True (True) | 0 | 80.7 |
+| U3 | D_chronoiq | 1.000 | 0.875 | 1.000 | True (True) | 0 | 78.9 |
+| U3 | E_chronoiq_fast | 1.000 | 0.933 | 1.000 | True (True) | 0 | 17.9 |
 | U4 | A_dense | 1.000 | 1.000 | n/a | True (True) | 0 | 1.8 |
 | U4 | B_hybrid | 1.000 | 1.000 | n/a | True (True) | 0 | 2.9 |
 | U4 | C_temporal_hybrid | 1.000 | 1.000 | n/a | True (True) | 0 | 2.1 |
-| U4 | D_chronoiq | 1.000 | 1.000 | n/a | True (True) | 0 | 27.7 |
+| U4 | D_chronoiq | 1.000 | 1.000 | n/a | True (True) | 0 | 30.5 |
+| U4 | E_chronoiq_fast | 1.000 | 1.000 | n/a | True (True) | 0 | 12.1 |
 | U5 | A_dense | 1.000 | 0.857 | n/a | True (True) | 0 | 2.7 |
 | U5 | B_hybrid | 1.000 | 0.800 | n/a | True (True) | 0 | 2.3 |
 | U5 | C_temporal_hybrid | 1.000 | 1.000 | n/a | True (True) | 0 | 1.7 |
-| U5 | D_chronoiq | 1.000 | 1.000 | n/a | True (True) | 0 | 46.3 |
+| U5 | D_chronoiq | 1.000 | 1.000 | n/a | True (True) | 0 | 46.5 |
+| U5 | E_chronoiq_fast | 1.000 | 1.000 | n/a | True (True) | 0 | 16.2 |
 
 ## Failures (correctness < 1 for variant D)
 
-- **C2** (contradiction) correctness 0.5; missed docs ['DOC-034']: Core conclusion (not DDoS, security found no attack indicators) matches the expected fact. Partial credit only because WAF data is not mentioned and the answer disclaims direct traffic data, although E01 states traffic data contradicted the DDoS hypothesis.
-- **M1** (multi_hop) correctness 0.5; missed docs ['DOC-018']: Answer covers the dependency and the withdrawn gateway suspicion but never states the expected 99.98% availability figure and hedges health as only 'probably healthy'. Expected 99.98% is absent from all evidence, so the health fact is only partially conveyed. Answer correctly does not abstain and correctly flags unverified human claims.
-- **M3** (multi_hop) correctness 0.5; missed docs none: The answer covers the retry addition and hold-time rise and frames v2.4.1 as a contributing factor, matching expected facts. However, it frames the pool size as the primary trigger and treats v2.4.1 as an amplifier, which aligns with ground truth. Some claims (e.g., Carol's withdrawal 'per the timeline', the 10:35 gateway healthy data) are slightly beyond the cited evidence, and the claim that v2.
-- **T1** (temporal) correctness 0.5; missed docs none: Answer covers PayFlow suspicion (unverified), and ERR_DB_042 pool saturation. It does not state that the 09:00 config push was not known from the audit export, so coverage is partial. It implies but does not explicitly say the PayFlow hypothesis is refuted. The claim that timeouts can be explained by pool saturation is an inference not stated in the evidence. Unsupported claims: ['The payment timeouts and retries can be explained by pool saturation, so the evidence does not establish a PayFlow outage']
-- **T2** (temporal) correctness 0.5; missed docs none: The answer covers the expected facts: the PR 100->20 change with its next-config-push expectation, the 10:18 'pool max 20' log, and the lack of a config-audit record. However, it never states that the config audit confirming the 09:00 push was unavailable; it only says no rollout or config-push record exists, which is close but not the same. It asserts a yes answer while noting the application is  Unsupported claims: ['The reduction was most likely in effect in production by 10:12-10:18']
-- **T5** (temporal) correctness 0.5; missed docs none: The answer covers the 10:50 recovery and the postmortem's v2.4.1 contributing factor, and the 11:30 correction is present but it is framed as a withdrawal of the PayFlow claim rather than a direct statement that PayFlow was not down. The answer does not explicitly state that the 11:30 correction said PayFlow was not down, so the 11:30 fact is only partly conveyed. The answer also labels some items
+- **C2** E_chronoiq_fast (contradiction) correctness 0.5; missed docs ['DOC-034']: Core conclusion (not DDoS; security found no attack indicators) matches the expected fact. The answer does not mention WAF data being normal, so the expected fact is only partially conveyed. All claims are traceable to cited evidence.
+- **M1** E_chronoiq_fast (multi_hop) correctness 0.5; missed docs ['DOC-018']: The answer says PayFlow was healthy but omits the expected 99.98% availability figure, which does not appear in the evidence provided, so the health fact is only partially conveyed. The answer's claim that payment-service was the first blamed service is a slight overreach, since E04 lists checkout-service and payment-service together and E06 is the PayFlow suspicion.
+- **M1** D_chronoiq (multi_hop) correctness 0.5; missed docs ['DOC-018']: Answer states the expected facts: PayFlow dependency and gateway healthy (via postmortem, 99.98% availability figure absent from evidence so health is stated only qualitatively). The answer says gateway 'most likely' healthy and hedges, and does not cite the 99.98% figure, so partial credit. Claim attributing the gateway-down claim to 'she' is accurate to E06 (carol.diaz), flagged as false only be Unsupported claims: ['The engineer at 10:25 said she was fairly sure the gateway was down, citing October outage [E06]']
+- **T1** E_chronoiq_fast (temporal) correctness 0.5; missed docs none: The answer covers the PayFlow suspicion as unverified and mentions DB pool saturation and ERR_DB_042, but it does not state that the 09:00 config push was not yet known from the audit export; that expected fact is missing, so correctness is partial. It also attributes ERR_DB_042 and pool saturation evidence to E07 and E04 correctly, but the claim that retries could follow from pool exhaustion and  Unsupported claims: ['The same retry/timeout symptoms could follow from DB pool exhaustion [E04][E07]', 'v2.4.1 retries may add to pool pressure [E03][E06]']
+- **T1** D_chronoiq (temporal) correctness 0.5; missed docs none: Answer covers the unverified PayFlow suspicion and the observed DB pool saturation/ERR_DB_042, which match two expected facts. It does not explicitly state that the 09:00 config push was not yet known from the audit export; it only discusses the 08:40 PR #482 merge and says prod rollout is unconfirmed. Partial credit for the third fact. No hypothesis is stated as contradicted; PayFlow is described
+- **T2** E_chronoiq_fast (temporal) correctness 0.5; missed docs none: The answer correctly conveys the PR 100->20 change with next-config-push rollout caveat, the 10:18 pool max 20 log, and the 10:12 alert. It does not explicitly cite the config audit confirming the 09:00 push was unavailable; it instead asserts the limit was live, which goes beyond the evidence since no audit confirms the push occurred. The answer says the rollout time is unrecorded, yet also claim Unsupported claims: ['The rollout time of the config change is not recorded; the PR was marked "pending rollout"', 'The reduction was in effect in production, as shown by runtime values']
+- **T5** E_chronoiq_fast (temporal) correctness 0.5; missed docs none: Covers the 10:50 recovery and 11:30 correction well. The third expected fact, that the postmortem identifies v2.4.1 retries as a contributing factor, is only implied by a generic 'primary/contributing split' and is never named, so credit is partial. The answer does not explicitly say the gateway hypothesis was contradicted, only that the outage claim was withdrawn.
+- **T5** D_chronoiq (temporal) correctness 0.5; missed docs none: Answer covers the 10:50 recovery and the postmortem's contributing factor analysis, but the central answer frames the retraction as not the main item and leads with the wrong emphasis. The expected answer centres on the 10:50 recovery, the 11:30 correction that PayFlow was not down, and the postmortem identifying v2.4.1 retries as a contributing factor; the answer includes all three but treats the Unsupported claims: ['The DB-pool explanation was knowable before 10:45 and the retraction is not clearly the main post-rollback item']
 
 ## Method notes
 
