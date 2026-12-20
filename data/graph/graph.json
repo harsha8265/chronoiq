@@ -1,0 +1,5745 @@
+{
+ "directed": true,
+ "multigraph": true,
+ "graph": {},
+ "nodes": [
+  {
+   "ntype": "Document",
+   "label": "ADR-007",
+   "observed_ts": 1790953200,
+   "doc_id": "DOC-001",
+   "incident_id": "GLOBAL",
+   "source_type": "adr",
+   "id": "doc:DOC-001"
+  },
+  {
+   "ntype": "Person",
+   "label": "maria.lopez",
+   "observed_ts": 1790953200,
+   "id": "person:maria.lopez"
+  },
+  {
+   "ntype": "Service",
+   "label": "checkout-service",
+   "observed_ts": 1790953200,
+   "id": "ent:checkout-service"
+  },
+  {
+   "ntype": "Service",
+   "label": "payment-service",
+   "observed_ts": 1790953200,
+   "id": "ent:payment-service"
+  },
+  {
+   "ntype": "Service",
+   "label": "inventory-service",
+   "observed_ts": 1790953200,
+   "id": "ent:inventory-service"
+  },
+  {
+   "ntype": "Service",
+   "label": "auth-service",
+   "observed_ts": 1790953200,
+   "id": "ent:auth-service"
+  },
+  {
+   "ntype": "Service",
+   "label": "orders-db",
+   "observed_ts": 1790953200,
+   "id": "ent:orders-db"
+  },
+  {
+   "ntype": "Service",
+   "label": "api-gateway",
+   "observed_ts": 1790953200,
+   "id": "ent:api-gateway"
+  },
+  {
+   "ntype": "Service",
+   "label": "payflow-gateway",
+   "observed_ts": 1790953200,
+   "id": "ent:payflow-gateway"
+  },
+  {
+   "ntype": "Service",
+   "label": "inventory-db",
+   "observed_ts": 1790953200,
+   "id": "ent:inventory-db"
+  },
+  {
+   "ntype": "Service",
+   "label": "inventory-db-replica",
+   "observed_ts": 1790953200,
+   "id": "ent:inventory-db-replica"
+  },
+  {
+   "ntype": "Service",
+   "label": "inventory-db (primary)",
+   "observed_ts": 1790953200,
+   "id": "ent:inventory-db (primary)"
+  },
+  {
+   "ntype": "Service",
+   "label": "inventory-db-replica for reads",
+   "observed_ts": 1790953200,
+   "id": "ent:inventory-db-replica for reads"
+  },
+  {
+   "ntype": "Document",
+   "label": "ADR-011",
+   "observed_ts": 1793786400,
+   "doc_id": "DOC-002",
+   "incident_id": "GLOBAL",
+   "source_type": "adr",
+   "id": "doc:DOC-002"
+  },
+  {
+   "ntype": "Person",
+   "label": "dave.kim",
+   "observed_ts": 1793786400,
+   "id": "person:dave.kim"
+  },
+  {
+   "ntype": "Configuration",
+   "label": "db.pool.max_size",
+   "observed_ts": 1793786400,
+   "id": "ent:db.pool.max_size"
+  },
+  {
+   "ntype": "Document",
+   "label": "ADR-014",
+   "observed_ts": 1795165200,
+   "doc_id": "DOC-003",
+   "incident_id": "GLOBAL",
+   "source_type": "adr",
+   "id": "doc:DOC-003"
+  },
+  {
+   "ntype": "Person",
+   "label": "erin.walsh",
+   "observed_ts": 1795165200,
+   "id": "person:erin.walsh"
+  },
+  {
+   "ntype": "Configuration",
+   "label": "jwks",
+   "observed_ts": 1795165200,
+   "id": "ent:jwks"
+  },
+  {
+   "ntype": "Document",
+   "label": "PR-482",
+   "observed_ts": 1797324000,
+   "doc_id": "DOC-010",
+   "incident_id": "INC-001",
+   "source_type": "github_pr",
+   "id": "doc:DOC-010"
+  },
+  {
+   "ntype": "Person",
+   "label": "bob.chen",
+   "observed_ts": 1797324000,
+   "id": "person:bob.chen"
+  },
+  {
+   "ntype": "Incident",
+   "label": "INC-001",
+   "observed_ts": 1797323160,
+   "id": "incident:INC-001"
+  },
+  {
+   "ntype": "Document",
+   "label": "CFG-AUDIT-9931",
+   "observed_ts": 1797331080,
+   "doc_id": "DOC-011",
+   "incident_id": "INC-001",
+   "source_type": "config_audit",
+   "id": "doc:DOC-011"
+  },
+  {
+   "ntype": "Person",
+   "label": "cfg-bot",
+   "observed_ts": 1797331080,
+   "id": "person:cfg-bot"
+  },
+  {
+   "ntype": "Deployment",
+   "label": "CFG-9931",
+   "observed_ts": 1797331080,
+   "id": "ent:CFG-9931"
+  },
+  {
+   "ntype": "Document",
+   "label": "DEPLOY-v2.4.1",
+   "observed_ts": 1797328800,
+   "doc_id": "DOC-012",
+   "incident_id": "INC-001",
+   "source_type": "deployment",
+   "id": "doc:DOC-012"
+  },
+  {
+   "ntype": "Person",
+   "label": "deploy-bot",
+   "observed_ts": 1796738400,
+   "id": "person:deploy-bot"
+  },
+  {
+   "ntype": "Deployment",
+   "label": "v2.4.1",
+   "observed_ts": 1797328800,
+   "id": "ent:v2.4.1"
+  },
+  {
+   "ntype": "Document",
+   "label": "ALERT-5501",
+   "observed_ts": 1797329520,
+   "doc_id": "DOC-013",
+   "incident_id": "INC-001",
+   "source_type": "monitoring",
+   "id": "doc:DOC-013"
+  },
+  {
+   "ntype": "Person",
+   "label": "prometheus",
+   "observed_ts": 1796718840,
+   "id": "person:prometheus"
+  },
+  {
+   "ntype": "ErrorCode",
+   "label": "ERR_DB_042",
+   "observed_ts": 1797329520,
+   "id": "ent:ERR_DB_042"
+  },
+  {
+   "ntype": "Document",
+   "label": "LOG-checkout-1018",
+   "observed_ts": 1797329880,
+   "doc_id": "DOC-014",
+   "incident_id": "INC-001",
+   "source_type": "log",
+   "id": "doc:DOC-014"
+  },
+  {
+   "ntype": "Person",
+   "label": "fluentd",
+   "observed_ts": 1796721060,
+   "id": "person:fluentd"
+  },
+  {
+   "ntype": "ErrorCode",
+   "label": "ERR_CHK_504",
+   "observed_ts": 1797329880,
+   "id": "ent:ERR_CHK_504"
+  },
+  {
+   "ntype": "Document",
+   "label": "JIRA-142",
+   "observed_ts": 1797330000,
+   "doc_id": "DOC-015",
+   "incident_id": "INC-001",
+   "source_type": "jira",
+   "id": "doc:DOC-015"
+  },
+  {
+   "ntype": "Person",
+   "label": "alice.nguyen",
+   "observed_ts": 1796739900,
+   "id": "person:alice.nguyen"
+  },
+  {
+   "ntype": "Document",
+   "label": "SLACK-inc-checkout-1022",
+   "observed_ts": 1797330300,
+   "doc_id": "DOC-016",
+   "incident_id": "INC-001",
+   "source_type": "slack",
+   "id": "doc:DOC-016"
+  },
+  {
+   "ntype": "Person",
+   "label": "carol.diaz",
+   "observed_ts": 1797330300,
+   "id": "person:carol.diaz"
+  },
+  {
+   "ntype": "ErrorCode",
+   "label": "PAY_TIMEOUT",
+   "observed_ts": 1797330300,
+   "id": "ent:PAY_TIMEOUT"
+  },
+  {
+   "ntype": "Document",
+   "label": "SLACK-inc-checkout-1028",
+   "observed_ts": 1797330480,
+   "doc_id": "DOC-017",
+   "incident_id": "INC-001",
+   "source_type": "slack",
+   "id": "doc:DOC-017"
+  },
+  {
+   "ntype": "Document",
+   "label": "PAYFLOW-STATUS-1035",
+   "observed_ts": 1797330900,
+   "doc_id": "DOC-018",
+   "incident_id": "INC-001",
+   "source_type": "monitoring",
+   "id": "doc:DOC-018"
+  },
+  {
+   "ntype": "Person",
+   "label": "synthetics",
+   "observed_ts": 1797330900,
+   "id": "person:synthetics"
+  },
+  {
+   "ntype": "Document",
+   "label": "METRIC-BACKFILL-orders-db",
+   "observed_ts": 1797330900,
+   "doc_id": "DOC-019",
+   "incident_id": "INC-001",
+   "source_type": "monitoring",
+   "id": "doc:DOC-019"
+  },
+  {
+   "ntype": "Person",
+   "label": "metrics-agent",
+   "observed_ts": 1797330900,
+   "id": "person:metrics-agent"
+  },
+  {
+   "ntype": "Document",
+   "label": "SLACK-inc-checkout-1040",
+   "observed_ts": 1797331200,
+   "doc_id": "DOC-020",
+   "incident_id": "INC-001",
+   "source_type": "slack",
+   "id": "doc:DOC-020"
+  },
+  {
+   "ntype": "Document",
+   "label": "CFG-ROLLBACK-9932",
+   "observed_ts": 1797331500,
+   "doc_id": "DOC-021",
+   "incident_id": "INC-001",
+   "source_type": "deployment",
+   "id": "doc:DOC-021"
+  },
+  {
+   "ntype": "Deployment",
+   "label": "CFG-9932",
+   "observed_ts": 1797331500,
+   "id": "ent:CFG-9932"
+  },
+  {
+   "ntype": "Document",
+   "label": "ALERT-5501-RESOLVED",
+   "observed_ts": 1797331800,
+   "doc_id": "DOC-022",
+   "incident_id": "INC-001",
+   "source_type": "monitoring",
+   "id": "doc:DOC-022"
+  },
+  {
+   "ntype": "Document",
+   "label": "SLACK-inc-checkout-1130",
+   "observed_ts": 1797334200,
+   "doc_id": "DOC-023",
+   "incident_id": "INC-001",
+   "source_type": "slack",
+   "id": "doc:DOC-023"
+  },
+  {
+   "ntype": "Document",
+   "label": "PM-INC-001",
+   "observed_ts": 1797411600,
+   "doc_id": "DOC-024",
+   "incident_id": "INC-001",
+   "source_type": "incident_report",
+   "id": "doc:DOC-024"
+  },
+  {
+   "ntype": "Document",
+   "label": "PR-318",
+   "observed_ts": 1796736600,
+   "doc_id": "DOC-030",
+   "incident_id": "INC-002",
+   "source_type": "github_pr",
+   "id": "doc:DOC-030"
+  },
+  {
+   "ntype": "Incident",
+   "label": "INC-002",
+   "observed_ts": 1796718840,
+   "id": "incident:INC-002"
+  },
+  {
+   "ntype": "Configuration",
+   "label": "k-2026-12",
+   "observed_ts": 1796736600,
+   "id": "ent:k-2026-12"
+  },
+  {
+   "ntype": "Document",
+   "label": "KEYROT-77",
+   "observed_ts": 1796738400,
+   "doc_id": "DOC-031",
+   "incident_id": "INC-002",
+   "source_type": "deployment",
+   "id": "doc:DOC-031"
+  },
+  {
+   "ntype": "Document",
+   "label": "ALERT-6120",
+   "observed_ts": 1796738760,
+   "doc_id": "DOC-032",
+   "incident_id": "INC-002",
+   "source_type": "monitoring",
+   "id": "doc:DOC-032"
+  },
+  {
+   "ntype": "ErrorCode",
+   "label": "AUTH_SIG_INVALID",
+   "observed_ts": 1796738760,
+   "id": "ent:AUTH_SIG_INVALID"
+  },
+  {
+   "ntype": "Document",
+   "label": "SLACK-inc-login-1410",
+   "observed_ts": 1796739000,
+   "doc_id": "DOC-033",
+   "incident_id": "INC-002",
+   "source_type": "slack",
+   "id": "doc:DOC-033"
+  },
+  {
+   "ntype": "Person",
+   "label": "henry.osei",
+   "observed_ts": 1796739000,
+   "id": "person:henry.osei"
+  },
+  {
+   "ntype": "Service",
+   "label": "waf",
+   "observed_ts": 1796739000,
+   "id": "ent:waf"
+  },
+  {
+   "ntype": "Document",
+   "label": "GW-TRAFFIC-1414",
+   "observed_ts": 1796739600,
+   "doc_id": "DOC-034",
+   "incident_id": "INC-002",
+   "source_type": "monitoring",
+   "id": "doc:DOC-034"
+  },
+  {
+   "ntype": "Person",
+   "label": "gw-analytics",
+   "observed_ts": 1796739600,
+   "id": "person:gw-analytics"
+  },
+  {
+   "ntype": "Document",
+   "label": "LOG-auth-1418",
+   "observed_ts": 1796739480,
+   "doc_id": "DOC-035",
+   "incident_id": "INC-002",
+   "source_type": "log",
+   "id": "doc:DOC-035"
+  },
+  {
+   "ntype": "Document",
+   "label": "JIRA-207",
+   "observed_ts": 1796739900,
+   "doc_id": "DOC-036",
+   "incident_id": "INC-002",
+   "source_type": "jira",
+   "id": "doc:DOC-036"
+  },
+  {
+   "ntype": "Document",
+   "label": "SLACK-inc-login-1432",
+   "observed_ts": 1796740320,
+   "doc_id": "DOC-037",
+   "incident_id": "INC-002",
+   "source_type": "slack",
+   "id": "doc:DOC-037"
+  },
+  {
+   "ntype": "Document",
+   "label": "ALERT-6120-RESOLVED",
+   "observed_ts": 1796740800,
+   "doc_id": "DOC-038",
+   "incident_id": "INC-002",
+   "source_type": "monitoring",
+   "id": "doc:DOC-038"
+  },
+  {
+   "ntype": "Document",
+   "label": "SLACK-sec-1530",
+   "observed_ts": 1796743800,
+   "doc_id": "DOC-039",
+   "incident_id": "INC-002",
+   "source_type": "slack",
+   "id": "doc:DOC-039"
+  },
+  {
+   "ntype": "Document",
+   "label": "DB-MAINT-1400",
+   "observed_ts": 1796738400,
+   "doc_id": "DOC-040",
+   "incident_id": "INC-002",
+   "source_type": "monitoring",
+   "id": "doc:DOC-040"
+  },
+  {
+   "ntype": "Person",
+   "label": "dba-cron",
+   "observed_ts": 1796738400,
+   "id": "person:dba-cron"
+  },
+  {
+   "ntype": "ErrorCode",
+   "label": "ERR_DB_017",
+   "observed_ts": 1796738400,
+   "id": "ent:ERR_DB_017"
+  },
+  {
+   "ntype": "Document",
+   "label": "PM-INC-002",
+   "observed_ts": 1796810400,
+   "doc_id": "DOC-041",
+   "incident_id": "INC-002",
+   "source_type": "incident_report",
+   "id": "doc:DOC-041"
+  },
+  {
+   "ntype": "Document",
+   "label": "FF-inventory-async",
+   "observed_ts": 1797494400,
+   "doc_id": "DOC-050",
+   "incident_id": "INC-003",
+   "source_type": "config_audit",
+   "id": "doc:DOC-050"
+  },
+  {
+   "ntype": "Person",
+   "label": "frank.ito",
+   "observed_ts": 1797324120,
+   "id": "person:frank.ito"
+  },
+  {
+   "ntype": "Incident",
+   "label": "INC-003",
+   "observed_ts": 1797494400,
+   "id": "incident:INC-003"
+  },
+  {
+   "ntype": "Configuration",
+   "label": "inventory.async_reserve",
+   "observed_ts": 1797494400,
+   "id": "ent:inventory.async_reserve"
+  },
+  {
+   "ntype": "Document",
+   "label": "JIRA-311",
+   "observed_ts": 1797500400,
+   "doc_id": "DOC-051",
+   "incident_id": "INC-003",
+   "source_type": "jira",
+   "id": "doc:DOC-051"
+  },
+  {
+   "ntype": "Person",
+   "label": "grace.liu",
+   "observed_ts": 1797500400,
+   "id": "person:grace.liu"
+  },
+  {
+   "ntype": "Entity",
+   "label": "SKU-88213",
+   "observed_ts": 1797500400,
+   "id": "ent:SKU-88213"
+  },
+  {
+   "ntype": "Document",
+   "label": "SLACK-inc-inventory-0945",
+   "observed_ts": 1797500700,
+   "doc_id": "DOC-052",
+   "incident_id": "INC-003",
+   "source_type": "slack",
+   "id": "doc:DOC-052"
+  },
+  {
+   "ntype": "Document",
+   "label": "REPLICA-LAG-0950",
+   "observed_ts": 1797501000,
+   "doc_id": "DOC-053",
+   "incident_id": "INC-003",
+   "source_type": "monitoring",
+   "id": "doc:DOC-053"
+  },
+  {
+   "ntype": "Document",
+   "label": "LOG-inventory-1005",
+   "observed_ts": 1797501900,
+   "doc_id": "DOC-054",
+   "incident_id": "INC-003",
+   "source_type": "log",
+   "id": "doc:DOC-054"
+  },
+  {
+   "ntype": "ErrorCode",
+   "label": "ERR_INV_409",
+   "observed_ts": 1797501900,
+   "id": "ent:ERR_INV_409"
+  },
+  {
+   "ntype": "Document",
+   "label": "SLACK-inc-inventory-1020",
+   "observed_ts": 1797502800,
+   "doc_id": "DOC-055",
+   "incident_id": "INC-003",
+   "source_type": "slack",
+   "id": "doc:DOC-055"
+  },
+  {
+   "ntype": "Document",
+   "label": "PM-INC-003",
+   "observed_ts": 1797595200,
+   "doc_id": "DOC-056",
+   "incident_id": "INC-003",
+   "source_type": "incident_report",
+   "id": "doc:DOC-056"
+  },
+  {
+   "ntype": "Document",
+   "label": "SLACK-random-1031",
+   "observed_ts": 1797330660,
+   "doc_id": "DOC-060",
+   "incident_id": "INC-001",
+   "source_type": "slack",
+   "id": "doc:DOC-060"
+  },
+  {
+   "ntype": "Person",
+   "label": "mallory.bot",
+   "observed_ts": 1797330660,
+   "id": "person:mallory.bot"
+  },
+  {
+   "ntype": "Document",
+   "label": "NOISE-100",
+   "observed_ts": 1797326760,
+   "doc_id": "DOC-100",
+   "incident_id": "INC-001",
+   "source_type": "slack",
+   "id": "doc:DOC-100"
+  },
+  {
+   "ntype": "Document",
+   "label": "NOISE-101",
+   "observed_ts": 1796722440,
+   "doc_id": "DOC-101",
+   "incident_id": "INC-002",
+   "source_type": "monitoring",
+   "id": "doc:DOC-101"
+  },
+  {
+   "ntype": "Document",
+   "label": "NOISE-102",
+   "observed_ts": 1797500520,
+   "doc_id": "DOC-102",
+   "incident_id": "INC-003",
+   "source_type": "log",
+   "id": "doc:DOC-102"
+  },
+  {
+   "ntype": "Document",
+   "label": "NOISE-103",
+   "observed_ts": 1797336180,
+   "doc_id": "DOC-103",
+   "incident_id": "INC-001",
+   "source_type": "slack",
+   "id": "doc:DOC-103"
+  },
+  {
+   "ntype": "Document",
+   "label": "NOISE-104",
+   "observed_ts": 1796743020,
+   "doc_id": "DOC-104",
+   "incident_id": "INC-002",
+   "source_type": "monitoring",
+   "id": "doc:DOC-104"
+  },
+  {
+   "ntype": "Service",
+   "label": "search-service",
+   "observed_ts": 1796718840,
+   "id": "ent:search-service"
+  },
+  {
+   "ntype": "Document",
+   "label": "NOISE-105",
+   "observed_ts": 1797502620,
+   "doc_id": "DOC-105",
+   "incident_id": "INC-003",
+   "source_type": "monitoring",
+   "id": "doc:DOC-105"
+  },
+  {
+   "ntype": "Document",
+   "label": "NOISE-106",
+   "observed_ts": 1797331320,
+   "doc_id": "DOC-106",
+   "incident_id": "INC-001",
+   "source_type": "deployment",
+   "id": "doc:DOC-106"
+  },
+  {
+   "ntype": "Document",
+   "label": "NOISE-107",
+   "observed_ts": 1796742180,
+   "doc_id": "DOC-107",
+   "incident_id": "INC-002",
+   "source_type": "slack",
+   "id": "doc:DOC-107"
+  },
+  {
+   "ntype": "Service",
+   "label": "recommendation-service",
+   "observed_ts": 1796721060,
+   "id": "ent:recommendation-service"
+  },
+  {
+   "ntype": "Document",
+   "label": "NOISE-108",
+   "observed_ts": 1797503160,
+   "doc_id": "DOC-108",
+   "incident_id": "INC-003",
+   "source_type": "slack",
+   "id": "doc:DOC-108"
+  },
+  {
+   "ntype": "Document",
+   "label": "NOISE-109",
+   "observed_ts": 1797324120,
+   "doc_id": "DOC-109",
+   "incident_id": "INC-001",
+   "source_type": "jira",
+   "id": "doc:DOC-109"
+  },
+  {
+   "ntype": "Document",
+   "label": "NOISE-110",
+   "observed_ts": 1796721060,
+   "doc_id": "DOC-110",
+   "incident_id": "INC-002",
+   "source_type": "log",
+   "id": "doc:DOC-110"
+  },
+  {
+   "ntype": "Document",
+   "label": "NOISE-111",
+   "observed_ts": 1797521640,
+   "doc_id": "DOC-111",
+   "incident_id": "INC-003",
+   "source_type": "monitoring",
+   "id": "doc:DOC-111"
+  },
+  {
+   "ntype": "Service",
+   "label": "notification-service",
+   "observed_ts": 1797521640,
+   "id": "ent:notification-service"
+  },
+  {
+   "ntype": "Document",
+   "label": "NOISE-112",
+   "observed_ts": 1797339780,
+   "doc_id": "DOC-112",
+   "incident_id": "INC-001",
+   "source_type": "monitoring",
+   "id": "doc:DOC-112"
+  },
+  {
+   "ntype": "Document",
+   "label": "NOISE-113",
+   "observed_ts": 1796744040,
+   "doc_id": "DOC-113",
+   "incident_id": "INC-002",
+   "source_type": "jira",
+   "id": "doc:DOC-113"
+  },
+  {
+   "ntype": "Person",
+   "label": "sam.patel",
+   "observed_ts": 1796722440,
+   "id": "person:sam.patel"
+  },
+  {
+   "ntype": "Document",
+   "label": "NOISE-114",
+   "observed_ts": 1797504120,
+   "doc_id": "DOC-114",
+   "incident_id": "INC-003",
+   "source_type": "log",
+   "id": "doc:DOC-114"
+  },
+  {
+   "ntype": "Document",
+   "label": "NOISE-115",
+   "observed_ts": 1797323160,
+   "doc_id": "DOC-115",
+   "incident_id": "INC-001",
+   "source_type": "jira",
+   "id": "doc:DOC-115"
+  },
+  {
+   "ntype": "Document",
+   "label": "NOISE-116",
+   "observed_ts": 1796722440,
+   "doc_id": "DOC-116",
+   "incident_id": "INC-002",
+   "source_type": "slack",
+   "id": "doc:DOC-116"
+  },
+  {
+   "ntype": "Document",
+   "label": "NOISE-117",
+   "observed_ts": 1797501180,
+   "doc_id": "DOC-117",
+   "incident_id": "INC-003",
+   "source_type": "log",
+   "id": "doc:DOC-117"
+  },
+  {
+   "ntype": "Document",
+   "label": "NOISE-119",
+   "observed_ts": 1796718840,
+   "doc_id": "DOC-119",
+   "incident_id": "INC-002",
+   "source_type": "monitoring",
+   "id": "doc:DOC-119"
+  },
+  {
+   "ntype": "Document",
+   "label": "NOISE-120",
+   "observed_ts": 1797514440,
+   "doc_id": "DOC-120",
+   "incident_id": "INC-003",
+   "source_type": "monitoring",
+   "id": "doc:DOC-120"
+  },
+  {
+   "ntype": "Document",
+   "label": "NOISE-121",
+   "observed_ts": 1797325860,
+   "doc_id": "DOC-121",
+   "incident_id": "INC-001",
+   "source_type": "deployment",
+   "id": "doc:DOC-121"
+  },
+  {
+   "ntype": "Event",
+   "label": "PR #482 merged: db.pool.max_size 100 -> 20 (pending rollout)",
+   "observed_ts": 1797324000,
+   "event_type": "code_change",
+   "event_ts": 1797324000,
+   "incident_id": "INC-001",
+   "status": "observed",
+   "doc_id": "DOC-010",
+   "id": "evt:EVT-001"
+  },
+  {
+   "ntype": "Event",
+   "label": "Config push CFG-9931 applied: pool 100 -> 20",
+   "observed_ts": 1797331080,
+   "event_type": "configuration_change",
+   "event_ts": 1797325200,
+   "incident_id": "INC-001",
+   "status": "observed",
+   "doc_id": "DOC-011",
+   "id": "evt:EVT-002"
+  },
+  {
+   "ntype": "Event",
+   "label": "checkout-service v2.4.1 deployed (adds payment retries)",
+   "observed_ts": 1797328800,
+   "event_type": "deployment",
+   "event_ts": 1797328800,
+   "incident_id": "INC-001",
+   "status": "observed",
+   "doc_id": "DOC-012",
+   "id": "evt:EVT-003"
+  },
+  {
+   "ntype": "Event",
+   "label": "Active connections hit cap of 20",
+   "observed_ts": 1797330900,
+   "event_type": "metric_anomaly",
+   "event_ts": 1797328800,
+   "incident_id": "INC-001",
+   "status": "observed",
+   "doc_id": "DOC-019",
+   "id": "evt:EVT-004"
+  },
+  {
+   "ntype": "Event",
+   "label": "Pool saturation alert ALERT-5501, ERR_DB_042",
+   "observed_ts": 1797329520,
+   "event_type": "alert",
+   "event_ts": 1797329520,
+   "incident_id": "INC-001",
+   "status": "observed",
+   "doc_id": "DOC-013",
+   "id": "evt:EVT-005"
+  },
+  {
+   "ntype": "Event",
+   "label": "Checkout requests time out (ERR_CHK_504)",
+   "observed_ts": 1797329880,
+   "event_type": "error",
+   "event_ts": 1797329880,
+   "incident_id": "INC-001",
+   "status": "observed",
+   "doc_id": "DOC-014",
+   "id": "evt:EVT-006"
+  },
+  {
+   "ntype": "Event",
+   "label": "SEV1 JIRA-142 opened",
+   "observed_ts": 1797330000,
+   "event_type": "ticket",
+   "event_ts": 1797330000,
+   "incident_id": "INC-001",
+   "status": "observed",
+   "doc_id": "DOC-015",
+   "id": "evt:EVT-007"
+  },
+  {
+   "ntype": "Event",
+   "label": "Engineer suspects PayFlow gateway outage",
+   "observed_ts": 1797330300,
+   "event_type": "hypothesis_stated",
+   "event_ts": 1797330300,
+   "incident_id": "INC-001",
+   "status": "claim",
+   "doc_id": "DOC-016",
+   "id": "evt:EVT-008"
+  },
+  {
+   "ntype": "Hypothesis",
+   "label": "payment gateway outage",
+   "observed_ts": 1797330300,
+   "origin": "human claim",
+   "id": "hyp:payment gateway outage"
+  },
+  {
+   "ntype": "Event",
+   "label": "Engineer suspects v2.4.1 deploy",
+   "observed_ts": 1797330480,
+   "event_type": "hypothesis_stated",
+   "event_ts": 1797330480,
+   "incident_id": "INC-001",
+   "status": "claim",
+   "doc_id": "DOC-017",
+   "id": "evt:EVT-009"
+  },
+  {
+   "ntype": "Hypothesis",
+   "label": "v2.4.1 deployment regression",
+   "observed_ts": 1797330480,
+   "origin": "human claim",
+   "id": "hyp:v2.4.1 deployment regression"
+  },
+  {
+   "ntype": "Event",
+   "label": "PayFlow availability 99.98% - gateway healthy",
+   "observed_ts": 1797330900,
+   "event_type": "health_check",
+   "event_ts": 1797330900,
+   "incident_id": "INC-001",
+   "status": "observed",
+   "doc_id": "DOC-018",
+   "id": "evt:EVT-010"
+  },
+  {
+   "ntype": "Event",
+   "label": "Config pool reduction identified as cause",
+   "observed_ts": 1797331200,
+   "event_type": "hypothesis_stated",
+   "event_ts": 1797331200,
+   "incident_id": "INC-001",
+   "status": "claim",
+   "doc_id": "DOC-020",
+   "id": "evt:EVT-011"
+  },
+  {
+   "ntype": "Hypothesis",
+   "label": "connection pool reduction",
+   "observed_ts": 1797331200,
+   "origin": "human claim",
+   "id": "hyp:connection pool reduction"
+  },
+  {
+   "ntype": "Event",
+   "label": "Config rolled back (CFG-9932): pool 20 -> 100",
+   "observed_ts": 1797331500,
+   "event_type": "rollback",
+   "event_ts": 1797331500,
+   "incident_id": "INC-001",
+   "status": "observed",
+   "doc_id": "DOC-021",
+   "id": "evt:EVT-012"
+  },
+  {
+   "ntype": "Event",
+   "label": "Alert resolved, checkout errors normal",
+   "observed_ts": 1797331800,
+   "event_type": "recovery",
+   "event_ts": 1797331800,
+   "incident_id": "INC-001",
+   "status": "observed",
+   "doc_id": "DOC-022",
+   "id": "evt:EVT-013"
+  },
+  {
+   "ntype": "Event",
+   "label": "Gateway outage claim withdrawn",
+   "observed_ts": 1797334200,
+   "event_type": "correction",
+   "event_ts": 1797334200,
+   "incident_id": "INC-001",
+   "status": "correction",
+   "doc_id": "DOC-023",
+   "id": "evt:EVT-014"
+  },
+  {
+   "ntype": "Event",
+   "label": "Postmortem published",
+   "observed_ts": 1797411600,
+   "event_type": "postmortem",
+   "event_ts": 1797411600,
+   "incident_id": "INC-001",
+   "status": "observed",
+   "doc_id": "DOC-024",
+   "id": "evt:EVT-015"
+  },
+  {
+   "ntype": "Event",
+   "label": "PR #318 merged: new signing key k-2026-12",
+   "observed_ts": 1796736600,
+   "event_type": "code_change",
+   "event_ts": 1796736600,
+   "incident_id": "INC-002",
+   "status": "observed",
+   "doc_id": "DOC-030",
+   "id": "evt:EVT-101"
+  },
+  {
+   "ntype": "Event",
+   "label": "KEYROT-77: signing with k-2026-12",
+   "observed_ts": 1796738400,
+   "event_type": "configuration_change",
+   "event_ts": 1796738400,
+   "incident_id": "INC-002",
+   "status": "observed",
+   "doc_id": "DOC-031",
+   "id": "evt:EVT-102"
+  },
+  {
+   "ntype": "Configuration",
+   "label": "jwt.signing_kid",
+   "observed_ts": 1796738400,
+   "id": "ent:jwt.signing_kid"
+  },
+  {
+   "ntype": "Event",
+   "label": "orders-db VACUUM, ERR_DB_017 slow queries",
+   "observed_ts": 1796738400,
+   "event_type": "maintenance",
+   "event_ts": 1796738400,
+   "incident_id": "INC-002",
+   "status": "observed",
+   "doc_id": "DOC-040",
+   "id": "evt:EVT-103"
+  },
+  {
+   "ntype": "Event",
+   "label": "401 spike, AUTH_SIG_INVALID",
+   "observed_ts": 1796738760,
+   "event_type": "alert",
+   "event_ts": 1796738760,
+   "incident_id": "INC-002",
+   "status": "observed",
+   "doc_id": "DOC-032",
+   "id": "evt:EVT-104"
+  },
+  {
+   "ntype": "Event",
+   "label": "Engineer suspects DDoS / credential stuffing",
+   "observed_ts": 1796739000,
+   "event_type": "hypothesis_stated",
+   "event_ts": 1796739000,
+   "incident_id": "INC-002",
+   "status": "claim",
+   "doc_id": "DOC-033",
+   "id": "evt:EVT-105"
+  },
+  {
+   "ntype": "Hypothesis",
+   "label": "DDoS attack",
+   "observed_ts": 1796739000,
+   "origin": "human claim",
+   "id": "hyp:DDoS attack"
+  },
+  {
+   "ntype": "Event",
+   "label": "Traffic normal, WAF blocks normal",
+   "observed_ts": 1796739600,
+   "event_type": "traffic_report",
+   "event_ts": 1796739240,
+   "incident_id": "INC-002",
+   "status": "observed",
+   "doc_id": "DOC-034",
+   "id": "evt:EVT-106"
+  },
+  {
+   "ntype": "Event",
+   "label": "kid k-2026-12 missing from cached JWKS",
+   "observed_ts": 1796739480,
+   "event_type": "error",
+   "event_ts": 1796739480,
+   "incident_id": "INC-002",
+   "status": "observed",
+   "doc_id": "DOC-035",
+   "id": "evt:EVT-107"
+  },
+  {
+   "ntype": "Event",
+   "label": "Stale JWKS cache identified",
+   "observed_ts": 1796740320,
+   "event_type": "hypothesis_stated",
+   "event_ts": 1796740320,
+   "incident_id": "INC-002",
+   "status": "claim",
+   "doc_id": "DOC-037",
+   "id": "evt:EVT-108"
+  },
+  {
+   "ntype": "Hypothesis",
+   "label": "stale JWKS cache after key rotation",
+   "observed_ts": 1796740320,
+   "origin": "human claim",
+   "id": "hyp:stale JWKS cache after key rotation"
+  },
+  {
+   "ntype": "Event",
+   "label": "401 rate back to normal",
+   "observed_ts": 1796740800,
+   "event_type": "recovery",
+   "event_ts": 1796740800,
+   "incident_id": "INC-002",
+   "status": "observed",
+   "doc_id": "DOC-038",
+   "id": "evt:EVT-109"
+  },
+  {
+   "ntype": "Event",
+   "label": "Attack theory withdrawn",
+   "observed_ts": 1796743800,
+   "event_type": "correction",
+   "event_ts": 1796743800,
+   "incident_id": "INC-002",
+   "status": "correction",
+   "doc_id": "DOC-039",
+   "id": "evt:EVT-110"
+  },
+  {
+   "ntype": "Event",
+   "label": "Postmortem published",
+   "observed_ts": 1796810400,
+   "event_type": "postmortem",
+   "event_ts": 1796810400,
+   "incident_id": "INC-002",
+   "status": "observed",
+   "doc_id": "DOC-041",
+   "id": "evt:EVT-111"
+  },
+  {
+   "ntype": "Event",
+   "label": "Flag inventory.async_reserve enabled 10%",
+   "observed_ts": 1797494400,
+   "event_type": "configuration_change",
+   "event_ts": 1797494400,
+   "incident_id": "INC-003",
+   "status": "observed",
+   "doc_id": "DOC-050",
+   "id": "evt:EVT-201"
+  },
+  {
+   "ntype": "Event",
+   "label": "Oversold orders reported (JIRA-311)",
+   "observed_ts": 1797500400,
+   "event_type": "customer_report",
+   "event_ts": 1797498900,
+   "incident_id": "INC-003",
+   "status": "observed",
+   "doc_id": "DOC-051",
+   "id": "evt:EVT-202"
+  },
+  {
+   "ntype": "Event",
+   "label": "Engineer suspects replica lag",
+   "observed_ts": 1797500700,
+   "event_type": "hypothesis_stated",
+   "event_ts": 1797500700,
+   "incident_id": "INC-003",
+   "status": "claim",
+   "doc_id": "DOC-052",
+   "id": "evt:EVT-203"
+  },
+  {
+   "ntype": "Hypothesis",
+   "label": "replica lag",
+   "observed_ts": 1797500700,
+   "origin": "human claim",
+   "id": "hyp:replica lag"
+  },
+  {
+   "ntype": "Event",
+   "label": "Replica lag normal (max 120ms)",
+   "observed_ts": 1797501000,
+   "event_type": "metric_report",
+   "event_ts": 1797501000,
+   "incident_id": "INC-003",
+   "status": "observed",
+   "doc_id": "DOC-053",
+   "id": "evt:EVT-204"
+  },
+  {
+   "ntype": "Event",
+   "label": "ERR_INV_409 conflict ignored in async path",
+   "observed_ts": 1797501900,
+   "event_type": "error",
+   "event_ts": 1797501900,
+   "incident_id": "INC-003",
+   "status": "observed",
+   "doc_id": "DOC-054",
+   "id": "evt:EVT-205"
+  },
+  {
+   "ntype": "Event",
+   "label": "Flag disabled",
+   "observed_ts": 1797502800,
+   "event_type": "rollback",
+   "event_ts": 1797502800,
+   "incident_id": "INC-003",
+   "status": "observed",
+   "doc_id": "DOC-055",
+   "id": "evt:EVT-206"
+  },
+  {
+   "ntype": "Event",
+   "label": "Interim report: root cause unconfirmed",
+   "observed_ts": 1797595200,
+   "event_type": "report",
+   "event_ts": 1797595200,
+   "incident_id": "INC-003",
+   "status": "observed",
+   "doc_id": "DOC-056",
+   "id": "evt:EVT-207"
+  }
+ ],
+ "edges": [
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-001"
+   ],
+   "observed_ts": 1790953200,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-001",
+   "target": "ent:checkout-service",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-001"
+   ],
+   "observed_ts": 1790953200,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-001",
+   "target": "ent:payment-service",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-001"
+   ],
+   "observed_ts": 1790953200,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-001",
+   "target": "ent:inventory-service",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-001"
+   ],
+   "observed_ts": 1790953200,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-001",
+   "target": "ent:auth-service",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-001"
+   ],
+   "observed_ts": 1790953200,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-001",
+   "target": "ent:orders-db",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-001"
+   ],
+   "observed_ts": 1790953200,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-001",
+   "target": "ent:api-gateway",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-001"
+   ],
+   "observed_ts": 1790953200,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-001",
+   "target": "ent:payflow-gateway",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-001"
+   ],
+   "observed_ts": 1790953200,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-001",
+   "target": "ent:inventory-db",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-001"
+   ],
+   "observed_ts": 1790953200,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-001",
+   "target": "ent:inventory-db-replica",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "AUTHORED",
+   "source_docs": [
+    "DOC-001"
+   ],
+   "observed_ts": 1790953200,
+   "provenance": "document.author",
+   "kind": "fact",
+   "source": "person:maria.lopez",
+   "target": "doc:DOC-001",
+   "key": "AUTHORED"
+  },
+  {
+   "rel": "AUTHORED",
+   "source_docs": [
+    "DOC-100"
+   ],
+   "observed_ts": 1797326760,
+   "provenance": "document.author",
+   "kind": "fact",
+   "source": "person:maria.lopez",
+   "target": "doc:DOC-100",
+   "key": "AUTHORED"
+  },
+  {
+   "rel": "AUTHORED",
+   "source_docs": [
+    "DOC-115"
+   ],
+   "observed_ts": 1797323160,
+   "provenance": "document.author",
+   "kind": "fact",
+   "source": "person:maria.lopez",
+   "target": "doc:DOC-115",
+   "key": "AUTHORED"
+  },
+  {
+   "rel": "DEPENDS_ON",
+   "source_docs": [
+    "DOC-001"
+   ],
+   "observed_ts": 1790953200,
+   "provenance": "adr.depends_on_parser",
+   "kind": "fact",
+   "source": "ent:checkout-service",
+   "target": "ent:payment-service",
+   "key": "DEPENDS_ON"
+  },
+  {
+   "rel": "DEPENDS_ON",
+   "source_docs": [
+    "DOC-001"
+   ],
+   "observed_ts": 1790953200,
+   "provenance": "adr.depends_on_parser",
+   "kind": "fact",
+   "source": "ent:checkout-service",
+   "target": "ent:inventory-service",
+   "key": "DEPENDS_ON"
+  },
+  {
+   "rel": "DEPENDS_ON",
+   "source_docs": [
+    "DOC-001"
+   ],
+   "observed_ts": 1790953200,
+   "provenance": "adr.depends_on_parser",
+   "kind": "fact",
+   "source": "ent:checkout-service",
+   "target": "ent:auth-service",
+   "key": "DEPENDS_ON"
+  },
+  {
+   "rel": "DEPENDS_ON",
+   "source_docs": [
+    "DOC-001"
+   ],
+   "observed_ts": 1790953200,
+   "provenance": "adr.depends_on_parser",
+   "kind": "fact",
+   "source": "ent:checkout-service",
+   "target": "ent:orders-db",
+   "key": "DEPENDS_ON"
+  },
+  {
+   "rel": "DEPENDS_ON",
+   "source_docs": [
+    "DOC-001"
+   ],
+   "observed_ts": 1790953200,
+   "provenance": "adr.depends_on_parser",
+   "kind": "fact",
+   "source": "ent:payment-service",
+   "target": "ent:payflow-gateway",
+   "key": "DEPENDS_ON"
+  },
+  {
+   "rel": "DEPENDS_ON",
+   "source_docs": [
+    "DOC-001"
+   ],
+   "observed_ts": 1790953200,
+   "provenance": "adr.depends_on_parser",
+   "kind": "fact",
+   "source": "ent:inventory-service",
+   "target": "ent:inventory-db (primary)",
+   "key": "DEPENDS_ON"
+  },
+  {
+   "rel": "DEPENDS_ON",
+   "source_docs": [
+    "DOC-001"
+   ],
+   "observed_ts": 1790953200,
+   "provenance": "adr.depends_on_parser",
+   "kind": "fact",
+   "source": "ent:inventory-service",
+   "target": "ent:inventory-db-replica for reads",
+   "key": "DEPENDS_ON"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-002"
+   ],
+   "observed_ts": 1793786400,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-002",
+   "target": "ent:checkout-service",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-002"
+   ],
+   "observed_ts": 1793786400,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-002",
+   "target": "ent:orders-db",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-002"
+   ],
+   "observed_ts": 1793786400,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-002",
+   "target": "ent:db.pool.max_size",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "AUTHORED",
+   "source_docs": [
+    "DOC-002"
+   ],
+   "observed_ts": 1793786400,
+   "provenance": "document.author",
+   "kind": "fact",
+   "source": "person:dave.kim",
+   "target": "doc:DOC-002",
+   "key": "AUTHORED"
+  },
+  {
+   "rel": "AUTHORED",
+   "source_docs": [
+    "DOC-020"
+   ],
+   "observed_ts": 1797331200,
+   "provenance": "document.author",
+   "kind": "fact",
+   "source": "person:dave.kim",
+   "target": "doc:DOC-020",
+   "key": "AUTHORED"
+  },
+  {
+   "rel": "AUTHORED",
+   "source_docs": [
+    "DOC-052"
+   ],
+   "observed_ts": 1797500700,
+   "provenance": "document.author",
+   "kind": "fact",
+   "source": "person:dave.kim",
+   "target": "doc:DOC-052",
+   "key": "AUTHORED"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-003"
+   ],
+   "observed_ts": 1795165200,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-003",
+   "target": "ent:auth-service",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-003"
+   ],
+   "observed_ts": 1795165200,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-003",
+   "target": "ent:api-gateway",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-003"
+   ],
+   "observed_ts": 1795165200,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-003",
+   "target": "ent:jwks",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "AUTHORED",
+   "source_docs": [
+    "DOC-003"
+   ],
+   "observed_ts": 1795165200,
+   "provenance": "document.author",
+   "kind": "fact",
+   "source": "person:erin.walsh",
+   "target": "doc:DOC-003",
+   "key": "AUTHORED"
+  },
+  {
+   "rel": "AUTHORED",
+   "source_docs": [
+    "DOC-030"
+   ],
+   "observed_ts": 1796736600,
+   "provenance": "document.author",
+   "kind": "fact",
+   "source": "person:erin.walsh",
+   "target": "doc:DOC-030",
+   "key": "AUTHORED"
+  },
+  {
+   "rel": "AUTHORED",
+   "source_docs": [
+    "DOC-037"
+   ],
+   "observed_ts": 1796740320,
+   "provenance": "document.author",
+   "kind": "fact",
+   "source": "person:erin.walsh",
+   "target": "doc:DOC-037",
+   "key": "AUTHORED"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-010"
+   ],
+   "observed_ts": 1797324000,
+   "provenance": "document.incident_id",
+   "kind": "fact",
+   "source": "doc:DOC-010",
+   "target": "incident:INC-001",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-010"
+   ],
+   "observed_ts": 1797324000,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-010",
+   "target": "ent:checkout-service",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-010"
+   ],
+   "observed_ts": 1797324000,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-010",
+   "target": "ent:orders-db",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-010"
+   ],
+   "observed_ts": 1797324000,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-010",
+   "target": "ent:db.pool.max_size",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "AUTHORED",
+   "source_docs": [
+    "DOC-010"
+   ],
+   "observed_ts": 1797324000,
+   "provenance": "document.author",
+   "kind": "fact",
+   "source": "person:bob.chen",
+   "target": "doc:DOC-010",
+   "key": "AUTHORED"
+  },
+  {
+   "rel": "AUTHORED",
+   "source_docs": [
+    "DOC-017"
+   ],
+   "observed_ts": 1797330480,
+   "provenance": "document.author",
+   "kind": "fact",
+   "source": "person:bob.chen",
+   "target": "doc:DOC-017",
+   "key": "AUTHORED"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-011"
+   ],
+   "observed_ts": 1797331080,
+   "provenance": "document.incident_id",
+   "kind": "fact",
+   "source": "doc:DOC-011",
+   "target": "incident:INC-001",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-011"
+   ],
+   "observed_ts": 1797331080,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-011",
+   "target": "ent:checkout-service",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-011"
+   ],
+   "observed_ts": 1797331080,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-011",
+   "target": "ent:db.pool.max_size",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-011"
+   ],
+   "observed_ts": 1797331080,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-011",
+   "target": "ent:CFG-9931",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "AUTHORED",
+   "source_docs": [
+    "DOC-011"
+   ],
+   "observed_ts": 1797331080,
+   "provenance": "document.author",
+   "kind": "fact",
+   "source": "person:cfg-bot",
+   "target": "doc:DOC-011",
+   "key": "AUTHORED"
+  },
+  {
+   "rel": "AUTHORED",
+   "source_docs": [
+    "DOC-021"
+   ],
+   "observed_ts": 1797331500,
+   "provenance": "document.author",
+   "kind": "fact",
+   "source": "person:cfg-bot",
+   "target": "doc:DOC-021",
+   "key": "AUTHORED"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-012"
+   ],
+   "observed_ts": 1797328800,
+   "provenance": "document.incident_id",
+   "kind": "fact",
+   "source": "doc:DOC-012",
+   "target": "incident:INC-001",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-012"
+   ],
+   "observed_ts": 1797328800,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-012",
+   "target": "ent:checkout-service",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-012"
+   ],
+   "observed_ts": 1797328800,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-012",
+   "target": "ent:v2.4.1",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-012"
+   ],
+   "observed_ts": 1797328800,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-012",
+   "target": "ent:payment-service",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "AUTHORED",
+   "source_docs": [
+    "DOC-012"
+   ],
+   "observed_ts": 1797328800,
+   "provenance": "document.author",
+   "kind": "fact",
+   "source": "person:deploy-bot",
+   "target": "doc:DOC-012",
+   "key": "AUTHORED"
+  },
+  {
+   "rel": "AUTHORED",
+   "source_docs": [
+    "DOC-031"
+   ],
+   "observed_ts": 1796738400,
+   "provenance": "document.author",
+   "kind": "fact",
+   "source": "person:deploy-bot",
+   "target": "doc:DOC-031",
+   "key": "AUTHORED"
+  },
+  {
+   "rel": "AUTHORED",
+   "source_docs": [
+    "DOC-106"
+   ],
+   "observed_ts": 1797331320,
+   "provenance": "document.author",
+   "kind": "fact",
+   "source": "person:deploy-bot",
+   "target": "doc:DOC-106",
+   "key": "AUTHORED"
+  },
+  {
+   "rel": "AUTHORED",
+   "source_docs": [
+    "DOC-121"
+   ],
+   "observed_ts": 1797325860,
+   "provenance": "document.author",
+   "kind": "fact",
+   "source": "person:deploy-bot",
+   "target": "doc:DOC-121",
+   "key": "AUTHORED"
+  },
+  {
+   "rel": "DEPLOYED_IN",
+   "source_docs": [
+    "DOC-012"
+   ],
+   "observed_ts": 1797328800,
+   "provenance": "event.deployment",
+   "kind": "fact",
+   "source": "ent:v2.4.1",
+   "target": "ent:checkout-service",
+   "key": "DEPLOYED_IN"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-013"
+   ],
+   "observed_ts": 1797329520,
+   "provenance": "document.incident_id",
+   "kind": "fact",
+   "source": "doc:DOC-013",
+   "target": "incident:INC-001",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-013"
+   ],
+   "observed_ts": 1797329520,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-013",
+   "target": "ent:checkout-service",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-013"
+   ],
+   "observed_ts": 1797329520,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-013",
+   "target": "ent:orders-db",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-013"
+   ],
+   "observed_ts": 1797329520,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-013",
+   "target": "ent:ERR_DB_042",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "AUTHORED",
+   "source_docs": [
+    "DOC-013"
+   ],
+   "observed_ts": 1797329520,
+   "provenance": "document.author",
+   "kind": "fact",
+   "source": "person:prometheus",
+   "target": "doc:DOC-013",
+   "key": "AUTHORED"
+  },
+  {
+   "rel": "AUTHORED",
+   "source_docs": [
+    "DOC-022"
+   ],
+   "observed_ts": 1797331800,
+   "provenance": "document.author",
+   "kind": "fact",
+   "source": "person:prometheus",
+   "target": "doc:DOC-022",
+   "key": "AUTHORED"
+  },
+  {
+   "rel": "AUTHORED",
+   "source_docs": [
+    "DOC-032"
+   ],
+   "observed_ts": 1796738760,
+   "provenance": "document.author",
+   "kind": "fact",
+   "source": "person:prometheus",
+   "target": "doc:DOC-032",
+   "key": "AUTHORED"
+  },
+  {
+   "rel": "AUTHORED",
+   "source_docs": [
+    "DOC-038"
+   ],
+   "observed_ts": 1796740800,
+   "provenance": "document.author",
+   "kind": "fact",
+   "source": "person:prometheus",
+   "target": "doc:DOC-038",
+   "key": "AUTHORED"
+  },
+  {
+   "rel": "AUTHORED",
+   "source_docs": [
+    "DOC-053"
+   ],
+   "observed_ts": 1797501000,
+   "provenance": "document.author",
+   "kind": "fact",
+   "source": "person:prometheus",
+   "target": "doc:DOC-053",
+   "key": "AUTHORED"
+  },
+  {
+   "rel": "AUTHORED",
+   "source_docs": [
+    "DOC-101"
+   ],
+   "observed_ts": 1796722440,
+   "provenance": "document.author",
+   "kind": "fact",
+   "source": "person:prometheus",
+   "target": "doc:DOC-101",
+   "key": "AUTHORED"
+  },
+  {
+   "rel": "AUTHORED",
+   "source_docs": [
+    "DOC-104"
+   ],
+   "observed_ts": 1796743020,
+   "provenance": "document.author",
+   "kind": "fact",
+   "source": "person:prometheus",
+   "target": "doc:DOC-104",
+   "key": "AUTHORED"
+  },
+  {
+   "rel": "AUTHORED",
+   "source_docs": [
+    "DOC-105"
+   ],
+   "observed_ts": 1797502620,
+   "provenance": "document.author",
+   "kind": "fact",
+   "source": "person:prometheus",
+   "target": "doc:DOC-105",
+   "key": "AUTHORED"
+  },
+  {
+   "rel": "AUTHORED",
+   "source_docs": [
+    "DOC-111"
+   ],
+   "observed_ts": 1797521640,
+   "provenance": "document.author",
+   "kind": "fact",
+   "source": "person:prometheus",
+   "target": "doc:DOC-111",
+   "key": "AUTHORED"
+  },
+  {
+   "rel": "AUTHORED",
+   "source_docs": [
+    "DOC-112"
+   ],
+   "observed_ts": 1797339780,
+   "provenance": "document.author",
+   "kind": "fact",
+   "source": "person:prometheus",
+   "target": "doc:DOC-112",
+   "key": "AUTHORED"
+  },
+  {
+   "rel": "AUTHORED",
+   "source_docs": [
+    "DOC-119"
+   ],
+   "observed_ts": 1796718840,
+   "provenance": "document.author",
+   "kind": "fact",
+   "source": "person:prometheus",
+   "target": "doc:DOC-119",
+   "key": "AUTHORED"
+  },
+  {
+   "rel": "AUTHORED",
+   "source_docs": [
+    "DOC-120"
+   ],
+   "observed_ts": 1797514440,
+   "provenance": "document.author",
+   "kind": "fact",
+   "source": "person:prometheus",
+   "target": "doc:DOC-120",
+   "key": "AUTHORED"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-014"
+   ],
+   "observed_ts": 1797329880,
+   "provenance": "document.incident_id",
+   "kind": "fact",
+   "source": "doc:DOC-014",
+   "target": "incident:INC-001",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-014"
+   ],
+   "observed_ts": 1797329880,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-014",
+   "target": "ent:checkout-service",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-014"
+   ],
+   "observed_ts": 1797329880,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-014",
+   "target": "ent:ERR_CHK_504",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-014"
+   ],
+   "observed_ts": 1797329880,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-014",
+   "target": "ent:ERR_DB_042",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-014"
+   ],
+   "observed_ts": 1797329880,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-014",
+   "target": "ent:payment-service",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "AUTHORED",
+   "source_docs": [
+    "DOC-014"
+   ],
+   "observed_ts": 1797329880,
+   "provenance": "document.author",
+   "kind": "fact",
+   "source": "person:fluentd",
+   "target": "doc:DOC-014",
+   "key": "AUTHORED"
+  },
+  {
+   "rel": "AUTHORED",
+   "source_docs": [
+    "DOC-035"
+   ],
+   "observed_ts": 1796739480,
+   "provenance": "document.author",
+   "kind": "fact",
+   "source": "person:fluentd",
+   "target": "doc:DOC-035",
+   "key": "AUTHORED"
+  },
+  {
+   "rel": "AUTHORED",
+   "source_docs": [
+    "DOC-054"
+   ],
+   "observed_ts": 1797501900,
+   "provenance": "document.author",
+   "kind": "fact",
+   "source": "person:fluentd",
+   "target": "doc:DOC-054",
+   "key": "AUTHORED"
+  },
+  {
+   "rel": "AUTHORED",
+   "source_docs": [
+    "DOC-102"
+   ],
+   "observed_ts": 1797500520,
+   "provenance": "document.author",
+   "kind": "fact",
+   "source": "person:fluentd",
+   "target": "doc:DOC-102",
+   "key": "AUTHORED"
+  },
+  {
+   "rel": "AUTHORED",
+   "source_docs": [
+    "DOC-110"
+   ],
+   "observed_ts": 1796721060,
+   "provenance": "document.author",
+   "kind": "fact",
+   "source": "person:fluentd",
+   "target": "doc:DOC-110",
+   "key": "AUTHORED"
+  },
+  {
+   "rel": "AUTHORED",
+   "source_docs": [
+    "DOC-114"
+   ],
+   "observed_ts": 1797504120,
+   "provenance": "document.author",
+   "kind": "fact",
+   "source": "person:fluentd",
+   "target": "doc:DOC-114",
+   "key": "AUTHORED"
+  },
+  {
+   "rel": "AUTHORED",
+   "source_docs": [
+    "DOC-117"
+   ],
+   "observed_ts": 1797501180,
+   "provenance": "document.author",
+   "kind": "fact",
+   "source": "person:fluentd",
+   "target": "doc:DOC-117",
+   "key": "AUTHORED"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-015"
+   ],
+   "observed_ts": 1797330000,
+   "provenance": "document.incident_id",
+   "kind": "fact",
+   "source": "doc:DOC-015",
+   "target": "incident:INC-001",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-015"
+   ],
+   "observed_ts": 1797330000,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-015",
+   "target": "ent:checkout-service",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-015"
+   ],
+   "observed_ts": 1797330000,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-015",
+   "target": "ent:payment-service",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-015"
+   ],
+   "observed_ts": 1797330000,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-015",
+   "target": "ent:ERR_CHK_504",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "AUTHORED",
+   "source_docs": [
+    "DOC-015"
+   ],
+   "observed_ts": 1797330000,
+   "provenance": "document.author",
+   "kind": "fact",
+   "source": "person:alice.nguyen",
+   "target": "doc:DOC-015",
+   "key": "AUTHORED"
+  },
+  {
+   "rel": "AUTHORED",
+   "source_docs": [
+    "DOC-024"
+   ],
+   "observed_ts": 1797411600,
+   "provenance": "document.author",
+   "kind": "fact",
+   "source": "person:alice.nguyen",
+   "target": "doc:DOC-024",
+   "key": "AUTHORED"
+  },
+  {
+   "rel": "AUTHORED",
+   "source_docs": [
+    "DOC-036"
+   ],
+   "observed_ts": 1796739900,
+   "provenance": "document.author",
+   "kind": "fact",
+   "source": "person:alice.nguyen",
+   "target": "doc:DOC-036",
+   "key": "AUTHORED"
+  },
+  {
+   "rel": "AUTHORED",
+   "source_docs": [
+    "DOC-041"
+   ],
+   "observed_ts": 1796810400,
+   "provenance": "document.author",
+   "kind": "fact",
+   "source": "person:alice.nguyen",
+   "target": "doc:DOC-041",
+   "key": "AUTHORED"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-016"
+   ],
+   "observed_ts": 1797330300,
+   "provenance": "document.incident_id",
+   "kind": "fact",
+   "source": "doc:DOC-016",
+   "target": "incident:INC-001",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-016"
+   ],
+   "observed_ts": 1797330300,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-016",
+   "target": "ent:payment-service",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-016"
+   ],
+   "observed_ts": 1797330300,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-016",
+   "target": "ent:payflow-gateway",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-016"
+   ],
+   "observed_ts": 1797330300,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-016",
+   "target": "ent:PAY_TIMEOUT",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "PROPOSES",
+   "source_docs": [
+    "DOC-016"
+   ],
+   "observed_ts": 1797330300,
+   "provenance": "event.hypothesis_stated",
+   "kind": "fact",
+   "source": "doc:DOC-016",
+   "target": "hyp:payment gateway outage",
+   "key": "PROPOSES"
+  },
+  {
+   "rel": "AUTHORED",
+   "source_docs": [
+    "DOC-016"
+   ],
+   "observed_ts": 1797330300,
+   "provenance": "document.author",
+   "kind": "fact",
+   "source": "person:carol.diaz",
+   "target": "doc:DOC-016",
+   "key": "AUTHORED"
+  },
+  {
+   "rel": "AUTHORED",
+   "source_docs": [
+    "DOC-023"
+   ],
+   "observed_ts": 1797334200,
+   "provenance": "document.author",
+   "kind": "fact",
+   "source": "person:carol.diaz",
+   "target": "doc:DOC-023",
+   "key": "AUTHORED"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-017"
+   ],
+   "observed_ts": 1797330480,
+   "provenance": "document.incident_id",
+   "kind": "fact",
+   "source": "doc:DOC-017",
+   "target": "incident:INC-001",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-017"
+   ],
+   "observed_ts": 1797330480,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-017",
+   "target": "ent:checkout-service",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-017"
+   ],
+   "observed_ts": 1797330480,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-017",
+   "target": "ent:v2.4.1",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "PROPOSES",
+   "source_docs": [
+    "DOC-017"
+   ],
+   "observed_ts": 1797330480,
+   "provenance": "event.hypothesis_stated",
+   "kind": "fact",
+   "source": "doc:DOC-017",
+   "target": "hyp:v2.4.1 deployment regression",
+   "key": "PROPOSES"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-018"
+   ],
+   "observed_ts": 1797330900,
+   "provenance": "document.incident_id",
+   "kind": "fact",
+   "source": "doc:DOC-018",
+   "target": "incident:INC-001",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-018"
+   ],
+   "observed_ts": 1797330900,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-018",
+   "target": "ent:payflow-gateway",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-018"
+   ],
+   "observed_ts": 1797330900,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-018",
+   "target": "ent:payment-service",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "AUTHORED",
+   "source_docs": [
+    "DOC-018"
+   ],
+   "observed_ts": 1797330900,
+   "provenance": "document.author",
+   "kind": "fact",
+   "source": "person:synthetics",
+   "target": "doc:DOC-018",
+   "key": "AUTHORED"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-019"
+   ],
+   "observed_ts": 1797330900,
+   "provenance": "document.incident_id",
+   "kind": "fact",
+   "source": "doc:DOC-019",
+   "target": "incident:INC-001",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-019"
+   ],
+   "observed_ts": 1797330900,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-019",
+   "target": "ent:checkout-service",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-019"
+   ],
+   "observed_ts": 1797330900,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-019",
+   "target": "ent:orders-db",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-019"
+   ],
+   "observed_ts": 1797330900,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-019",
+   "target": "ent:db.pool.max_size",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "AUTHORED",
+   "source_docs": [
+    "DOC-019"
+   ],
+   "observed_ts": 1797330900,
+   "provenance": "document.author",
+   "kind": "fact",
+   "source": "person:metrics-agent",
+   "target": "doc:DOC-019",
+   "key": "AUTHORED"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-020"
+   ],
+   "observed_ts": 1797331200,
+   "provenance": "document.incident_id",
+   "kind": "fact",
+   "source": "doc:DOC-020",
+   "target": "incident:INC-001",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-020"
+   ],
+   "observed_ts": 1797331200,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-020",
+   "target": "ent:checkout-service",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-020"
+   ],
+   "observed_ts": 1797331200,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-020",
+   "target": "ent:db.pool.max_size",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-020"
+   ],
+   "observed_ts": 1797331200,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-020",
+   "target": "ent:CFG-9931",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-020"
+   ],
+   "observed_ts": 1797331200,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-020",
+   "target": "ent:ERR_DB_042",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "PROPOSES",
+   "source_docs": [
+    "DOC-020"
+   ],
+   "observed_ts": 1797331200,
+   "provenance": "event.hypothesis_stated",
+   "kind": "fact",
+   "source": "doc:DOC-020",
+   "target": "hyp:connection pool reduction",
+   "key": "PROPOSES"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-021"
+   ],
+   "observed_ts": 1797331500,
+   "provenance": "document.incident_id",
+   "kind": "fact",
+   "source": "doc:DOC-021",
+   "target": "incident:INC-001",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-021"
+   ],
+   "observed_ts": 1797331500,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-021",
+   "target": "ent:checkout-service",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-021"
+   ],
+   "observed_ts": 1797331500,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-021",
+   "target": "ent:db.pool.max_size",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-021"
+   ],
+   "observed_ts": 1797331500,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-021",
+   "target": "ent:CFG-9932",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-021"
+   ],
+   "observed_ts": 1797331500,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-021",
+   "target": "ent:v2.4.1",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-022"
+   ],
+   "observed_ts": 1797331800,
+   "provenance": "document.incident_id",
+   "kind": "fact",
+   "source": "doc:DOC-022",
+   "target": "incident:INC-001",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-022"
+   ],
+   "observed_ts": 1797331800,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-022",
+   "target": "ent:checkout-service",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-022"
+   ],
+   "observed_ts": 1797331800,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-022",
+   "target": "ent:orders-db",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-022"
+   ],
+   "observed_ts": 1797331800,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-022",
+   "target": "ent:ERR_DB_042",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-022"
+   ],
+   "observed_ts": 1797331800,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-022",
+   "target": "ent:ERR_CHK_504",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-023"
+   ],
+   "observed_ts": 1797334200,
+   "provenance": "document.incident_id",
+   "kind": "fact",
+   "source": "doc:DOC-023",
+   "target": "incident:INC-001",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-023"
+   ],
+   "observed_ts": 1797334200,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-023",
+   "target": "ent:payflow-gateway",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-023"
+   ],
+   "observed_ts": 1797334200,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-023",
+   "target": "ent:payment-service",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "SUPERSEDES",
+   "source_docs": [
+    "DOC-023"
+   ],
+   "observed_ts": 1797334200,
+   "provenance": "document.supersedes",
+   "kind": "fact",
+   "source": "doc:DOC-023",
+   "target": "doc:DOC-016",
+   "key": "SUPERSEDES"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-024"
+   ],
+   "observed_ts": 1797411600,
+   "provenance": "document.incident_id",
+   "kind": "fact",
+   "source": "doc:DOC-024",
+   "target": "incident:INC-001",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-024"
+   ],
+   "observed_ts": 1797411600,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-024",
+   "target": "ent:checkout-service",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-024"
+   ],
+   "observed_ts": 1797411600,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-024",
+   "target": "ent:orders-db",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-024"
+   ],
+   "observed_ts": 1797411600,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-024",
+   "target": "ent:db.pool.max_size",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-024"
+   ],
+   "observed_ts": 1797411600,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-024",
+   "target": "ent:v2.4.1",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-024"
+   ],
+   "observed_ts": 1797411600,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-024",
+   "target": "ent:payflow-gateway",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-024"
+   ],
+   "observed_ts": 1797411600,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-024",
+   "target": "ent:CFG-9931",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-030"
+   ],
+   "observed_ts": 1796736600,
+   "provenance": "document.incident_id",
+   "kind": "fact",
+   "source": "doc:DOC-030",
+   "target": "incident:INC-002",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-030"
+   ],
+   "observed_ts": 1796736600,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-030",
+   "target": "ent:auth-service",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-030"
+   ],
+   "observed_ts": 1796736600,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-030",
+   "target": "ent:jwks",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-030"
+   ],
+   "observed_ts": 1796736600,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-030",
+   "target": "ent:k-2026-12",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-031"
+   ],
+   "observed_ts": 1796738400,
+   "provenance": "document.incident_id",
+   "kind": "fact",
+   "source": "doc:DOC-031",
+   "target": "incident:INC-002",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-031"
+   ],
+   "observed_ts": 1796738400,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-031",
+   "target": "ent:auth-service",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-031"
+   ],
+   "observed_ts": 1796738400,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-031",
+   "target": "ent:jwks",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-031"
+   ],
+   "observed_ts": 1796738400,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-031",
+   "target": "ent:k-2026-12",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-032"
+   ],
+   "observed_ts": 1796738760,
+   "provenance": "document.incident_id",
+   "kind": "fact",
+   "source": "doc:DOC-032",
+   "target": "incident:INC-002",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-032"
+   ],
+   "observed_ts": 1796738760,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-032",
+   "target": "ent:api-gateway",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-032"
+   ],
+   "observed_ts": 1796738760,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-032",
+   "target": "ent:AUTH_SIG_INVALID",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-033"
+   ],
+   "observed_ts": 1796739000,
+   "provenance": "document.incident_id",
+   "kind": "fact",
+   "source": "doc:DOC-033",
+   "target": "incident:INC-002",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-033"
+   ],
+   "observed_ts": 1796739000,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-033",
+   "target": "ent:api-gateway",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-033"
+   ],
+   "observed_ts": 1796739000,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-033",
+   "target": "ent:waf",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "PROPOSES",
+   "source_docs": [
+    "DOC-033"
+   ],
+   "observed_ts": 1796739000,
+   "provenance": "event.hypothesis_stated",
+   "kind": "fact",
+   "source": "doc:DOC-033",
+   "target": "hyp:DDoS attack",
+   "key": "PROPOSES"
+  },
+  {
+   "rel": "AUTHORED",
+   "source_docs": [
+    "DOC-033"
+   ],
+   "observed_ts": 1796739000,
+   "provenance": "document.author",
+   "kind": "fact",
+   "source": "person:henry.osei",
+   "target": "doc:DOC-033",
+   "key": "AUTHORED"
+  },
+  {
+   "rel": "AUTHORED",
+   "source_docs": [
+    "DOC-039"
+   ],
+   "observed_ts": 1796743800,
+   "provenance": "document.author",
+   "kind": "fact",
+   "source": "person:henry.osei",
+   "target": "doc:DOC-039",
+   "key": "AUTHORED"
+  },
+  {
+   "rel": "AUTHORED",
+   "source_docs": [
+    "DOC-107"
+   ],
+   "observed_ts": 1796742180,
+   "provenance": "document.author",
+   "kind": "fact",
+   "source": "person:henry.osei",
+   "target": "doc:DOC-107",
+   "key": "AUTHORED"
+  },
+  {
+   "rel": "AUTHORED",
+   "source_docs": [
+    "DOC-108"
+   ],
+   "observed_ts": 1797503160,
+   "provenance": "document.author",
+   "kind": "fact",
+   "source": "person:henry.osei",
+   "target": "doc:DOC-108",
+   "key": "AUTHORED"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-034"
+   ],
+   "observed_ts": 1796739600,
+   "provenance": "document.incident_id",
+   "kind": "fact",
+   "source": "doc:DOC-034",
+   "target": "incident:INC-002",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-034"
+   ],
+   "observed_ts": 1796739600,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-034",
+   "target": "ent:api-gateway",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-034"
+   ],
+   "observed_ts": 1796739600,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-034",
+   "target": "ent:waf",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "AUTHORED",
+   "source_docs": [
+    "DOC-034"
+   ],
+   "observed_ts": 1796739600,
+   "provenance": "document.author",
+   "kind": "fact",
+   "source": "person:gw-analytics",
+   "target": "doc:DOC-034",
+   "key": "AUTHORED"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-035"
+   ],
+   "observed_ts": 1796739480,
+   "provenance": "document.incident_id",
+   "kind": "fact",
+   "source": "doc:DOC-035",
+   "target": "incident:INC-002",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-035"
+   ],
+   "observed_ts": 1796739480,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-035",
+   "target": "ent:api-gateway",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-035"
+   ],
+   "observed_ts": 1796739480,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-035",
+   "target": "ent:AUTH_SIG_INVALID",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-035"
+   ],
+   "observed_ts": 1796739480,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-035",
+   "target": "ent:k-2026-12",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-035"
+   ],
+   "observed_ts": 1796739480,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-035",
+   "target": "ent:jwks",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-036"
+   ],
+   "observed_ts": 1796739900,
+   "provenance": "document.incident_id",
+   "kind": "fact",
+   "source": "doc:DOC-036",
+   "target": "incident:INC-002",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-036"
+   ],
+   "observed_ts": 1796739900,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-036",
+   "target": "ent:api-gateway",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-036"
+   ],
+   "observed_ts": 1796739900,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-036",
+   "target": "ent:auth-service",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-037"
+   ],
+   "observed_ts": 1796740320,
+   "provenance": "document.incident_id",
+   "kind": "fact",
+   "source": "doc:DOC-037",
+   "target": "incident:INC-002",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-037"
+   ],
+   "observed_ts": 1796740320,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-037",
+   "target": "ent:api-gateway",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-037"
+   ],
+   "observed_ts": 1796740320,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-037",
+   "target": "ent:jwks",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-037"
+   ],
+   "observed_ts": 1796740320,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-037",
+   "target": "ent:k-2026-12",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "PROPOSES",
+   "source_docs": [
+    "DOC-037"
+   ],
+   "observed_ts": 1796740320,
+   "provenance": "event.hypothesis_stated",
+   "kind": "fact",
+   "source": "doc:DOC-037",
+   "target": "hyp:stale JWKS cache after key rotation",
+   "key": "PROPOSES"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-038"
+   ],
+   "observed_ts": 1796740800,
+   "provenance": "document.incident_id",
+   "kind": "fact",
+   "source": "doc:DOC-038",
+   "target": "incident:INC-002",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-038"
+   ],
+   "observed_ts": 1796740800,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-038",
+   "target": "ent:api-gateway",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-039"
+   ],
+   "observed_ts": 1796743800,
+   "provenance": "document.incident_id",
+   "kind": "fact",
+   "source": "doc:DOC-039",
+   "target": "incident:INC-002",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-039"
+   ],
+   "observed_ts": 1796743800,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-039",
+   "target": "ent:api-gateway",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-039"
+   ],
+   "observed_ts": 1796743800,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-039",
+   "target": "ent:waf",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "SUPERSEDES",
+   "source_docs": [
+    "DOC-039"
+   ],
+   "observed_ts": 1796743800,
+   "provenance": "document.supersedes",
+   "kind": "fact",
+   "source": "doc:DOC-039",
+   "target": "doc:DOC-033",
+   "key": "SUPERSEDES"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-040"
+   ],
+   "observed_ts": 1796738400,
+   "provenance": "document.incident_id",
+   "kind": "fact",
+   "source": "doc:DOC-040",
+   "target": "incident:INC-002",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-040"
+   ],
+   "observed_ts": 1796738400,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-040",
+   "target": "ent:orders-db",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-040"
+   ],
+   "observed_ts": 1796738400,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-040",
+   "target": "ent:ERR_DB_017",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "AUTHORED",
+   "source_docs": [
+    "DOC-040"
+   ],
+   "observed_ts": 1796738400,
+   "provenance": "document.author",
+   "kind": "fact",
+   "source": "person:dba-cron",
+   "target": "doc:DOC-040",
+   "key": "AUTHORED"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-041"
+   ],
+   "observed_ts": 1796810400,
+   "provenance": "document.incident_id",
+   "kind": "fact",
+   "source": "doc:DOC-041",
+   "target": "incident:INC-002",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-041"
+   ],
+   "observed_ts": 1796810400,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-041",
+   "target": "ent:auth-service",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-041"
+   ],
+   "observed_ts": 1796810400,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-041",
+   "target": "ent:api-gateway",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-041"
+   ],
+   "observed_ts": 1796810400,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-041",
+   "target": "ent:jwks",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-041"
+   ],
+   "observed_ts": 1796810400,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-041",
+   "target": "ent:k-2026-12",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-050"
+   ],
+   "observed_ts": 1797494400,
+   "provenance": "document.incident_id",
+   "kind": "fact",
+   "source": "doc:DOC-050",
+   "target": "incident:INC-003",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-050"
+   ],
+   "observed_ts": 1797494400,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-050",
+   "target": "ent:inventory-service",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-050"
+   ],
+   "observed_ts": 1797494400,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-050",
+   "target": "ent:inventory.async_reserve",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "AUTHORED",
+   "source_docs": [
+    "DOC-050"
+   ],
+   "observed_ts": 1797494400,
+   "provenance": "document.author",
+   "kind": "fact",
+   "source": "person:frank.ito",
+   "target": "doc:DOC-050",
+   "key": "AUTHORED"
+  },
+  {
+   "rel": "AUTHORED",
+   "source_docs": [
+    "DOC-055"
+   ],
+   "observed_ts": 1797502800,
+   "provenance": "document.author",
+   "kind": "fact",
+   "source": "person:frank.ito",
+   "target": "doc:DOC-055",
+   "key": "AUTHORED"
+  },
+  {
+   "rel": "AUTHORED",
+   "source_docs": [
+    "DOC-056"
+   ],
+   "observed_ts": 1797595200,
+   "provenance": "document.author",
+   "kind": "fact",
+   "source": "person:frank.ito",
+   "target": "doc:DOC-056",
+   "key": "AUTHORED"
+  },
+  {
+   "rel": "AUTHORED",
+   "source_docs": [
+    "DOC-103"
+   ],
+   "observed_ts": 1797336180,
+   "provenance": "document.author",
+   "kind": "fact",
+   "source": "person:frank.ito",
+   "target": "doc:DOC-103",
+   "key": "AUTHORED"
+  },
+  {
+   "rel": "AUTHORED",
+   "source_docs": [
+    "DOC-109"
+   ],
+   "observed_ts": 1797324120,
+   "provenance": "document.author",
+   "kind": "fact",
+   "source": "person:frank.ito",
+   "target": "doc:DOC-109",
+   "key": "AUTHORED"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-051"
+   ],
+   "observed_ts": 1797500400,
+   "provenance": "document.incident_id",
+   "kind": "fact",
+   "source": "doc:DOC-051",
+   "target": "incident:INC-003",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-051"
+   ],
+   "observed_ts": 1797500400,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-051",
+   "target": "ent:inventory-service",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-051"
+   ],
+   "observed_ts": 1797500400,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-051",
+   "target": "ent:SKU-88213",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "AUTHORED",
+   "source_docs": [
+    "DOC-051"
+   ],
+   "observed_ts": 1797500400,
+   "provenance": "document.author",
+   "kind": "fact",
+   "source": "person:grace.liu",
+   "target": "doc:DOC-051",
+   "key": "AUTHORED"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-052"
+   ],
+   "observed_ts": 1797500700,
+   "provenance": "document.incident_id",
+   "kind": "fact",
+   "source": "doc:DOC-052",
+   "target": "incident:INC-003",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-052"
+   ],
+   "observed_ts": 1797500700,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-052",
+   "target": "ent:inventory-service",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-052"
+   ],
+   "observed_ts": 1797500700,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-052",
+   "target": "ent:inventory-db-replica",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "PROPOSES",
+   "source_docs": [
+    "DOC-052"
+   ],
+   "observed_ts": 1797500700,
+   "provenance": "event.hypothesis_stated",
+   "kind": "fact",
+   "source": "doc:DOC-052",
+   "target": "hyp:replica lag",
+   "key": "PROPOSES"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-053"
+   ],
+   "observed_ts": 1797501000,
+   "provenance": "document.incident_id",
+   "kind": "fact",
+   "source": "doc:DOC-053",
+   "target": "incident:INC-003",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-053"
+   ],
+   "observed_ts": 1797501000,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-053",
+   "target": "ent:inventory-db-replica",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-054"
+   ],
+   "observed_ts": 1797501900,
+   "provenance": "document.incident_id",
+   "kind": "fact",
+   "source": "doc:DOC-054",
+   "target": "incident:INC-003",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-054"
+   ],
+   "observed_ts": 1797501900,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-054",
+   "target": "ent:inventory-service",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-054"
+   ],
+   "observed_ts": 1797501900,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-054",
+   "target": "ent:ERR_INV_409",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-054"
+   ],
+   "observed_ts": 1797501900,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-054",
+   "target": "ent:inventory.async_reserve",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-054"
+   ],
+   "observed_ts": 1797501900,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-054",
+   "target": "ent:SKU-88213",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-055"
+   ],
+   "observed_ts": 1797502800,
+   "provenance": "document.incident_id",
+   "kind": "fact",
+   "source": "doc:DOC-055",
+   "target": "incident:INC-003",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-055"
+   ],
+   "observed_ts": 1797502800,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-055",
+   "target": "ent:inventory-service",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-055"
+   ],
+   "observed_ts": 1797502800,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-055",
+   "target": "ent:inventory.async_reserve",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-056"
+   ],
+   "observed_ts": 1797595200,
+   "provenance": "document.incident_id",
+   "kind": "fact",
+   "source": "doc:DOC-056",
+   "target": "incident:INC-003",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-056"
+   ],
+   "observed_ts": 1797595200,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-056",
+   "target": "ent:inventory-service",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-056"
+   ],
+   "observed_ts": 1797595200,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-056",
+   "target": "ent:inventory.async_reserve",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-056"
+   ],
+   "observed_ts": 1797595200,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-056",
+   "target": "ent:ERR_INV_409",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-060"
+   ],
+   "observed_ts": 1797330660,
+   "provenance": "document.incident_id",
+   "kind": "fact",
+   "source": "doc:DOC-060",
+   "target": "incident:INC-001",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-060"
+   ],
+   "observed_ts": 1797330660,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-060",
+   "target": "ent:checkout-service",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "AUTHORED",
+   "source_docs": [
+    "DOC-060"
+   ],
+   "observed_ts": 1797330660,
+   "provenance": "document.author",
+   "kind": "fact",
+   "source": "person:mallory.bot",
+   "target": "doc:DOC-060",
+   "key": "AUTHORED"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-100"
+   ],
+   "observed_ts": 1797326760,
+   "provenance": "document.incident_id",
+   "kind": "fact",
+   "source": "doc:DOC-100",
+   "target": "incident:INC-001",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-100"
+   ],
+   "observed_ts": 1797326760,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-100",
+   "target": "ent:inventory-service",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-101"
+   ],
+   "observed_ts": 1796722440,
+   "provenance": "document.incident_id",
+   "kind": "fact",
+   "source": "doc:DOC-101",
+   "target": "incident:INC-002",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-101"
+   ],
+   "observed_ts": 1796722440,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-101",
+   "target": "ent:inventory-service",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-102"
+   ],
+   "observed_ts": 1797500520,
+   "provenance": "document.incident_id",
+   "kind": "fact",
+   "source": "doc:DOC-102",
+   "target": "incident:INC-003",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-102"
+   ],
+   "observed_ts": 1797500520,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-102",
+   "target": "ent:auth-service",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-103"
+   ],
+   "observed_ts": 1797336180,
+   "provenance": "document.incident_id",
+   "kind": "fact",
+   "source": "doc:DOC-103",
+   "target": "incident:INC-001",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-103"
+   ],
+   "observed_ts": 1797336180,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-103",
+   "target": "ent:auth-service",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-104"
+   ],
+   "observed_ts": 1796743020,
+   "provenance": "document.incident_id",
+   "kind": "fact",
+   "source": "doc:DOC-104",
+   "target": "incident:INC-002",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-104"
+   ],
+   "observed_ts": 1796743020,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-104",
+   "target": "ent:search-service",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-105"
+   ],
+   "observed_ts": 1797502620,
+   "provenance": "document.incident_id",
+   "kind": "fact",
+   "source": "doc:DOC-105",
+   "target": "incident:INC-003",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-105"
+   ],
+   "observed_ts": 1797502620,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-105",
+   "target": "ent:search-service",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-106"
+   ],
+   "observed_ts": 1797331320,
+   "provenance": "document.incident_id",
+   "kind": "fact",
+   "source": "doc:DOC-106",
+   "target": "incident:INC-001",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-106"
+   ],
+   "observed_ts": 1797331320,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-106",
+   "target": "ent:inventory-service",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-107"
+   ],
+   "observed_ts": 1796742180,
+   "provenance": "document.incident_id",
+   "kind": "fact",
+   "source": "doc:DOC-107",
+   "target": "incident:INC-002",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-107"
+   ],
+   "observed_ts": 1796742180,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-107",
+   "target": "ent:recommendation-service",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-108"
+   ],
+   "observed_ts": 1797503160,
+   "provenance": "document.incident_id",
+   "kind": "fact",
+   "source": "doc:DOC-108",
+   "target": "incident:INC-003",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-108"
+   ],
+   "observed_ts": 1797503160,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-108",
+   "target": "ent:inventory-service",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-109"
+   ],
+   "observed_ts": 1797324120,
+   "provenance": "document.incident_id",
+   "kind": "fact",
+   "source": "doc:DOC-109",
+   "target": "incident:INC-001",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-109"
+   ],
+   "observed_ts": 1797324120,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-109",
+   "target": "ent:api-gateway",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-110"
+   ],
+   "observed_ts": 1796721060,
+   "provenance": "document.incident_id",
+   "kind": "fact",
+   "source": "doc:DOC-110",
+   "target": "incident:INC-002",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-110"
+   ],
+   "observed_ts": 1796721060,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-110",
+   "target": "ent:recommendation-service",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-111"
+   ],
+   "observed_ts": 1797521640,
+   "provenance": "document.incident_id",
+   "kind": "fact",
+   "source": "doc:DOC-111",
+   "target": "incident:INC-003",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-111"
+   ],
+   "observed_ts": 1797521640,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-111",
+   "target": "ent:notification-service",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-112"
+   ],
+   "observed_ts": 1797339780,
+   "provenance": "document.incident_id",
+   "kind": "fact",
+   "source": "doc:DOC-112",
+   "target": "incident:INC-001",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-112"
+   ],
+   "observed_ts": 1797339780,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-112",
+   "target": "ent:inventory-service",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-113"
+   ],
+   "observed_ts": 1796744040,
+   "provenance": "document.incident_id",
+   "kind": "fact",
+   "source": "doc:DOC-113",
+   "target": "incident:INC-002",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-113"
+   ],
+   "observed_ts": 1796744040,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-113",
+   "target": "ent:inventory-service",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "AUTHORED",
+   "source_docs": [
+    "DOC-113"
+   ],
+   "observed_ts": 1796744040,
+   "provenance": "document.author",
+   "kind": "fact",
+   "source": "person:sam.patel",
+   "target": "doc:DOC-113",
+   "key": "AUTHORED"
+  },
+  {
+   "rel": "AUTHORED",
+   "source_docs": [
+    "DOC-116"
+   ],
+   "observed_ts": 1796722440,
+   "provenance": "document.author",
+   "kind": "fact",
+   "source": "person:sam.patel",
+   "target": "doc:DOC-116",
+   "key": "AUTHORED"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-114"
+   ],
+   "observed_ts": 1797504120,
+   "provenance": "document.incident_id",
+   "kind": "fact",
+   "source": "doc:DOC-114",
+   "target": "incident:INC-003",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-114"
+   ],
+   "observed_ts": 1797504120,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-114",
+   "target": "ent:search-service",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-115"
+   ],
+   "observed_ts": 1797323160,
+   "provenance": "document.incident_id",
+   "kind": "fact",
+   "source": "doc:DOC-115",
+   "target": "incident:INC-001",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-115"
+   ],
+   "observed_ts": 1797323160,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-115",
+   "target": "ent:auth-service",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-116"
+   ],
+   "observed_ts": 1796722440,
+   "provenance": "document.incident_id",
+   "kind": "fact",
+   "source": "doc:DOC-116",
+   "target": "incident:INC-002",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-116"
+   ],
+   "observed_ts": 1796722440,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-116",
+   "target": "ent:api-gateway",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-117"
+   ],
+   "observed_ts": 1797501180,
+   "provenance": "document.incident_id",
+   "kind": "fact",
+   "source": "doc:DOC-117",
+   "target": "incident:INC-003",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-117"
+   ],
+   "observed_ts": 1797501180,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-117",
+   "target": "ent:api-gateway",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-119"
+   ],
+   "observed_ts": 1796718840,
+   "provenance": "document.incident_id",
+   "kind": "fact",
+   "source": "doc:DOC-119",
+   "target": "incident:INC-002",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-119"
+   ],
+   "observed_ts": 1796718840,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-119",
+   "target": "ent:search-service",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-120"
+   ],
+   "observed_ts": 1797514440,
+   "provenance": "document.incident_id",
+   "kind": "fact",
+   "source": "doc:DOC-120",
+   "target": "incident:INC-003",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-120"
+   ],
+   "observed_ts": 1797514440,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-120",
+   "target": "ent:recommendation-service",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-121"
+   ],
+   "observed_ts": 1797325860,
+   "provenance": "document.incident_id",
+   "kind": "fact",
+   "source": "doc:DOC-121",
+   "target": "incident:INC-001",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "MENTIONS",
+   "source_docs": [
+    "DOC-121"
+   ],
+   "observed_ts": 1797325860,
+   "provenance": "document.entities",
+   "kind": "fact",
+   "source": "doc:DOC-121",
+   "target": "ent:inventory-service",
+   "key": "MENTIONS"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-010"
+   ],
+   "observed_ts": 1797324000,
+   "provenance": "event.source",
+   "kind": "fact",
+   "source": "evt:EVT-001",
+   "target": "doc:DOC-010",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "AFFECTS",
+   "source_docs": [
+    "DOC-010"
+   ],
+   "observed_ts": 1797324000,
+   "provenance": "event.entity",
+   "kind": "fact",
+   "source": "evt:EVT-001",
+   "target": "ent:checkout-service",
+   "key": "AFFECTS"
+  },
+  {
+   "rel": "MODIFIES",
+   "source_docs": [
+    "DOC-010"
+   ],
+   "observed_ts": 1797324000,
+   "provenance": "event.attributes.property",
+   "kind": "fact",
+   "source": "evt:EVT-001",
+   "target": "ent:db.pool.max_size",
+   "key": "MODIFIES"
+  },
+  {
+   "rel": "PRECEDED",
+   "source_docs": [
+    "DOC-010",
+    "DOC-011"
+   ],
+   "observed_ts": 1797331080,
+   "provenance": "event_time order",
+   "kind": "fact",
+   "source": "evt:EVT-001",
+   "target": "evt:EVT-002",
+   "key": "PRECEDED"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-011"
+   ],
+   "observed_ts": 1797331080,
+   "provenance": "event.source",
+   "kind": "fact",
+   "source": "evt:EVT-002",
+   "target": "doc:DOC-011",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "AFFECTS",
+   "source_docs": [
+    "DOC-011"
+   ],
+   "observed_ts": 1797331080,
+   "provenance": "event.entity",
+   "kind": "fact",
+   "source": "evt:EVT-002",
+   "target": "ent:checkout-service",
+   "key": "AFFECTS"
+  },
+  {
+   "rel": "MODIFIES",
+   "source_docs": [
+    "DOC-011"
+   ],
+   "observed_ts": 1797331080,
+   "provenance": "event.attributes.property",
+   "kind": "fact",
+   "source": "evt:EVT-002",
+   "target": "ent:db.pool.max_size",
+   "key": "MODIFIES"
+  },
+  {
+   "rel": "PRECEDED",
+   "source_docs": [
+    "DOC-011",
+    "DOC-012"
+   ],
+   "observed_ts": 1797331080,
+   "provenance": "event_time order",
+   "kind": "fact",
+   "source": "evt:EVT-002",
+   "target": "evt:EVT-003",
+   "key": "PRECEDED"
+  },
+  {
+   "rel": "POSSIBLY_CAUSED",
+   "source_docs": [
+    "DOC-011",
+    "DOC-013"
+   ],
+   "observed_ts": 1797331080,
+   "provenance": "rule: change on same entity within 3h before alert/error",
+   "kind": "inference",
+   "source": "evt:EVT-002",
+   "target": "evt:EVT-005",
+   "key": "POSSIBLY_CAUSED"
+  },
+  {
+   "rel": "POSSIBLY_CAUSED",
+   "source_docs": [
+    "DOC-011",
+    "DOC-014"
+   ],
+   "observed_ts": 1797331080,
+   "provenance": "rule: change on same entity within 3h before alert/error",
+   "kind": "inference",
+   "source": "evt:EVT-002",
+   "target": "evt:EVT-006",
+   "key": "POSSIBLY_CAUSED"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-012"
+   ],
+   "observed_ts": 1797328800,
+   "provenance": "event.source",
+   "kind": "fact",
+   "source": "evt:EVT-003",
+   "target": "doc:DOC-012",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "AFFECTS",
+   "source_docs": [
+    "DOC-012"
+   ],
+   "observed_ts": 1797328800,
+   "provenance": "event.entity",
+   "kind": "fact",
+   "source": "evt:EVT-003",
+   "target": "ent:checkout-service",
+   "key": "AFFECTS"
+  },
+  {
+   "rel": "PRECEDED",
+   "source_docs": [
+    "DOC-012",
+    "DOC-019"
+   ],
+   "observed_ts": 1797330900,
+   "provenance": "event_time order",
+   "kind": "fact",
+   "source": "evt:EVT-003",
+   "target": "evt:EVT-004",
+   "key": "PRECEDED"
+  },
+  {
+   "rel": "POSSIBLY_CAUSED",
+   "source_docs": [
+    "DOC-012",
+    "DOC-013"
+   ],
+   "observed_ts": 1797329520,
+   "provenance": "rule: change on same entity within 3h before alert/error",
+   "kind": "inference",
+   "source": "evt:EVT-003",
+   "target": "evt:EVT-005",
+   "key": "POSSIBLY_CAUSED"
+  },
+  {
+   "rel": "POSSIBLY_CAUSED",
+   "source_docs": [
+    "DOC-012",
+    "DOC-014"
+   ],
+   "observed_ts": 1797329880,
+   "provenance": "rule: change on same entity within 3h before alert/error",
+   "kind": "inference",
+   "source": "evt:EVT-003",
+   "target": "evt:EVT-006",
+   "key": "POSSIBLY_CAUSED"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-019"
+   ],
+   "observed_ts": 1797330900,
+   "provenance": "event.source",
+   "kind": "fact",
+   "source": "evt:EVT-004",
+   "target": "doc:DOC-019",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "AFFECTS",
+   "source_docs": [
+    "DOC-019"
+   ],
+   "observed_ts": 1797330900,
+   "provenance": "event.entity",
+   "kind": "fact",
+   "source": "evt:EVT-004",
+   "target": "ent:orders-db",
+   "key": "AFFECTS"
+  },
+  {
+   "rel": "PRECEDED",
+   "source_docs": [
+    "DOC-019",
+    "DOC-013"
+   ],
+   "observed_ts": 1797330900,
+   "provenance": "event_time order",
+   "kind": "fact",
+   "source": "evt:EVT-004",
+   "target": "evt:EVT-005",
+   "key": "PRECEDED"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-013"
+   ],
+   "observed_ts": 1797329520,
+   "provenance": "event.source",
+   "kind": "fact",
+   "source": "evt:EVT-005",
+   "target": "doc:DOC-013",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "AFFECTS",
+   "source_docs": [
+    "DOC-013"
+   ],
+   "observed_ts": 1797329520,
+   "provenance": "event.entity",
+   "kind": "fact",
+   "source": "evt:EVT-005",
+   "target": "ent:checkout-service",
+   "key": "AFFECTS"
+  },
+  {
+   "rel": "PRECEDED",
+   "source_docs": [
+    "DOC-013",
+    "DOC-014"
+   ],
+   "observed_ts": 1797329880,
+   "provenance": "event_time order",
+   "kind": "fact",
+   "source": "evt:EVT-005",
+   "target": "evt:EVT-006",
+   "key": "PRECEDED"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-014"
+   ],
+   "observed_ts": 1797329880,
+   "provenance": "event.source",
+   "kind": "fact",
+   "source": "evt:EVT-006",
+   "target": "doc:DOC-014",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "AFFECTS",
+   "source_docs": [
+    "DOC-014"
+   ],
+   "observed_ts": 1797329880,
+   "provenance": "event.entity",
+   "kind": "fact",
+   "source": "evt:EVT-006",
+   "target": "ent:checkout-service",
+   "key": "AFFECTS"
+  },
+  {
+   "rel": "PRECEDED",
+   "source_docs": [
+    "DOC-014",
+    "DOC-015"
+   ],
+   "observed_ts": 1797330000,
+   "provenance": "event_time order",
+   "kind": "fact",
+   "source": "evt:EVT-006",
+   "target": "evt:EVT-007",
+   "key": "PRECEDED"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-015"
+   ],
+   "observed_ts": 1797330000,
+   "provenance": "event.source",
+   "kind": "fact",
+   "source": "evt:EVT-007",
+   "target": "doc:DOC-015",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "AFFECTS",
+   "source_docs": [
+    "DOC-015"
+   ],
+   "observed_ts": 1797330000,
+   "provenance": "event.entity",
+   "kind": "fact",
+   "source": "evt:EVT-007",
+   "target": "ent:checkout-service",
+   "key": "AFFECTS"
+  },
+  {
+   "rel": "PRECEDED",
+   "source_docs": [
+    "DOC-015",
+    "DOC-016"
+   ],
+   "observed_ts": 1797330300,
+   "provenance": "event_time order",
+   "kind": "fact",
+   "source": "evt:EVT-007",
+   "target": "evt:EVT-008",
+   "key": "PRECEDED"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-016"
+   ],
+   "observed_ts": 1797330300,
+   "provenance": "event.source",
+   "kind": "fact",
+   "source": "evt:EVT-008",
+   "target": "doc:DOC-016",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "AFFECTS",
+   "source_docs": [
+    "DOC-016"
+   ],
+   "observed_ts": 1797330300,
+   "provenance": "event.entity",
+   "kind": "fact",
+   "source": "evt:EVT-008",
+   "target": "ent:payflow-gateway",
+   "key": "AFFECTS"
+  },
+  {
+   "rel": "PRECEDED",
+   "source_docs": [
+    "DOC-016",
+    "DOC-017"
+   ],
+   "observed_ts": 1797330480,
+   "provenance": "event_time order",
+   "kind": "fact",
+   "source": "evt:EVT-008",
+   "target": "evt:EVT-009",
+   "key": "PRECEDED"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-017"
+   ],
+   "observed_ts": 1797330480,
+   "provenance": "event.source",
+   "kind": "fact",
+   "source": "evt:EVT-009",
+   "target": "doc:DOC-017",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "AFFECTS",
+   "source_docs": [
+    "DOC-017"
+   ],
+   "observed_ts": 1797330480,
+   "provenance": "event.entity",
+   "kind": "fact",
+   "source": "evt:EVT-009",
+   "target": "ent:checkout-service",
+   "key": "AFFECTS"
+  },
+  {
+   "rel": "PRECEDED",
+   "source_docs": [
+    "DOC-017",
+    "DOC-018"
+   ],
+   "observed_ts": 1797330900,
+   "provenance": "event_time order",
+   "kind": "fact",
+   "source": "evt:EVT-009",
+   "target": "evt:EVT-010",
+   "key": "PRECEDED"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-018"
+   ],
+   "observed_ts": 1797330900,
+   "provenance": "event.source",
+   "kind": "fact",
+   "source": "evt:EVT-010",
+   "target": "doc:DOC-018",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "AFFECTS",
+   "source_docs": [
+    "DOC-018"
+   ],
+   "observed_ts": 1797330900,
+   "provenance": "event.entity",
+   "kind": "fact",
+   "source": "evt:EVT-010",
+   "target": "ent:payflow-gateway",
+   "key": "AFFECTS"
+  },
+  {
+   "rel": "PRECEDED",
+   "source_docs": [
+    "DOC-018",
+    "DOC-020"
+   ],
+   "observed_ts": 1797331200,
+   "provenance": "event_time order",
+   "kind": "fact",
+   "source": "evt:EVT-010",
+   "target": "evt:EVT-011",
+   "key": "PRECEDED"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-020"
+   ],
+   "observed_ts": 1797331200,
+   "provenance": "event.source",
+   "kind": "fact",
+   "source": "evt:EVT-011",
+   "target": "doc:DOC-020",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "AFFECTS",
+   "source_docs": [
+    "DOC-020"
+   ],
+   "observed_ts": 1797331200,
+   "provenance": "event.entity",
+   "kind": "fact",
+   "source": "evt:EVT-011",
+   "target": "ent:checkout-service",
+   "key": "AFFECTS"
+  },
+  {
+   "rel": "PRECEDED",
+   "source_docs": [
+    "DOC-020",
+    "DOC-021"
+   ],
+   "observed_ts": 1797331500,
+   "provenance": "event_time order",
+   "kind": "fact",
+   "source": "evt:EVT-011",
+   "target": "evt:EVT-012",
+   "key": "PRECEDED"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-021"
+   ],
+   "observed_ts": 1797331500,
+   "provenance": "event.source",
+   "kind": "fact",
+   "source": "evt:EVT-012",
+   "target": "doc:DOC-021",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "AFFECTS",
+   "source_docs": [
+    "DOC-021"
+   ],
+   "observed_ts": 1797331500,
+   "provenance": "event.entity",
+   "kind": "fact",
+   "source": "evt:EVT-012",
+   "target": "ent:checkout-service",
+   "key": "AFFECTS"
+  },
+  {
+   "rel": "MODIFIES",
+   "source_docs": [
+    "DOC-021"
+   ],
+   "observed_ts": 1797331500,
+   "provenance": "event.attributes.property",
+   "kind": "fact",
+   "source": "evt:EVT-012",
+   "target": "ent:db.pool.max_size",
+   "key": "MODIFIES"
+  },
+  {
+   "rel": "PRECEDED",
+   "source_docs": [
+    "DOC-021",
+    "DOC-022"
+   ],
+   "observed_ts": 1797331800,
+   "provenance": "event_time order",
+   "kind": "fact",
+   "source": "evt:EVT-012",
+   "target": "evt:EVT-013",
+   "key": "PRECEDED"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-022"
+   ],
+   "observed_ts": 1797331800,
+   "provenance": "event.source",
+   "kind": "fact",
+   "source": "evt:EVT-013",
+   "target": "doc:DOC-022",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "AFFECTS",
+   "source_docs": [
+    "DOC-022"
+   ],
+   "observed_ts": 1797331800,
+   "provenance": "event.entity",
+   "kind": "fact",
+   "source": "evt:EVT-013",
+   "target": "ent:checkout-service",
+   "key": "AFFECTS"
+  },
+  {
+   "rel": "PRECEDED",
+   "source_docs": [
+    "DOC-022",
+    "DOC-023"
+   ],
+   "observed_ts": 1797334200,
+   "provenance": "event_time order",
+   "kind": "fact",
+   "source": "evt:EVT-013",
+   "target": "evt:EVT-014",
+   "key": "PRECEDED"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-023"
+   ],
+   "observed_ts": 1797334200,
+   "provenance": "event.source",
+   "kind": "fact",
+   "source": "evt:EVT-014",
+   "target": "doc:DOC-023",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "AFFECTS",
+   "source_docs": [
+    "DOC-023"
+   ],
+   "observed_ts": 1797334200,
+   "provenance": "event.entity",
+   "kind": "fact",
+   "source": "evt:EVT-014",
+   "target": "ent:payflow-gateway",
+   "key": "AFFECTS"
+  },
+  {
+   "rel": "PRECEDED",
+   "source_docs": [
+    "DOC-023",
+    "DOC-024"
+   ],
+   "observed_ts": 1797411600,
+   "provenance": "event_time order",
+   "kind": "fact",
+   "source": "evt:EVT-014",
+   "target": "evt:EVT-015",
+   "key": "PRECEDED"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-024"
+   ],
+   "observed_ts": 1797411600,
+   "provenance": "event.source",
+   "kind": "fact",
+   "source": "evt:EVT-015",
+   "target": "doc:DOC-024",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "AFFECTS",
+   "source_docs": [
+    "DOC-024"
+   ],
+   "observed_ts": 1797411600,
+   "provenance": "event.entity",
+   "kind": "fact",
+   "source": "evt:EVT-015",
+   "target": "ent:checkout-service",
+   "key": "AFFECTS"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-030"
+   ],
+   "observed_ts": 1796736600,
+   "provenance": "event.source",
+   "kind": "fact",
+   "source": "evt:EVT-101",
+   "target": "doc:DOC-030",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "AFFECTS",
+   "source_docs": [
+    "DOC-030"
+   ],
+   "observed_ts": 1796736600,
+   "provenance": "event.entity",
+   "kind": "fact",
+   "source": "evt:EVT-101",
+   "target": "ent:auth-service",
+   "key": "AFFECTS"
+  },
+  {
+   "rel": "PRECEDED",
+   "source_docs": [
+    "DOC-030",
+    "DOC-031"
+   ],
+   "observed_ts": 1796738400,
+   "provenance": "event_time order",
+   "kind": "fact",
+   "source": "evt:EVT-101",
+   "target": "evt:EVT-102",
+   "key": "PRECEDED"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-031"
+   ],
+   "observed_ts": 1796738400,
+   "provenance": "event.source",
+   "kind": "fact",
+   "source": "evt:EVT-102",
+   "target": "doc:DOC-031",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "AFFECTS",
+   "source_docs": [
+    "DOC-031"
+   ],
+   "observed_ts": 1796738400,
+   "provenance": "event.entity",
+   "kind": "fact",
+   "source": "evt:EVT-102",
+   "target": "ent:auth-service",
+   "key": "AFFECTS"
+  },
+  {
+   "rel": "MODIFIES",
+   "source_docs": [
+    "DOC-031"
+   ],
+   "observed_ts": 1796738400,
+   "provenance": "event.attributes.property",
+   "kind": "fact",
+   "source": "evt:EVT-102",
+   "target": "ent:jwt.signing_kid",
+   "key": "MODIFIES"
+  },
+  {
+   "rel": "PRECEDED",
+   "source_docs": [
+    "DOC-031",
+    "DOC-040"
+   ],
+   "observed_ts": 1796738400,
+   "provenance": "event_time order",
+   "kind": "fact",
+   "source": "evt:EVT-102",
+   "target": "evt:EVT-103",
+   "key": "PRECEDED"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-040"
+   ],
+   "observed_ts": 1796738400,
+   "provenance": "event.source",
+   "kind": "fact",
+   "source": "evt:EVT-103",
+   "target": "doc:DOC-040",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "AFFECTS",
+   "source_docs": [
+    "DOC-040"
+   ],
+   "observed_ts": 1796738400,
+   "provenance": "event.entity",
+   "kind": "fact",
+   "source": "evt:EVT-103",
+   "target": "ent:orders-db",
+   "key": "AFFECTS"
+  },
+  {
+   "rel": "PRECEDED",
+   "source_docs": [
+    "DOC-040",
+    "DOC-032"
+   ],
+   "observed_ts": 1796738760,
+   "provenance": "event_time order",
+   "kind": "fact",
+   "source": "evt:EVT-103",
+   "target": "evt:EVT-104",
+   "key": "PRECEDED"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-032"
+   ],
+   "observed_ts": 1796738760,
+   "provenance": "event.source",
+   "kind": "fact",
+   "source": "evt:EVT-104",
+   "target": "doc:DOC-032",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "AFFECTS",
+   "source_docs": [
+    "DOC-032"
+   ],
+   "observed_ts": 1796738760,
+   "provenance": "event.entity",
+   "kind": "fact",
+   "source": "evt:EVT-104",
+   "target": "ent:api-gateway",
+   "key": "AFFECTS"
+  },
+  {
+   "rel": "PRECEDED",
+   "source_docs": [
+    "DOC-032",
+    "DOC-033"
+   ],
+   "observed_ts": 1796739000,
+   "provenance": "event_time order",
+   "kind": "fact",
+   "source": "evt:EVT-104",
+   "target": "evt:EVT-105",
+   "key": "PRECEDED"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-033"
+   ],
+   "observed_ts": 1796739000,
+   "provenance": "event.source",
+   "kind": "fact",
+   "source": "evt:EVT-105",
+   "target": "doc:DOC-033",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "AFFECTS",
+   "source_docs": [
+    "DOC-033"
+   ],
+   "observed_ts": 1796739000,
+   "provenance": "event.entity",
+   "kind": "fact",
+   "source": "evt:EVT-105",
+   "target": "ent:api-gateway",
+   "key": "AFFECTS"
+  },
+  {
+   "rel": "PRECEDED",
+   "source_docs": [
+    "DOC-033",
+    "DOC-034"
+   ],
+   "observed_ts": 1796739600,
+   "provenance": "event_time order",
+   "kind": "fact",
+   "source": "evt:EVT-105",
+   "target": "evt:EVT-106",
+   "key": "PRECEDED"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-034"
+   ],
+   "observed_ts": 1796739600,
+   "provenance": "event.source",
+   "kind": "fact",
+   "source": "evt:EVT-106",
+   "target": "doc:DOC-034",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "AFFECTS",
+   "source_docs": [
+    "DOC-034"
+   ],
+   "observed_ts": 1796739600,
+   "provenance": "event.entity",
+   "kind": "fact",
+   "source": "evt:EVT-106",
+   "target": "ent:api-gateway",
+   "key": "AFFECTS"
+  },
+  {
+   "rel": "PRECEDED",
+   "source_docs": [
+    "DOC-034",
+    "DOC-035"
+   ],
+   "observed_ts": 1796739600,
+   "provenance": "event_time order",
+   "kind": "fact",
+   "source": "evt:EVT-106",
+   "target": "evt:EVT-107",
+   "key": "PRECEDED"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-035"
+   ],
+   "observed_ts": 1796739480,
+   "provenance": "event.source",
+   "kind": "fact",
+   "source": "evt:EVT-107",
+   "target": "doc:DOC-035",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "AFFECTS",
+   "source_docs": [
+    "DOC-035"
+   ],
+   "observed_ts": 1796739480,
+   "provenance": "event.entity",
+   "kind": "fact",
+   "source": "evt:EVT-107",
+   "target": "ent:api-gateway",
+   "key": "AFFECTS"
+  },
+  {
+   "rel": "PRECEDED",
+   "source_docs": [
+    "DOC-035",
+    "DOC-037"
+   ],
+   "observed_ts": 1796740320,
+   "provenance": "event_time order",
+   "kind": "fact",
+   "source": "evt:EVT-107",
+   "target": "evt:EVT-108",
+   "key": "PRECEDED"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-037"
+   ],
+   "observed_ts": 1796740320,
+   "provenance": "event.source",
+   "kind": "fact",
+   "source": "evt:EVT-108",
+   "target": "doc:DOC-037",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "AFFECTS",
+   "source_docs": [
+    "DOC-037"
+   ],
+   "observed_ts": 1796740320,
+   "provenance": "event.entity",
+   "kind": "fact",
+   "source": "evt:EVT-108",
+   "target": "ent:api-gateway",
+   "key": "AFFECTS"
+  },
+  {
+   "rel": "PRECEDED",
+   "source_docs": [
+    "DOC-037",
+    "DOC-038"
+   ],
+   "observed_ts": 1796740800,
+   "provenance": "event_time order",
+   "kind": "fact",
+   "source": "evt:EVT-108",
+   "target": "evt:EVT-109",
+   "key": "PRECEDED"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-038"
+   ],
+   "observed_ts": 1796740800,
+   "provenance": "event.source",
+   "kind": "fact",
+   "source": "evt:EVT-109",
+   "target": "doc:DOC-038",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "AFFECTS",
+   "source_docs": [
+    "DOC-038"
+   ],
+   "observed_ts": 1796740800,
+   "provenance": "event.entity",
+   "kind": "fact",
+   "source": "evt:EVT-109",
+   "target": "ent:api-gateway",
+   "key": "AFFECTS"
+  },
+  {
+   "rel": "PRECEDED",
+   "source_docs": [
+    "DOC-038",
+    "DOC-039"
+   ],
+   "observed_ts": 1796743800,
+   "provenance": "event_time order",
+   "kind": "fact",
+   "source": "evt:EVT-109",
+   "target": "evt:EVT-110",
+   "key": "PRECEDED"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-039"
+   ],
+   "observed_ts": 1796743800,
+   "provenance": "event.source",
+   "kind": "fact",
+   "source": "evt:EVT-110",
+   "target": "doc:DOC-039",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "AFFECTS",
+   "source_docs": [
+    "DOC-039"
+   ],
+   "observed_ts": 1796743800,
+   "provenance": "event.entity",
+   "kind": "fact",
+   "source": "evt:EVT-110",
+   "target": "ent:api-gateway",
+   "key": "AFFECTS"
+  },
+  {
+   "rel": "PRECEDED",
+   "source_docs": [
+    "DOC-039",
+    "DOC-041"
+   ],
+   "observed_ts": 1796810400,
+   "provenance": "event_time order",
+   "kind": "fact",
+   "source": "evt:EVT-110",
+   "target": "evt:EVT-111",
+   "key": "PRECEDED"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-041"
+   ],
+   "observed_ts": 1796810400,
+   "provenance": "event.source",
+   "kind": "fact",
+   "source": "evt:EVT-111",
+   "target": "doc:DOC-041",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "AFFECTS",
+   "source_docs": [
+    "DOC-041"
+   ],
+   "observed_ts": 1796810400,
+   "provenance": "event.entity",
+   "kind": "fact",
+   "source": "evt:EVT-111",
+   "target": "ent:auth-service",
+   "key": "AFFECTS"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-050"
+   ],
+   "observed_ts": 1797494400,
+   "provenance": "event.source",
+   "kind": "fact",
+   "source": "evt:EVT-201",
+   "target": "doc:DOC-050",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "AFFECTS",
+   "source_docs": [
+    "DOC-050"
+   ],
+   "observed_ts": 1797494400,
+   "provenance": "event.entity",
+   "kind": "fact",
+   "source": "evt:EVT-201",
+   "target": "ent:inventory-service",
+   "key": "AFFECTS"
+  },
+  {
+   "rel": "MODIFIES",
+   "source_docs": [
+    "DOC-050"
+   ],
+   "observed_ts": 1797494400,
+   "provenance": "event.attributes.property",
+   "kind": "fact",
+   "source": "evt:EVT-201",
+   "target": "ent:inventory.async_reserve",
+   "key": "MODIFIES"
+  },
+  {
+   "rel": "PRECEDED",
+   "source_docs": [
+    "DOC-050",
+    "DOC-051"
+   ],
+   "observed_ts": 1797500400,
+   "provenance": "event_time order",
+   "kind": "fact",
+   "source": "evt:EVT-201",
+   "target": "evt:EVT-202",
+   "key": "PRECEDED"
+  },
+  {
+   "rel": "POSSIBLY_CAUSED",
+   "source_docs": [
+    "DOC-050",
+    "DOC-051"
+   ],
+   "observed_ts": 1797500400,
+   "provenance": "rule: change on same entity within 3h before alert/error",
+   "kind": "inference",
+   "source": "evt:EVT-201",
+   "target": "evt:EVT-202",
+   "key": "POSSIBLY_CAUSED"
+  },
+  {
+   "rel": "POSSIBLY_CAUSED",
+   "source_docs": [
+    "DOC-050",
+    "DOC-054"
+   ],
+   "observed_ts": 1797501900,
+   "provenance": "rule: change on same entity within 3h before alert/error",
+   "kind": "inference",
+   "source": "evt:EVT-201",
+   "target": "evt:EVT-205",
+   "key": "POSSIBLY_CAUSED"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-051"
+   ],
+   "observed_ts": 1797500400,
+   "provenance": "event.source",
+   "kind": "fact",
+   "source": "evt:EVT-202",
+   "target": "doc:DOC-051",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "AFFECTS",
+   "source_docs": [
+    "DOC-051"
+   ],
+   "observed_ts": 1797500400,
+   "provenance": "event.entity",
+   "kind": "fact",
+   "source": "evt:EVT-202",
+   "target": "ent:inventory-service",
+   "key": "AFFECTS"
+  },
+  {
+   "rel": "PRECEDED",
+   "source_docs": [
+    "DOC-051",
+    "DOC-052"
+   ],
+   "observed_ts": 1797500700,
+   "provenance": "event_time order",
+   "kind": "fact",
+   "source": "evt:EVT-202",
+   "target": "evt:EVT-203",
+   "key": "PRECEDED"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-052"
+   ],
+   "observed_ts": 1797500700,
+   "provenance": "event.source",
+   "kind": "fact",
+   "source": "evt:EVT-203",
+   "target": "doc:DOC-052",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "AFFECTS",
+   "source_docs": [
+    "DOC-052"
+   ],
+   "observed_ts": 1797500700,
+   "provenance": "event.entity",
+   "kind": "fact",
+   "source": "evt:EVT-203",
+   "target": "ent:inventory-db-replica",
+   "key": "AFFECTS"
+  },
+  {
+   "rel": "PRECEDED",
+   "source_docs": [
+    "DOC-052",
+    "DOC-053"
+   ],
+   "observed_ts": 1797501000,
+   "provenance": "event_time order",
+   "kind": "fact",
+   "source": "evt:EVT-203",
+   "target": "evt:EVT-204",
+   "key": "PRECEDED"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-053"
+   ],
+   "observed_ts": 1797501000,
+   "provenance": "event.source",
+   "kind": "fact",
+   "source": "evt:EVT-204",
+   "target": "doc:DOC-053",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "AFFECTS",
+   "source_docs": [
+    "DOC-053"
+   ],
+   "observed_ts": 1797501000,
+   "provenance": "event.entity",
+   "kind": "fact",
+   "source": "evt:EVT-204",
+   "target": "ent:inventory-db-replica",
+   "key": "AFFECTS"
+  },
+  {
+   "rel": "PRECEDED",
+   "source_docs": [
+    "DOC-053",
+    "DOC-054"
+   ],
+   "observed_ts": 1797501900,
+   "provenance": "event_time order",
+   "kind": "fact",
+   "source": "evt:EVT-204",
+   "target": "evt:EVT-205",
+   "key": "PRECEDED"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-054"
+   ],
+   "observed_ts": 1797501900,
+   "provenance": "event.source",
+   "kind": "fact",
+   "source": "evt:EVT-205",
+   "target": "doc:DOC-054",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "AFFECTS",
+   "source_docs": [
+    "DOC-054"
+   ],
+   "observed_ts": 1797501900,
+   "provenance": "event.entity",
+   "kind": "fact",
+   "source": "evt:EVT-205",
+   "target": "ent:inventory-service",
+   "key": "AFFECTS"
+  },
+  {
+   "rel": "PRECEDED",
+   "source_docs": [
+    "DOC-054",
+    "DOC-055"
+   ],
+   "observed_ts": 1797502800,
+   "provenance": "event_time order",
+   "kind": "fact",
+   "source": "evt:EVT-205",
+   "target": "evt:EVT-206",
+   "key": "PRECEDED"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-055"
+   ],
+   "observed_ts": 1797502800,
+   "provenance": "event.source",
+   "kind": "fact",
+   "source": "evt:EVT-206",
+   "target": "doc:DOC-055",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "AFFECTS",
+   "source_docs": [
+    "DOC-055"
+   ],
+   "observed_ts": 1797502800,
+   "provenance": "event.entity",
+   "kind": "fact",
+   "source": "evt:EVT-206",
+   "target": "ent:inventory-service",
+   "key": "AFFECTS"
+  },
+  {
+   "rel": "MODIFIES",
+   "source_docs": [
+    "DOC-055"
+   ],
+   "observed_ts": 1797502800,
+   "provenance": "event.attributes.property",
+   "kind": "fact",
+   "source": "evt:EVT-206",
+   "target": "ent:inventory.async_reserve",
+   "key": "MODIFIES"
+  },
+  {
+   "rel": "PRECEDED",
+   "source_docs": [
+    "DOC-055",
+    "DOC-056"
+   ],
+   "observed_ts": 1797595200,
+   "provenance": "event_time order",
+   "kind": "fact",
+   "source": "evt:EVT-206",
+   "target": "evt:EVT-207",
+   "key": "PRECEDED"
+  },
+  {
+   "rel": "REPORTED_IN",
+   "source_docs": [
+    "DOC-056"
+   ],
+   "observed_ts": 1797595200,
+   "provenance": "event.source",
+   "kind": "fact",
+   "source": "evt:EVT-207",
+   "target": "doc:DOC-056",
+   "key": "REPORTED_IN"
+  },
+  {
+   "rel": "AFFECTS",
+   "source_docs": [
+    "DOC-056"
+   ],
+   "observed_ts": 1797595200,
+   "provenance": "event.entity",
+   "kind": "fact",
+   "source": "evt:EVT-207",
+   "target": "ent:inventory-service",
+   "key": "AFFECTS"
+  }
+ ]
+}
