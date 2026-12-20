@@ -72,6 +72,21 @@ flowchart LR
 
 **Stack:** Python 3.11, LangGraph 1.3, LangChain (langchain-openai via OpenRouter), Pydantic 2, Pinecone serverless (integrated embedding and rerank), NetworkX, Streamlit, Plotly, PyVis, LangSmith tracing, Pytest. **Models:** `anthropic/claude-sonnet-5.5` for hypothesis, evidence and report. `anthropic/claude-haiku-5.5` for planner, critic, grounding verifier and evaluation judge.
 
+**Track 2 building blocks used** (handout page 4):
+
+| Handout building block | Where it is used in ChronoIQ |
+|---|---|
+| DocumentLoaders | `ingestion/processing.py` loads JSONL records into validated Pydantic `Document` models. The LangChain retriever returns LangChain `Document`s. |
+| TextSplitters | LangChain `RecursiveCharacterTextSplitter.from_tiktoken_encoder` (500/50 tokens) for records over the chunk budget. Shorter records stay whole (event-level chunks). |
+| Embeddings | Pinecone-hosted `llama-text-embed-v2` (dense) and `pinecone-sparse-english-v0` (sparse), via integrated-embedding indexes |
+| VectorStores | Pinecone serverless, used directly through the Pinecone SDK so dense and sparse indexes share ids and temporal metadata filters |
+| Retrievers | `retrieval/langchain_retriever.py`: `ChronoIQRetriever(BaseRetriever)` over the hybrid temporal pipeline (dense + sparse + graph, RRF, rerank, cutoff enforcement) |
+| LCEL chains | Every agent call is `ChatPromptTemplate \| ChatOpenAI.with_structured_output(PydanticModel)` (`agents/llm.py`) |
+| LangGraph state machines | `workflows/investigation.py`: typed `StateGraph` with full, fast and single-call graphs, a conditional critic loop and an iteration cap |
+| LangSmith | Tracing of every node, retrieval span and model call (agent address `chronoiq`, environment `local`). Evals are implemented as code in `evaluation/` |
+
+Embeddings and the vector store use the Pinecone SDK rather than LangChain's wrappers, because the design depends on Pinecone's integrated sparse embeddings and on identical record ids across two indexes. Generation uses OpenRouter, as the handout suggests.
+
 **Temporal guarantees:** the cutoff is enforced in the Pinecone filter, in the eligible subgraph (an edge exists only once *all* of its source documents are observed), in the deterministic timeline, in a strict final validation that raises on leakage, and in citation verification. See `docs/architecture.md`.
 
 **Knowledge graph:** 150 nodes and 371 edges. Node types: Service, Configuration, Deployment, ErrorCode, Incident, Event, Document, Person, Hypothesis (human-stated). Edges: DEPENDS_ON (parsed from ADR text), MENTIONS, REPORTED_IN, AFFECTS, MODIFIES, DEPLOYED_IN, PRECEDED, SUPERSEDES, PROPOSES, and rule-inferred POSSIBLY_CAUSED. Each edge has source documents, an observation time, provenance and a fact/inference flag. Example: the inferred edge "config change → pool alert" becomes visible only at 10:38, while "v2.4.1 deploy → alert" is visible from 10:12. This reproduces how the real investigation was misled.
@@ -92,6 +107,7 @@ The Streamlit dashboard has:
 - **Knowledge graph:** PyVis view of the eligible subgraph, with inferred edges dashed and provenance on hover.
 - **4-way RAG comparison**, flagging future evidence.
 - **Evaluation dashboard**, built from the saved results.
+- **Chat** (the handout's optional chatbot add-on): a conversational front end over the same RAG system in single-call mode. Every reply is retrieved live within the selected incident and cutoff and lists its cited sources with observation times.
 
 ## 8. Evaluation methodology
 
@@ -221,6 +237,8 @@ ChronoIQ was built with **Claude Code** (Anthropic's AI coding agent) running in
 - **Testing:** wrote 24 offline pytest tests, including the mandatory delayed-observation regression for retrieval, graph and timeline, and ran live Pinecone and OpenRouter validations.
 - **Evaluation:** benchmark design, runner, metrics and report generator. It also found and corrected its own ground-truth error and two harness bugs.
 - **Documentation:** this report, the framework, the architecture docs and the demo script.
+
+The Academy's reference solutions for the suggested use cases were **not opened or used**; this is an original use case designed with the Part 1 framework.
 
 The human owner directed scope, chose the Python version and repository location, supplied credentials and approved creating the Pinecone resources. Commits are authored by the project owner.
 

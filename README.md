@@ -20,6 +20,8 @@ ChronoIQ is an evidence-grounded investigation engine for production incidents. 
 - An interactive Plotly timeline showing event time versus observation time, with delayed knowledge drawn as dashed lines.
 - Hypothesis comparison, an evidence explorer (retrieval method, ranks, timestamps), and a PyVis graph that shows provenance and marks inferred edges.
 - A four-way RAG comparison (dense / hybrid / temporal hybrid / ChronoIQ) and an evaluation dashboard built from saved, measured results.
+- A **Chat** tab: a conversational front end over the same RAG system, with cited sources and the Time Machine cutoff applied.
+- LangChain primitives: a `BaseRetriever` over the hybrid temporal pipeline, LCEL chains for every agent call, and `RecursiveCharacterTextSplitter` for long records.
 
 Details: [docs/architecture.md](docs/architecture.md) · [docs/rag_framework.md](docs/rag_framework.md) · [docs/project_report.md](docs/project_report.md) · [evaluation report](data/evaluation/evaluation_report.md) · [evaluation validity](docs/evaluation_validity.md)
 
