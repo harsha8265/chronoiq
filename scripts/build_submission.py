@@ -41,7 +41,8 @@ def main() -> None:
     body = (DOCS / "project_report_body.md").read_text(encoding="utf-8")
     body = re.sub(r"```mermaid.*?```", PIPELINE, body, count=1, flags=re.S)
     fw = (DOCS / "rag_framework.md").read_text(encoding="utf-8")
-    framework = section(fw, "Framework") + "\n\n### Why these choices\n\n" + section(fw, "Why these choices")
+    framework = (section(body, "4. RAG framework (completed)") + "\n\n### Detailed decisions\n\n" + section(fw, "Detailed decisions")
+                 + "\n\n### Why these choices\n\n" + section(fw, "Why these choices"))
     body = re.sub(r"(## 4\. RAG framework \(completed\)\n).*?(?=^## 5\.)", lambda m: m.group(1) + "\n" + framework + "\n\n",
                   body, flags=re.S | re.M)
     body = body.replace("See `docs/architecture.md`.", "See Appendix A.")

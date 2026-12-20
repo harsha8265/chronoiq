@@ -23,25 +23,28 @@ During an incident, early explanations are often wrong. In the primary scenario,
 
 ## 3. One-liner
 
+In the handout's template form:
+
+> **My RAG app helps** engineering and incident-response teams **answer** "what happened, why, and what was known at time T?" questions about production incidents **from** ~60 time-versioned operational records (Slack, Jira, GitHub PRs, deployment, monitoring, log, ADR and incident-report records across 3 synthetic incidents) **in** a Streamlit investigation dashboard **with 95% faithfulness**, zero future-evidence leakage and a 20-second P95 latency ceiling.
+
+Project one-liner (as briefed):
+
 > ChronoIQ helps engineering and incident response teams investigate production incidents using time-versioned operational logs, Jira tickets, GitHub pull requests, deployment records and team communications through an interactive investigation dashboard, targeting 95% answer faithfulness and zero future-evidence leakage.
 
 (Targets, not claims. The measured values are in section 9.)
 
 ## 4. RAG framework (completed)
 
-See `docs/rag_framework.md` for the full table. Summary:
-
-| Field | Decision |
+| Field | Fill in (1–2 sentences) |
 |---|---|
-| Use case | Incident "what / why / what was known at T" questions, in a Streamlit dashboard |
-| Corpus | 60 synthetic English records, 3 incidents, 9 source types (Slack, Jira, PRs, deployments, monitoring, logs, ADRs, config audits, incident reports) |
-| Ingestion + cleaning | Entity decoding, markup and boilerplate stripping, whitespace normalisation, hash dedupe (1 duplicate dropped), UTC normalisation. Identifiers are preserved |
-| Freshness | Idempotent upserts keyed on deterministic chunk ids, plus incremental re-ingest. Measured: searchable about 0.3s after upsert (SLA 60s) |
-| Chunking + embedding | One record = one chunk, with a source header. Records over 500 tokens are split 500/50. `llama-text-embed-v2` (dense) and `pinecone-sparse-english-v0` (sparse) |
-| Retrieve | Pinecone dense top-20 + sparse top-20 per query → RRF (k=60) over dense, sparse and 2-hop graph-proximity rankings → `bge-reranker-v2-m3` → top 10, with incident and observation-time filters |
-| Latency | Targets: RAG P95 < 10s (met: 6–7.5s), investigation P95 < 20s (**met in single-call mode: 10.8s**; fast 24s, full 90s) |
-| Faithfulness | Target 95% (met: single-call 0.974, full 0.967, fast 0.959) |
-| Refusal path | Explicit "insufficient evidence" report, no numeric confidence, `[UNVERIFIED]` labels on findings that fail grounding |
+| **Use case** | Incident commanders and SREs ask "what happened, why, and what was known at time T?" about a production incident. Answers appear in a Streamlit investigation dashboard. |
+| **Corpus** | 60 synthetic English JSONL records across 3 incidents (15 Slack, 6 Jira, 2 PRs, 5 deployments, 16 monitoring, 8 logs, 3 ADRs, 2 config audits, 3 incident reports). Facts come from the config service, deploy system and monitoring, which own the source of truth; Slack is treated as human claims only. |
+| **Ingestion + cleaning** | A batch loader validates each record with Pydantic and normalises timestamps to UTC. Cleaning decodes entities, strips markup and boilerplate, and drops exact duplicates while keeping identifiers like `ERR_DB_042` and `v2.4.1` intact. |
+| **Ingestion + freshness** | Idempotent upserts keyed on deterministic chunk ids, run as a batch or on demand for single documents. Freshness SLA is 60s; measured time to searchable is about 0.3s. |
+| **Chunking + embedding** | One record per chunk with a source header (records over 500 tokens split 500/50), so every chunk keeps one exact observation time; fixed 128-token windows scored lower and hid valid evidence. Pinecone `llama-text-embed-v2` handles the short, jargon-heavy records semantically, and `pinecone-sparse-english-v0` catches exact identifiers. |
+| **Retrieve** | Pinecone serverless hybrid: dense + sparse top-20 plus 2-hop knowledge-graph proximity, fused with Reciprocal Rank Fusion and filtered by incident and `observed_ts ≤ cutoff`. Reranked with `bge-reranker-v2-m3` to a top-10 context. |
+
+**Latency, faithfulness and refusal targets:** P95 < 10s for simple RAG (measured 6–7.5s) and < 20s for an investigation (single-call mode 10.8s). Faithfulness ≥ 95% (single-call 0.974). An explicit "insufficient evidence" answer with no numeric confidence, designed first.
 
 ## 5. Dataset
 
