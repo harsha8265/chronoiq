@@ -72,7 +72,7 @@ with st.sidebar:
                           index=0, help="Single-call: rule-based query plan + one combined analysis/report call. "
                                         "Full: planner, hypotheses, evidence, critic loop, report and LLM grounding.")
     fast = {"S": "single", "F": "fast"}.get(mode_label[0], "full")
-    run = st.button("🔎 Investigate / re-run", type="primary", use_container_width=True)
+    run = st.button("🔎 Investigate / re-run", type="primary", width="stretch")
 
 s = get_settings()
 if not (s.openrouter_api_key and s.pinecone_api_key):
@@ -100,7 +100,7 @@ stale = res is not None and st.session_state.get("result_key") != key
 if stale:
     st.info("Inputs changed since the last run — press **Investigate / re-run** to retrieve again at this cutoff.")
 
-tabs = st.tabs(["Summary", "Timeline", "Hypotheses", "Evidence", "Knowledge graph", "RAG comparison", "Evaluation"])
+tabs = st.tabs(["Summary", "Timeline", "Hypotheses", "Evidence", "Knowledge graph", "RAG comparison", "Evaluation", "Chat"])
 
 # ----------------------------------------------------------------------------- summary
 with tabs[0]:
@@ -176,12 +176,12 @@ with tabs[1]:
         fig.update_layout(height=420, margin=dict(l=10, r=10, t=30, b=10), legend=dict(orientation="h", y=-0.15),
                           xaxis=dict(title="event time (UTC)", gridcolor="rgba(128,128,128,.15)"),
                           yaxis=dict(gridcolor="rgba(128,128,128,.15)"), plot_bgcolor="rgba(0,0,0,0)")
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
         st.caption("◆ = source document was retrieved in the last investigation · status: observed fact / human claim / correction")
         st.dataframe(pd.DataFrame([{"event time": e.event_time, "observed": e.observed_time, "delay (min)":
                                     round((e.observed_ts - e.event_ts) / 60), "status": e.status, "entity": e.entity,
                                     "event": e.content, "source": e.source_id} for e in shown]),
-                     hide_index=True, use_container_width=True)
+                     hide_index=True, width="stretch")
 
 # ----------------------------------------------------------------------------- hypotheses
 with tabs[2]:
@@ -310,7 +310,7 @@ with tabs[6]:
         fig.update_layout(barmode="group", height=380, yaxis=dict(range=[0, 1.05], gridcolor="rgba(128,128,128,.15)"),
                           bargap=0.25, bargroupgap=0.08, legend=dict(orientation="h", y=-0.15),
                           margin=dict(l=10, r=10, t=10, b=10), plot_bgcolor="rgba(0,0,0,0)")
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
         c = st.columns(2)
         with c[0]:
             fig2 = go.Figure(go.Bar(x=names, y=[V[v]["context_leakage_rate"] or 0 for v in names], marker_color=SERIES[:len(names)],
@@ -318,17 +318,53 @@ with tabs[6]:
             fig2.update_layout(title="Future-evidence leakage in context (temporal questions)", height=300,
                                yaxis=dict(tickformat=".0%", gridcolor="rgba(128,128,128,.15)"), margin=dict(l=10, r=10, t=40, b=10),
                                plot_bgcolor="rgba(0,0,0,0)")
-            st.plotly_chart(fig2, use_container_width=True)
+            st.plotly_chart(fig2, width="stretch")
         with c[1]:
             fig3 = go.Figure(go.Bar(x=names, y=[V[v]["latency_p95_ms"] / 1000 for v in names], marker_color=SERIES[:len(names)],
                                     hovertemplate="%{x}: %{y:.1f}s<extra></extra>"))
             fig3.update_layout(title="P95 end-to-end latency (s)", height=300, margin=dict(l=10, r=10, t=40, b=10),
                                yaxis=dict(gridcolor="rgba(128,128,128,.15)"), plot_bgcolor="rgba(0,0,0,0)")
-            st.plotly_chart(fig3, use_container_width=True)
+            st.plotly_chart(fig3, width="stretch")
         table = pd.DataFrame({v: {k: (json.dumps(x) if isinstance(x, dict) else x) for k, x in V[v].items() if k != "by_category"}
                               for v in names})
-        st.dataframe(table, use_container_width=True)
+        st.dataframe(table.astype(str), width="stretch")
         rp = EVAL_DIR / "evaluation_report.md"
         if rp.exists():
             with st.expander("Full evaluation report"):
                 st.markdown(rp.read_text(encoding="utf-8"))
+
+
+# ----------------------------------------------------------------------------- chat (conversational front end)
+with tabs[7]:
+    st.caption("Conversational front end over the same RAG system (single-call mode). Every answer is retrieved live "
+               "within the selected incident and observation cutoff, with inspectable citations.")
+    history = st.session_state.setdefault("chat", [])
+    if st.button("Clear conversation"):
+        history.clear()
+    for turn in history:
+        with st.chat_message(turn["role"]):
+            st.markdown(turn["content"])
+            if turn.get("sources"):
+                with st.expander(f"{len(turn['sources'])} sources"):
+                    for src in turn["sources"]:
+                        st.markdown(src)
+    prompt_text = st.chat_input("Ask about the selected incident…")
+    if prompt_text:
+        history.append({"role": "user", "content": prompt_text})
+        prev = [t["content"] for t in history[:-1] if t["role"] == "user"][-1:]
+        q = f"{prev[0]} Follow-up question: {prompt_text}" if prev else prompt_text
+        from workflows.investigation import investigate
+        try:
+            with st.spinner("Retrieving evidence and answering…"):
+                r = investigate(q, inc, cutoff_ts, mode="single")
+            rep = r["report"]
+            cited = set(r.get("citations", {}).get("cited", []))
+            note = "\n\n*Inconclusive: the evidence does not establish an answer.*" if rep.abstain else ""
+            sources = [f"- `{e.label}` {e.source_type} **{e.source_id}** · observed {iso(e.observed_ts)}"
+                       for e in r["evidence"] if e.label in cited]
+            history.append({"role": "assistant", "content": rep.answer + note +
+                            f"\n\n*as of {'full hindsight' if cutoff_ts is None else iso(cutoff_ts)} · "
+                            f"{r['total_ms'] / 1000:.1f}s*", "sources": sources})
+        except Exception as exc:
+            history.append({"role": "assistant", "content": f"Sorry, that failed: {type(exc).__name__}: {exc}"})
+        st.rerun()
