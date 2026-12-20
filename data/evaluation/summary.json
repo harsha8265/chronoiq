@@ -277,9 +277,66 @@
      "recall@10": 1.0
     }
    }
+  },
+  "F_chronoiq_single": {
+   "n": 25,
+   "recall@10": 0.952,
+   "precision@10": 0.205,
+   "mrr": 0.762,
+   "ndcg@10": 0.774,
+   "correctness": 0.92,
+   "faithfulness": 0.975,
+   "citation_validity": 1.0,
+   "context_leakage_rate": 0.0,
+   "questions_with_cited_future_evidence": 0,
+   "temporal_questions": 4,
+   "abstention_accuracy": 0.96,
+   "appropriate_abstention_rate": 0.8,
+   "false_abstention_rate": 0.0,
+   "contradiction": {
+    "precision": 0.667,
+    "recall": 0.857,
+    "f1": 0.75
+   },
+   "status_accuracy": 1.0,
+   "status_detail": {
+    "T3": "Contradicted (expected Contradicted)",
+    "T4": "Insufficient evidence (expected Insufficient evidence)",
+    "M3": "Partially supported (expected Partially supported)",
+    "M5": "Contradicted (expected Contradicted)",
+    "C2": "Contradicted (expected Contradicted)",
+    "C3": "Contradicted (expected Contradicted)",
+    "C4": "Contradicted (expected Contradicted)",
+    "U3": "Partially supported (expected Partially supported)"
+   },
+   "latency_p50_ms": 8910,
+   "latency_p95_ms": 11272,
+   "model_calls_mean": 1.0,
+   "tokens_mean": 6358.64,
+   "by_category": {
+    "contradiction": {
+     "correctness": 1.0,
+     "recall@10": 0.867
+    },
+    "direct": {
+     "correctness": 1.0,
+     "recall@10": 1.0
+    },
+    "multi_hop": {
+     "correctness": 0.9,
+     "recall@10": 0.933
+    },
+    "temporal": {
+     "correctness": 0.8,
+     "recall@10": 1.0
+    },
+    "unanswerable": {
+     "correctness": 0.9,
+     "recall@10": 1.0
+    }
+   }
   }
  },
- "judge_version": "v2-timestamped-evidence",
  "judge_v1": {
   "A_dense": {
    "correctness": 0.93,
@@ -298,6 +355,7 @@
    "faithfulness": 0.943
   }
  },
+ "judge_version": "v2-timestamped-evidence",
  "D_before_fixes": {
   "recall@10": 0.952,
   "correctness": 0.88,

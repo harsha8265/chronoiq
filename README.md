@@ -57,7 +57,7 @@ All data is **synthetic**: a fictional company, people, vendor and tickets. Ther
 
 ## Known limitations
 
-- Investigation latency misses the 20s P95 target: fast mode 24s, full mode 90s. Simple temporal hybrid RAG (variant C) is the most accurate on plain answers (0.97) at about 5s.
+- Three investigation modes: single-call (default, P95 11.3s, meets the 20s target), fast (24s) and full critic loop (90s). Single-call abstained on only 4 of 5 unanswerable questions. Simple temporal hybrid RAG (variant C) is the most accurate on plain answers (0.97) at about 5s.
 - The graph improves recall only when vector candidates are scarce (+0.10 at top-5, neutral at top-20). See the ablations in the evaluation report.
 - The corpus is small (60 documents) and synthetic, and it was written by the system's builder, so the benchmark is indicative only.
 - Graph relationships come from rules and synthetic annotations (entities, events), not from learned extraction.
